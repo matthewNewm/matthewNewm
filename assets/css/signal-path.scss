@@ -566,6 +566,32 @@ body.signal-body {
   padding-bottom: 36px;
 }
 
+.signal-profile-intro {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid $signal-line;
+}
+
+.signal-profile-intro img {
+  display: block;
+  width: 148px;
+  height: 148px;
+  border: 1px solid rgba(103, 232, 208, 0.42);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.signal-profile-intro p {
+  margin: 0;
+  color: $signal-muted !important;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
 .signal-prose h2 {
   margin: 42px 0 12px;
   font-size: 1.35rem;
@@ -831,6 +857,16 @@ body.signal-body {
   .signal-contact-card {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+
+  .signal-profile-intro {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .signal-profile-intro img {
+    width: 104px;
+    height: 104px;
   }
 
   .signal-cv-entry {

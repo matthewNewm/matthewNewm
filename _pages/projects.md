@@ -47,9 +47,25 @@ nav: false
   </div>
 </section>
 
+<section class="signal-section" id="independent-work">
+  <div class="signal-section-heading">
+    <p class="signal-kicker">02 / Independent work</p>
+    <h2>Event production and church AV</h2>
+    <p>Project-based work that combines planning, rental coordination, setup, show operation, and long-term technical support.</p>
+  </div>
+  <div class="signal-cards signal-cards-2">
+    <a class="signal-card" href="/projects/IndependentProductionSupport/">
+      <span class="signal-card-label">Freelance · Regional events and churches</span>
+      <h3>Independent production support</h3>
+      <p>Equipment requests, rental-house coordination, event setup and operation, and church technology projects.</p>
+      <span class="signal-card-link">Open project</span>
+    </a>
+  </div>
+</section>
+
 <section class="signal-section" id="musicals">
   <div class="signal-section-heading">
-    <p class="signal-kicker">02 / Musical theatre</p>
+    <p class="signal-kicker">03 / Musical theatre</p>
     <h2>Mixing stories live</h2>
     <p>Musical theatre and performance work brings detailed cueing, clear vocals, and coordination across the room.</p>
   </div>
@@ -72,7 +88,7 @@ nav: false
 
 <section class="signal-section" id="creative-work">
   <div class="signal-section-heading">
-    <p class="signal-kicker">03 / Creative work</p>
+    <p class="signal-kicker">04 / Creative work</p>
     <h2>Audio and video outside the show</h2>
     <p>Selected independent music and video work from the original portfolio.</p>
   </div>
