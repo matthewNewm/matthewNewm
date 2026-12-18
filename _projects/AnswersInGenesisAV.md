@@ -18,6 +18,10 @@ As an AV Technician Intern, I supported live event production and attraction AV 
 ## Event photos
 
 <div class="signal-project-gallery" aria-label="Answers in Genesis AV event photos">
-  <img src="/assets/img/ark-av/IMG_8663.jpeg" alt="Front-of-house audio console overlooking a live event and audience" loading="lazy">
-  <img src="/assets/img/ark-av/IMG_8351%20(1).jpeg" alt="Backstage view of a production position beside a large LED screen" loading="lazy">
+  <a href="/assets/img/ark-av/IMG_8663.jpeg" aria-label="Open full-size front-of-house event photo">
+    <img src="/assets/img/ark-av/IMG_8663.jpeg" alt="Front-of-house audio console overlooking a live event and audience" loading="lazy">
+  </a>
+  <a href="/assets/img/ark-av/IMG_8351%20(1).jpeg" aria-label="Open full-size backstage event photo">
+    <img src="/assets/img/ark-av/IMG_8351%20(1).jpeg" alt="Backstage view of a production position beside a large LED screen" loading="lazy">
+  </a>
 </div>

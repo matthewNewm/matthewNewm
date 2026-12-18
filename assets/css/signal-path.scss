@@ -562,9 +562,11 @@ body.signal-body {
 .signal-project-gallery img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 220px;
+  object-fit: contain;
   border: 1px solid $signal-line;
   border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .signal-card-image {
@@ -591,13 +593,22 @@ body.signal-body {
   border-bottom: 1px solid $signal-line;
 }
 
-.signal-profile-intro img {
-  display: block;
+.signal-profile-photo-frame {
   width: 148px;
   height: 148px;
+  overflow: hidden;
   border: 1px solid rgba(103, 232, 208, 0.42);
   border-radius: 50%;
+}
+
+.signal-profile-photo-frame img {
+  display: block;
+  width: 125%;
+  height: 125%;
+  max-width: none;
+  margin-left: -12.5%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .signal-profile-intro p {
@@ -648,15 +659,22 @@ body.signal-body {
 }
 
 .signal-contact-mark {
-  display: grid;
+  display: block;
   width: 78px;
   height: 78px;
-  place-items: center;
+  overflow: hidden;
   border: 1px solid rgba(103, 232, 208, 0.48);
   border-radius: 50%;
-  color: $signal-accent;
-  font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 1.1rem;
+}
+
+.signal-contact-mark img {
+  display: block;
+  width: 125%;
+  height: 125%;
+  max-width: none;
+  margin-left: -12.5%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .signal-contact-card p:not(.signal-kicker) {
@@ -883,7 +901,7 @@ body.signal-body {
     gap: 18px;
   }
 
-  .signal-profile-intro img {
+  .signal-profile-photo-frame {
     width: 104px;
     height: 104px;
   }
