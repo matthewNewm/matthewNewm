@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://matthewNewm.github.io/sitemap.xml
+Sitemap: https://matthew.newmanfamily.net/sitemap.xml
