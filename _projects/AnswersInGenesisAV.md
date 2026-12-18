@@ -15,6 +15,9 @@ As an AV Technician Intern, I supported live event production and attraction AV 
 - Supported exhibit AV operation, maintenance, and troubleshooting.
 - Provided on-call technical support for events and attraction systems.
 
-## Media sample
+## Event photos
 
-> **Media placeholder:** Add an event photo or short video showing the AV setup.
+<div class="signal-project-gallery" aria-label="Answers in Genesis AV event photos">
+  <img src="/assets/img/ark-av/IMG_8663.jpeg" alt="Front-of-house audio console overlooking a live event and audience" loading="lazy">
+  <img src="/assets/img/ark-av/IMG_8351%20(1).jpeg" alt="Backstage view of a production position beside a large LED screen" loading="lazy">
+</div>

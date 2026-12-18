@@ -552,6 +552,21 @@ body.signal-body {
   object-fit: cover;
 }
 
+.signal-project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.signal-project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid $signal-line;
+  border-radius: 8px;
+}
+
 .signal-card-image {
   width: calc(100% + 48px);
   height: 150px;
@@ -825,6 +840,10 @@ body.signal-body {
   }
 
   .signal-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-project-gallery {
     grid-template-columns: 1fr;
   }
 
