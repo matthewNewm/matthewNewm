@@ -1,97 +1,94 @@
 - title: General Information
   type: map
   contents:
-    - name: Full Name
-      value: Albert Einstein
-    - name: Date of Birth
-      value: 14th March 1879
-    - name: Languages
-      value: English, German
-
-- title: Education
-  type: time_table
-  contents:
-    - title: PhD
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1905
-      description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Federal teaching diploma
-      institution: Eidgenössische Technische Hochschule, Zurich, Switzerland
-      year: 1900
-      description:
-        - Description 1.
-        - Description 2.
+    - name: Name
+      value: Matthew Newman
+    - name: Focus
+      value: Live Audio and Event Production
+    - name: LinkedIn
+      value: <a href="https://www.linkedin.com/in/matthew-newman-tech/">linkedin.com/in/matthew-newman-tech</a>
 
 - title: Experience
   type: time_table
   contents:
-    - title: Professor of Theoretical Physics
-      institution: Institute for Advanced Study, Princeton University
-      year: 1933 - 1955
+    - title: Production Team — Student Employment
+      institution: Ozark Christian College, Joplin, MO
+      year: August 2023 – Present
       description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Visiting Professor
-      institution: California Institute of Technology, Pasadena, California, US
-      year: 1933
+        - Sound designer and FOH engineer for campus events and weekly chapel services.
+        - Mix musical theatre line by line and coordinate radio frequency systems.
+        - Train student teams on digital consoles, DANTE, ProPresenter, and QLab.
+    - title: AV Technician Intern
+      institution: Answers in Genesis — Ark Encounter & Creation Museum, Williamstown, KY
+      year: May 2026 – August 2026
       description:
-        - Description 1.
-        - Description 2.
-
-    - title: Director
-      institution: Kaiser Wilhelm Institute for Physics, Berlin, Germany.
-      year: 1917-1933
-
-    - title: Professor of Theoretical Physics
-      institution: Karl-Ferdinand University, Prague, Czechoslovakia
-      year: 1911 - 1917
+        - Operated audio, video, and lighting systems for live events, supporting setup and show execution.
+        - Supported operation, maintenance, and troubleshooting of exhibit AV systems.
+        - Provided on-call technical support for live event production and attraction AV operations.
+    - title: Entertainment & Events Technician Intern
+      institution: Silver Dollar City, Branson, MO
+      year: May 2025 – August 2025
       description:
+        - Mixed FOH and monitors for theatrical, circus, and guest productions.
+        - Ran QLab playback, show communications, and scene automation.
+        - Troubleshot RF, IEMs, and backline during live performances.
+    - title: Touring Graphics Engineer
+      institution: Christ in Youth, Joplin, MO
+      year: March 2024 – August 2024
+      description:
+        - Built, configured, and maintained LED walls with 150+ panels across varied venues.
+        - Operated playback and graphics for lyrics, slides, and video content.
+        - Completed fast load-ins and load-outs while maintaining consistent show quality.
+    - title: Seasonal Scanner Technician
+      institution: Samaritan’s Purse, California
+      year: 2022 – Present
+      description:
+        - Maintain and repair 50+ scanning devices and provide technical support to volunteers.
+        - Support audiovisual production with ProPresenter and a Roland VR-50HD MK II mixer.
+    - title: Information Technology Consultant
+      institution: Felton Bible Church, Felton, CA
+      year: January 2015 – March 2025
+      description:
+        - Recommended production equipment and technical workflow upgrades.
+        - Upgraded and maintained campus network infrastructure.
 
-    - title: Associate Professor of Theoretical Physics
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1909 - 1911
-
-- title: Open Source Projects
+- title: Education
   type: time_table
   contents:
-    - title: <a href="https://github.com/alshedivat/al-folio">al-folio</a>
-      year: 2015-now
-      description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
+    - title: Bachelor of Arts in Creative Arts Ministry
+      institution: Ozark Christian College, Joplin, MO
+      year: August 2023 – Anticipated May 2027
+      description:
+        - Major in Creative Arts Production; minor in Music & Worship.
+        - T. Meredith Williams Worship and Creative Arts Scholarship, 2025–2026.
 
-- title: Honors and Awards
+- title: Ministry Experience
   type: time_table
   contents:
-    - year: 1921
-      items:
-        - Nobel Prize in Physics
-        - Matteucci Medal
-    - year: 2029
-      items:
-        - Max Planck Medal
+    - title: Frontline Worship Team Member
+      institution: Ozark Christian College, Joplin, MO
+      year: August 2025 – Present
+      description:
+        - Plan and lead weekly chapel services with pastors, musicians, and production teams.
+        - Play keys on one of three chapel teams and coordinate rehearsals and service flow.
 
-- title: Academic Interests
-  type: nested_list
-  contents:
-    - title: Topic 1.
-      items:
-        - Description 1.
-        - Description 2.
-    - title: Topic 2.
-      items:
-        - Description 1.
-        - Description 2.
-
-- title: Other Interests
+- title: Certifications
   type: list
   contents:
-    - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
+    - DANTE Levels 1–3
+    - Q-SYS Level 1
+    - EOS Family Level 1
+    - Shure Wireless Workbench Levels 1–3
+    - Shure Wireless Masterclass
+    - Shure Pro Audio Levels 1–3
+    - Shure Networking for AV Levels 1–2
+    - FAA Remote Pilot Certificate (Part 107)
+    - Recreational UAS Safety Test (TRUST)
+
+- title: Core Skills
+  type: list
+  contents:
+    - FOH and monitor mixing; sound design; line-by-line musical theatre mixing
+    - RF coordination; DANTE; QLab; ProPresenter; show communications and scene automation
+    - LED wall build, configuration, operation, and maintenance; live event AV troubleshooting
+    - Training student production teams and collaborating across departments

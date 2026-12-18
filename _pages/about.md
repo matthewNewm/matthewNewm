@@ -1,43 +1,68 @@
 ---
-layout: about
-title: about
+layout: signal
+signal_site: true
 permalink: /
-subtitle: 
-
-profile:
-  align: right
-  image: matthew.png
-  image_circular: false # crops the image to make it circular
-  more_info: 
-
-news: false # includes a list of news items
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+title: Matthew Newman | Live Audio Engineer
+description: Live audio, FOH and monitor mixing, sound design, and show production, with video and lighting experience.
 ---
-**Hi** 👋
 
-I’m Matthew Newman, a musician, production specialist, and creative storyteller dedicated to using my gifts to glorify God and serve others. Whether behind a soundboard, building LED walls, or playing the violin, I thrive on blending artistry with technical expertise to create meaningful, impactful experiences that allow others to focus on the only one that matters, Him.  
+<section class="signal-hero">
+  <div class="signal-hero-copy">
+    <p class="signal-kicker">Matthew Newman · Joplin, Missouri</p>
+    <h1>Live audio<br><span>engineer.</span></h1>
+    <p class="signal-lede">FOH and monitor mixing, sound design, and show operation for live entertainment, theatre, and campus events. I also bring video, lighting, and LED production experience.</p>
+    <div class="signal-actions">
+      <a class="signal-button" href="/projects/#audio">See audio work</a>
+      <a class="signal-button signal-button-secondary" href="/cv/">View résumé</a>
+      <a class="signal-text-link" href="/contact/">Contact</a>
+    </div>
+  </div>
+  <div class="signal-hero-graphic" aria-hidden="true">
+    <div class="signal-graphic-label">INPUT / FOH / ROOM</div>
+    <div class="signal-wave">{% for i in (1..56) %}<i></i>{% endfor %}</div>
+    <div class="signal-graphic-footer"><span>LIVE AUDIO</span><span>SHOW READY</span></div>
+  </div>
+</section>
 
-Through my work in para-church ministries and the church, I’ve seen how creativity can inspire, connect, and transform lives. My passion lies in crafting environments where people can worship God free from distractions, ensuring production serves as an invisible support that enhances, rather than detracts from, their focus on Him.  
+<section class="signal-facts" aria-label="Production experience at a glance">
+  <div><strong>FOH / MON</strong><span>Live mixing and show operation</span></div>
+  <div><strong>Dante L1–3</strong><span>Certified networked audio</span></div>
+  <div><strong>150+ panels</strong><span>Touring LED wall production</span></div>
+</section>
 
-**I am guided by several core beliefs:**
+<section class="signal-section" id="featured-work">
+  <div class="signal-section-heading">
+    <p class="signal-kicker">Selected work</p>
+    <h2>Audio comes first.</h2>
+    <a class="signal-text-link" href="/projects/">All work</a>
+  </div>
+  <div class="signal-cards">
+    <a class="signal-card" href="/projects/SilverDollarCityAudio/">
+      <span class="signal-card-label">Live entertainment · Audio</span>
+      <h3>Show mixing at Silver Dollar City</h3>
+      <p>FOH and monitor mixing, QLab playback, show communications, and live troubleshooting.</p>
+      <span class="signal-card-link">View project</span>
+    </a>
+    <a class="signal-card" href="/projects/ChapelAudio/">
+      <span class="signal-card-label">Campus events · Audio</span>
+      <h3>Chapel and campus production</h3>
+      <p>Sound design, FOH, musical theatre mixing, RF coordination, and student team training.</p>
+      <span class="signal-card-link">View project</span>
+    </a>
+    <a class="signal-card signal-card-support" href="/projects/CIYLEDWall/">
+      <span class="signal-card-label">Touring · Video systems</span>
+      <h3>LED wall production</h3>
+      <p>Build, configuration, playback, and operation across changing venues.</p>
+      <span class="signal-card-link">Supporting skill · View project</span>
+    </a>
+  </div>
+</section>
 
-### Purposeful Expression  
-I believe creativity is a powerful tool to communicate timeless truths. Through music, storytelling, and production, I aim to present the message of God’s love, hope, and redemption in ways that are fresh, relevant, and transformative.  
-
-### Collaborative Creativity  
-I value the collaborative process of ministry and production, where individuals bring their unique God-given gifts to serve Him. Whether it’s a church service or an outreach event, I strive to create an environment that encourages others to contribute meaningfully and work together in honoring God.
-
-### Seamless Worship Environments  
-True worship happens when people can fully focus on God without distractions. My goal is to ensure all technical elements—lighting, sound, visuals, and more—blend seamlessly into the background. When done well, production becomes invisible, creating a distraction-free atmosphere where worshipers can connect with God in meaningful and undisturbed ways.  
-
-### Authentic Worship  
-Worship is about authenticity, and I strive to create spaces where people can encounter God in genuine and meaningful ways. Whether through sound engineering, visual elements, or live music, my goal is to inspire reverence, awe, and intimacy in worship, pointing hearts toward Christ.  
-
-### Community Engagement  
-I believe the creative arts are a bridge between the church and the world. Whether working in production, serving at CIY, or sharing in my local church, I seek to use my talents to engage with the broader community, building connections that reflect God’s love and grace.  
-
-### Stewardship of Gifts  
-Creativity is a gift from God, and I take seriously the responsibility to steward it well. By continually growing and refining my skills in music, production, and storytelling, I aim to honor Him and serve others with excellence and integrity in every project.  
-
-Through these guiding principles, I strive to contribute to the spiritual growth and cultural vitality of the communities I serve. By anchoring my work in faith and collaboration, I hope to inspire others to encounter the beauty and truth of God’s love through the creative arts while ensuring production remains a supportive and unnoticed foundation for worship.  
+<section class="signal-about-strip">
+  <div>
+    <p class="signal-kicker">About</p>
+    <h2>Technical work, built around the people using it.</h2>
+  </div>
+  <p>My experience includes live entertainment, college events, touring production, and ministry. Ministry remains an important part of my background; it has shaped how I collaborate with performers, production teams, and event leaders.</p>
+  <a class="signal-text-link" href="/about/">More about me</a>
+</section>
