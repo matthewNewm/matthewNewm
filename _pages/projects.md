@@ -2,42 +2,64 @@
 layout: signal
 signal_site: true
 permalink: /projects/
-title: Selected Work | Matthew Newman
-signal_heading: Selected work
-eyebrow: FOH · Monitors · Show systems
-description: Audio is the focus. Video, lighting, and creative media show the supporting range of my production work.
+title: Projects | Matthew Newman
+signal_heading: Production work
+eyebrow: Selected projects · Audio first
+description: A closer look at event and exhibit AV, campus production, live entertainment, touring systems, and creative audio work.
 nav: false
 ---
 
-<section class="signal-section signal-section-first" id="audio">
+<section class="signal-section signal-section-first" id="live-production">
   <div class="signal-section-heading">
-    <p class="signal-kicker">01 / Audio</p>
-    <h2>Live mixing and show operation</h2>
-    <p>FOH and monitor mixing, sound design, playback, and event support.</p>
+    <p class="signal-kicker">01 / Live production</p>
+    <h2>Work across four different environments</h2>
+    <p>From exhibit systems and chapel to theme-park shows and touring venues, each project has a different signal path and a shared focus on dependable production.</p>
   </div>
-  <div class="signal-cards signal-cards-2">
-    <a class="signal-card" href="/projects/SilverDollarCityAudio/">
-      <span class="signal-card-label">Silver Dollar City · 2025</span>
-      <h3>Live entertainment audio</h3>
-      <p>FOH, monitors, QLab playback, show communications, and troubleshooting for live productions.</p>
+  <div class="signal-cards signal-cards-2 signal-project-grid">
+    <a class="signal-card signal-card-featured" href="/projects/AnswersInGenesisAV/">
+      <span class="signal-project-number">01</span>
+      <span class="signal-card-label">Answers in Genesis · 2026</span>
+      <h3>Live event and exhibit AV</h3>
+      <p>Audio, video, and lighting operation for live events, with exhibit system maintenance and troubleshooting.</p>
       <span class="signal-card-link">Open project</span>
     </a>
     <a class="signal-card" href="/projects/ChapelAudio/">
+      <span class="signal-project-number">02</span>
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
-      <h3>Chapel and campus event audio</h3>
-      <p>Sound design, weekly chapel, campus events, and line-by-line musical theatre mixing.</p>
+      <h3>Chapel and campus audio</h3>
+      <p>Weekly services, campus events, musical theatre mixing, RF coordination, and student operator training.</p>
       <span class="signal-card-link">Open project</span>
     </a>
-</div>
+    <a class="signal-card" href="/projects/SilverDollarCityAudio/">
+      <span class="signal-project-number">03</span>
+      <span class="signal-card-label">Silver Dollar City · 2025</span>
+      <h3>Live entertainment audio</h3>
+      <p>FOH and monitor mixing, QLab playback, show communications, and live troubleshooting.</p>
+      <span class="signal-card-link">Open project</span>
+    </a>
+    <a class="signal-card signal-card-support" href="/projects/CIYLEDWall/">
+      <span class="signal-project-number">04</span>
+      <span class="signal-card-label">Christ in Youth · Touring · 2024</span>
+      <h3>Touring show systems</h3>
+      <p>LED wall build and operation across venues, alongside playback and graphics for live shows.</p>
+      <span class="signal-card-link">Open project</span>
+    </a>
+  </div>
 </section>
 
-<section class="signal-section" id="additional-audio">
+<section class="signal-section" id="musicals">
   <div class="signal-section-heading">
-    <p class="signal-kicker">Additional audio work</p>
-    <h2>Podcast and music projects</h2>
-    <p>Podcast and music work alongside the live production examples.</p>
+    <p class="signal-kicker">02 / Musical theatre</p>
+    <h2>Mixing stories live</h2>
+    <p>Musical theatre and performance work brings detailed cueing, clear vocals, and coordination across the room.</p>
   </div>
   <div class="signal-cards signal-cards-2">
+    <a class="signal-card" href="/projects/MusicalsAndLivePerformance/">
+      <span class="signal-card-label">Ozark Christian College · Silver Dollar City</span>
+      <h3>Musicals and live performances</h3>
+      <p>Line-by-line musical theatre mixing at OCC, plus theatrical, circus, and guest productions at SDC.</p>
+      <span class="signal-card-link">Open project</span>
+    </a>
     <a class="signal-card signal-card-media" href="/projects/Podcasting/">
       <img class="signal-card-image" src="/assets/img/TrailBlazers.png" alt="Trail Blazers podcast artwork" loading="lazy">
       <span class="signal-card-label">Podcast · Collaboration</span>
@@ -45,40 +67,28 @@ nav: false
       <p>A satire podcast created with Israel Tuttle.</p>
       <span class="signal-card-link">Listen on Spotify</span>
     </a>
+  </div>
+</section>
+
+<section class="signal-section" id="creative-work">
+  <div class="signal-section-heading">
+    <p class="signal-kicker">03 / Creative work</p>
+    <h2>Audio and video outside the show</h2>
+    <p>Selected independent music and video work from the original portfolio.</p>
+  </div>
+  <div class="signal-cards">
     <a class="signal-card signal-card-media" href="/projects/Songs/">
       <img class="signal-card-image" src="/assets/img/ThousandHallelujahs.png" alt="A Thousand Hallelujahs artwork" loading="lazy">
       <span class="signal-card-label">Music · Selected work</span>
       <h3>Music projects</h3>
-      <p>Selected songs linked from my earlier portfolio.</p>
+      <p>Selected songs from my earlier portfolio.</p>
       <span class="signal-card-link">Open music page</span>
-    </a>
-  </div>
-</section>
-
-<section class="signal-section" id="video">
-  <div class="signal-section-heading">
-    <p class="signal-kicker">02 / Supporting skills</p>
-    <h2>Video and event systems</h2>
-    <p>Touring LED production and video projects complement the audio work.</p>
-  </div>
-  <div class="signal-cards">
-    <a class="signal-card" href="/projects/CIYLEDWall/">
-      <span class="signal-card-label">Christ in Youth · 2024</span>
-      <h3>Touring LED wall production</h3>
-      <p>Built, configured, and operated LED walls with more than 150 panels across venues.</p>
-      <span class="signal-card-link">Open project</span>
-    </a>
-    <a class="signal-card" href="/projects/AnswersInGenesisAV/">
-      <span class="signal-card-label">Answers in Genesis · 2026</span>
-      <h3>Live event and exhibit AV</h3>
-      <p>Audio, video, and lighting operation, plus exhibit system support.</p>
-      <span class="signal-card-link">Open project</span>
     </a>
     <a class="signal-card signal-card-media" href="/projects/lyricvid/">
       <img class="signal-card-image" src="/assets/img/lyricvid.jpeg" alt="Lyric video still" loading="lazy">
       <span class="signal-card-label">Video · Lyric video</span>
       <h3>A Thousand Hallelujahs</h3>
-      <p>Lyric video for “A Thousand Hallelujahs.”</p>
+      <p>A lyric video from my music work.</p>
       <span class="signal-card-link">Watch sample</span>
     </a>
     <a class="signal-card signal-card-media" href="/projects/IsraelInterview/">
@@ -92,7 +102,7 @@ nav: false
 </section>
 
 <section class="signal-callout">
-  <p class="signal-kicker">Project media</p>
-  <p>I’m adding photos and short clips from the live audio work. For each case study, I’ll identify my role, the show context, and the production details shown in the sample.</p>
+  <p class="signal-kicker">More live audio samples coming</p>
+  <p>Photos and short clips will make the show work easier to picture. Each case study can pair a sample with my role, the production context, and the relevant tools or systems.</p>
   <a class="signal-text-link" href="/contact/">Contact me on LinkedIn</a>
 </section>
