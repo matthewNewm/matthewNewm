@@ -11,7 +11,7 @@ nav: false
 
 <section class="signal-contact-card">
   <div class="signal-contact-mark">
-    <img src="/assets/img/matthew-headshot.jpeg?v=2" alt="Headshot of Matthew Newman" width="78" height="78" loading="lazy">
+    <img src="/assets/img/matthew-headshot.jpeg?v=3" alt="Headshot of Matthew Newman" loading="lazy">
   </div>
   <div>
     <p class="signal-kicker">Professional contact</p>

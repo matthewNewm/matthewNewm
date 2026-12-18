@@ -12,7 +12,7 @@ nav: false
 <section class="signal-prose">
   <div class="signal-profile-intro">
     <div class="signal-profile-photo-frame">
-      <img src="/assets/img/matthew-headshot.jpeg?v=2" alt="Headshot of Matthew Newman" width="148" height="148" loading="lazy">
+      <img src="/assets/img/matthew-headshot.jpeg?v=3" alt="Headshot of Matthew Newman" loading="lazy">
     </div>
     <p>I’m a live audio engineer and production technician focused on clear, dependable shows. Video, lighting, and event systems round out my technical work.</p>
   </div>

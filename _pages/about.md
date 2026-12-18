@@ -18,9 +18,7 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
     </div>
   </div>
   <div class="signal-hero-graphic" aria-hidden="true">
-    <div class="signal-graphic-label">SOURCE &rarr; CONSOLE &rarr; AUDIENCE</div>
     <div class="signal-wave">{% for i in (1..56) %}<i style="--bar-index: {{ forloop.index0 }}"></i>{% endfor %}</div>
-    <div class="signal-graphic-footer"><span>LIVE SOUND</span><span>SIGNAL IN MOTION</span></div>
   </div>
 </section>
 

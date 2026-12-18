@@ -246,31 +246,6 @@ body.signal-body {
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
 }
 
-.signal-graphic-label,
-.signal-graphic-footer {
-  display: flex;
-  justify-content: space-between;
-  color: $signal-muted;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-}
-
-.signal-site .signal-graphic-label,
-.signal-site .signal-graphic-footer span {
-  color: $signal-muted !important;
-}
-
-.signal-site .signal-graphic-footer span:last-child {
-  color: $signal-accent !important;
-}
-
-.signal-graphic-footer {
-  padding-top: 16px;
-  border-top: 1px solid $signal-line;
-  color: $signal-accent;
-}
-
 .signal-wave {
   position: relative;
   overflow: hidden;
@@ -289,8 +264,9 @@ body.signal-body {
   border-radius: 8px;
   background: $signal-accent;
   opacity: 0.88;
-  animation: signal-bounce 850ms ease-in-out infinite alternate;
+  animation: signal-bounce 680ms cubic-bezier(0.35, 0, 0.65, 1) infinite alternate;
   animation-delay: calc(var(--bar-index, 0) * -47ms);
+  transform-origin: center;
 }
 
 .signal-wave::after {
@@ -308,12 +284,12 @@ body.signal-body {
 
 @keyframes signal-bounce {
   from {
-    transform: scaleY(0.28);
-    opacity: 0.5;
+    transform: scaleY(0.12);
+    opacity: 0.42;
   }
 
   to {
-    transform: scaleY(1.05);
+    transform: scaleY(1.18);
     opacity: 1;
   }
 }
@@ -330,12 +306,15 @@ body.signal-body {
 
 .signal-wave i:nth-child(3n) {
   --bar: 72%;
+  animation-duration: 560ms;
 }
 .signal-wave i:nth-child(4n) {
   --bar: 48%;
+  animation-duration: 760ms;
 }
 .signal-wave i:nth-child(5n) {
   --bar: 92%;
+  animation-duration: 920ms;
 }
 .signal-wave i:nth-child(7n) {
   --bar: 60%;
@@ -552,23 +531,6 @@ body.signal-body {
   object-fit: cover;
 }
 
-.signal-project-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.signal-project-gallery img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: contain;
-  border: 1px solid $signal-line;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.2);
-}
-
 .signal-card-image {
   width: calc(100% + 48px);
   height: 150px;
@@ -594,6 +556,7 @@ body.signal-body {
 }
 
 .signal-profile-photo-frame {
+  position: relative;
   width: 148px;
   height: 148px;
   overflow: hidden;
@@ -603,12 +566,13 @@ body.signal-body {
 
 .signal-profile-photo-frame img {
   display: block;
-  width: 125%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
   height: 125%;
   max-width: none;
-  margin-left: -12.5%;
-  object-fit: cover;
-  object-position: center top;
+  transform: translateX(-50%);
 }
 
 .signal-profile-intro p {
@@ -659,22 +623,25 @@ body.signal-body {
 }
 
 .signal-contact-mark {
+  position: relative;
   display: block;
   width: 78px;
   height: 78px;
   overflow: hidden;
+  clip-path: circle(50% at 50% 50%);
   border: 1px solid rgba(103, 232, 208, 0.48);
   border-radius: 50%;
 }
 
 .signal-contact-mark img {
   display: block;
-  width: 125%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
   height: 125%;
   max-width: none;
-  margin-left: -12.5%;
-  object-fit: cover;
-  object-position: center top;
+  transform: translateX(-50%);
 }
 
 .signal-contact-card p:not(.signal-kicker) {
@@ -858,10 +825,6 @@ body.signal-body {
   }
 
   .signal-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .signal-project-gallery {
     grid-template-columns: 1fr;
   }
 

@@ -16,7 +16,3 @@ My work includes:
 - Mixing musical theatre line by line.
 - Coordinating wireless RF systems.
 - Training student operators on digital consoles, DANTE, ProPresenter, and QLab.
-
-## Media sample
-
-> **Media placeholder:** Add an FOH mix clip or production photo.

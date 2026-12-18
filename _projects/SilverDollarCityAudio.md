@@ -14,7 +14,3 @@ As an Entertainment & Events Technician Intern, I worked on theatrical, circus, 
 - Mixed FOH and monitors on digital consoles.
 - Ran QLab playback, show communications, and scene automation.
 - Troubleshot RF, IEM, and backline issues during performances.
-
-## Media sample
-
-> **Media placeholder:** Add a short mix clip or show-operation photo.

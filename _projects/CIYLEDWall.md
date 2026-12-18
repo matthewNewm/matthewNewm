@@ -14,7 +14,3 @@ As Touring Graphics Engineer for Christ in Youth, I built and operated LED walls
 - Configured and maintained LED wall systems.
 - Operated playback and graphics for lyrics, slides, and video.
 - Completed venue load-ins and load-outs on tour.
-
-## Media sample
-
-> **Media placeholder:** Add an LED wall build photo or show clip.

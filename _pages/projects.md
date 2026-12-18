@@ -17,6 +17,7 @@ nav: false
   </div>
   <div class="signal-cards signal-cards-2 signal-project-grid">
     <a class="signal-card signal-card-featured" href="/projects/AnswersInGenesisAV/">
+      <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.jpeg" alt="Stage production seen from a backstage AV position" loading="lazy">
       <span class="signal-project-number">01</span>
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
