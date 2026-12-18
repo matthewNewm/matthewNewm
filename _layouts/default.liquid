@@ -16,12 +16,14 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if page.signal_site %}signal-body{% elsif site.navbar_fixed and page.hide_site_chrome != true %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
-    {% include header.liquid %}
+    {% unless page.hide_site_chrome or page.signal_site %}
+      {% include header.liquid %}
+    {% endunless %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="{% if page.signal_site %}signal-layout-content{% else %}container mt-5{% endif %}" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -48,7 +50,9 @@
     </div>
 
     <!-- Footer -->
-    {% include footer.liquid %}
+    {% unless page.hide_site_chrome or page.signal_site %}
+      {% include footer.liquid %}
+    {% endunless %}
 
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}

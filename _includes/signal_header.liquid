@@ -1,0 +1,35 @@
+<header class="signal-topbar">
+  <div class="signal-shell signal-topbar-inner">
+    <a class="signal-brand" href="/" aria-label="Matthew Newman, home"><span>MN</span><i aria-hidden="true">/</i> live audio</a>
+    <nav class="signal-nav" aria-label="Main navigation">
+      <a
+        href="/projects/"
+        {% if page.url contains '/projects/' %}
+          aria-current="page"
+        {% endif %}
+        >Work</a
+      >
+      <a
+        href="/about/"
+        {% if page.url == '/about/' %}
+          aria-current="page"
+        {% endif %}
+        >About</a
+      >
+      <a
+        href="/cv/"
+        {% if page.url == '/cv/' %}
+          aria-current="page"
+        {% endif %}
+        >Resume</a
+      >
+      <a
+        href="/contact/"
+        {% if page.url == '/contact/' %}
+          aria-current="page"
+        {% endif %}
+        >Contact</a
+      >
+    </nav>
+  </div>
+</header>
