@@ -105,10 +105,13 @@
           const offbeat = tick % 4 >= 2;
           const duration = offbeat ? beat / 2 : beat / 4;
           const env = envelope(chordTime, duration, 140, 8);
-          sample = 0.039 * env * chords[bar].reduce((sum, note) => {
-            const phase = 2 * Math.PI * hz(note) * chordTime;
-            return sum + Math.sin(phase) + 0.24 * Math.sin(phase * 2);
-          }, 0);
+          sample =
+            0.039 *
+            env *
+            chords[bar].reduce((sum, note) => {
+              const phase = 2 * Math.PI * hz(note) * chordTime;
+              return sum + Math.sin(phase) + 0.24 * Math.sin(phase * 2);
+            }, 0);
         } else {
           const note = melody[bar][Math.floor(tick / 2)];
           const phase = 2 * Math.PI * hz(note) * eighth;

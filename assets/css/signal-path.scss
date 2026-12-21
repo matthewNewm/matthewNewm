@@ -1193,7 +1193,10 @@ body.signal-body {
 
 .backstage-scribble small {
   color: #91a3ac;
-  font: 0.59rem "SFMono-Regular", Consolas, monospace;
+  font:
+    0.59rem "SFMono-Regular",
+    Consolas,
+    monospace;
 }
 
 .backstage-channel h3 {
@@ -1209,7 +1212,10 @@ body.signal-body {
   align-content: center;
   gap: 4px;
   color: #aab7bd;
-  font: 0.62rem "SFMono-Regular", Consolas, monospace;
+  font:
+    0.62rem "SFMono-Regular",
+    Consolas,
+    monospace;
 }
 
 .backstage-pan label {
@@ -1334,7 +1340,10 @@ body.signal-body {
   align-items: flex-end;
   padding: 10px 0;
   color: #b2bec4;
-  font: 0.57rem "SFMono-Regular", Consolas, monospace;
+  font:
+    0.57rem "SFMono-Regular",
+    Consolas,
+    monospace;
 }
 
 .backstage-fader {
