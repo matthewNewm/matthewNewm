@@ -5,7 +5,7 @@ permalink: /projects/
 title: Projects | Matthew Newman
 signal_heading: Production work
 eyebrow: Selected projects
-description: Projects from my work in live audio, theatre, event production, and AV systems.
+description: Projects from my experiences in live events, theatre, and AV systems.
 nav: false
 ---
 
@@ -13,36 +13,36 @@ nav: false
   <div class="signal-section-heading">
     <p class="signal-kicker">01 / Live production</p>
     <h2>Work across different environments</h2>
-    <p>My work has taken me from weekly chapel services to theme park shows, attractions, and touring productions.</p>
+    <p>My work has taken me to events, themed entertainment, and touring productions.</p>
   </div>
   <div class="signal-cards signal-cards-2 signal-project-grid">
-    <a class="signal-card signal-card-featured" href="/projects/AnswersInGenesisAV/">
+    <a class="signal-card signal-card-featured" href="/projects/AiG/">
       <!-- Add this once I add images to others <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.jpeg" alt="Stage production seen from a AV position" loading="lazy">  --> 
       <span class="signal-project-number">01</span>
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
-      <p>Audio, video, and lighting for live events, as well as exhibit AV maintenance and troubleshooting.</p>
+      <p>Audio, video, and lighting for live events, plus exhibit AV maintenance and troubleshooting.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card" href="/projects/ChapelAudio/">
+    <a class="signal-card" href="/projects/Ozark/">
       <span class="signal-project-number">02</span>
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
-      <h3>Chapel, Theatre, and Campus Events</h3>
-      <p>FOH mixing, production direction, RF coordination, and training student teams for chapel, theatre, and campus events.</p>
+      <h3>Chapel, special event, and musical theatre production</h3>
+      <p>FOH mixing, production directing, large event setup, RF coordination, and training student teams for chapel, theatre, and events.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card" href="/projects/SilverDollarCityAudio/">
+    <a class="signal-card" href="/projects/SDC/">
       <span class="signal-project-number">03</span>
       <span class="signal-card-label">Silver Dollar City · 2025</span>
       <h3>Live entertainment audio</h3>
-      <p>FOH and monitor mixing, QLab playback, show communications, and live troubleshooting.</p>
+      <p>FOH and monitor mixing, QLab playback, dynamic show execution.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card signal-card-support" href="/projects/CIYLEDWall/">
+    <a class="signal-card signal-card-support" href="/projects/CIY/">
       <span class="signal-project-number">04</span>
       <span class="signal-card-label">Christ in Youth · Touring · 2024</span>
       <h3>Touring show systems</h3>
-      <p>Building and operating LED walls, playback, and graphics on tour.</p>
+      <p>Building and maintaining LED walls with more than 150 panels, plus playback and graphics across venues in the U.S.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
   </div>
@@ -50,58 +50,59 @@ nav: false
 
 <section class="signal-section" id="independent-work">
   <div class="signal-section-heading">
-    <p class="signal-kicker">02 / Independent work and technical support</p>
-    <h2>Event production and technical support</h2>
-    <p>Independent events, technical support, and volunteer production work.</p>
+    <p class="signal-kicker">02 / Independent work</p>
+    <h2>Event production contractor</h2>
   </div>
   <div class="signal-cards signal-cards-2">
-    <a class="signal-card" href="/projects/IndependentProductionSupport/">
+    <a class="signal-card" href="/projects/Contractor/">
       <span class="signal-card-label">Freelance · Regional events</span>
-      <h3>Independent production support</h3>
-      <p>Equipment requests, rental-house coordination, and event setup and operation.</p>
-      <span class="signal-card-link">Read case study</span>
+      <h3>Event production contractor</h3>
+      <p>Equipment planning, rental coordination, crew recruitment, and event setup and operation.</p>
+      <span class="signal-card-link">Open project</span>
     </a>
-    <a class="signal-card" href="/projects/ScannerSupport/">
-      <span class="signal-card-label">Samaritan's Purse</span>
-      <h3>Scanner and AV technical support</h3>
-      <p>Maintaining more than 50 scanning devices and providing technical support for volunteers.</p>
-      <span class="signal-card-link">Read case study</span>
-    </a>
-    <a class="signal-card" href="/projects/VolunteerProduction/">
-      <span class="signal-card-label">Volunteer · Churches and Mount Hermon</span>
+  </div>
+</section>
+
+<section class="signal-section" id="volunteer-work">
+  <div class="signal-section-heading">
+    <p class="signal-kicker">03 / Volunteer work and technical support</p>
+    <h2>Volunteer work and related technical support</h2>
+  </div>
+  <div class="signal-cards signal-cards-2">
+    <a class="signal-card" href="/projects/Volunteer/">
+      <span class="signal-card-label">Volunteer · Varying locations</span>
       <h3>Volunteer production work</h3>
       <p>Church AV support and upgrades, mentoring student technicians, and production for concerts and conferences.</p>
       <span class="signal-card-link">Open project</span>
+    </a>
+    <a class="signal-card" href="/projects/SP/">
+      <span class="signal-card-label">Samaritan's Purse · Seasonal role</span>
+      <h3>Scanner and AV technical support</h3>
+      <p>Maintaining more than 50 scanning devices and providing technical support for volunteers.</p>
+      <span class="signal-card-link">Read case study</span>
     </a>
   </div>
 </section>
 
 <section class="signal-section" id="musicals">
   <div class="signal-section-heading">
-    <p class="signal-kicker">03 / Musical theatre</p>
+    <p class="signal-kicker">04 / Musical theatre</p>
     <h2>Musical theatre and live performance</h2>
-    <p>My theatre credits and approach to preparing and mixing a show.</p>
+    <p>My theatre work and approach to preparing and mixing a show.</p>
   </div>
   <div class="signal-cards signal-cards-2">
-    <a class="signal-card" href="/projects/MusicalsAndLivePerformance/">
+    <a class="signal-card" href="/projects/Shows/">
       <span class="signal-card-label">Ozark Christian College · Silver Dollar City</span>
-      <h3>Musicals and live performances</h3>
-      <p>Line-by-line musical theatre mixing at OCC, plus theatrical, circus, and guest productions at SDC.</p>
+      <h3>Musicals and shows</h3>
+      <p>Line-by-line musical theatre mixing, theatrical productions, and circus shows.</p>
       <span class="signal-card-link">Read case study</span>
-    </a>
-    <a class="signal-card signal-card-media" href="/projects/Podcasting/">
-      <img class="signal-card-image" src="/assets/img/TrailBlazers.png" alt="Trail Blazers podcast artwork" loading="lazy">
-      <span class="signal-card-label">Podcast · Collaboration</span>
-      <h3>Trail Blazers</h3>
-      <p>A satire podcast created with Israel Tuttle.</p>
-      <span class="signal-card-link">Open project</span>
     </a>
   </div>
 </section>
 
 <section class="signal-section" id="creative-work">
   <div class="signal-section-heading">
-    <p class="signal-kicker">04 / Creative work</p>
+    <p class="signal-kicker">05 / Creative work</p>
     <h2>Music and video projects</h2>
     <p>A few of my other creative projects.</p>
   </div>

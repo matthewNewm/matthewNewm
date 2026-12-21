@@ -25,7 +25,7 @@ layout: default
     {% endif %}
     {% if page.resume %}
       <header class="signal-page-heading">
-        <p class="signal-kicker">Resume · Live audio & production</p>
+        <p class="signal-kicker">Resume · Live audio & event production</p>
         <h1>Résumé</h1>
         <p class="signal-lede">My experience, education, and certifications in audio and event production.</p>
       </header>
@@ -50,7 +50,7 @@ layout: default
       {% if page.case_studies %}
         <section class="signal-case-studies" aria-labelledby="case-study-heading">
           <div class="signal-section-heading">
-            <h2 id="case-study-heading">Behind the Mix</h2>
+            <h2 id="case-study-heading">Behind the Scenes</h2>
           </div>
           {% for study in page.case_studies %}
             <article class="signal-case-study">
@@ -64,8 +64,10 @@ layout: default
               <p>{{ study.challenge | escape }}</p>
               <h4>What I did</h4>
               <p>{{ study.approach | escape }}</p>
-              <h4>Outcome</h4>
-              <p>{{ study.outcome | escape }}</p>
+              {% if study.outcome %}
+                <h4>Outcome</h4>
+                <p>{{ study.outcome | escape }}</p>
+              {% endif %}
             </article>
           {% endfor %}
         </section>

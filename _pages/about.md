@@ -3,14 +3,14 @@ layout: signal
 signal_site: true
 permalink: /
 title: Matthew Newman | Live Audio Engineer
-description: Live audio, FOH and monitor mixing, sound design, and show production, with video and lighting experience.
+description: Live audio, FOH and monitor mixing, theatre sound designer, with video and lighting experience.
 ---
 
 <section class="signal-hero">
   <div class="signal-hero-copy">
     <p class="signal-kicker">Matthew Newman · Joplin, Missouri</p>
     <h1>Live audio<br><span>engineer.</span></h1>
-    <p class="signal-lede">I work in FOH and monitor mixing, sound design, and show operation for theatre, live entertainment, and campus events. I also have experience with video, lighting, and LED systems.</p>
+    <p class="signal-lede">I work in FOH and monitor mixing, sound design, and show operation for live entertainment, theatre, and touring. I also have experience with video, lighting, and LED systems.</p>
     <div class="signal-actions">
       <a class="signal-button" href="/projects/#live-production">See production work</a>
       <a class="signal-button signal-button-secondary" href="/cv/">View résumé</a>
@@ -31,33 +31,33 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
 
 <section class="signal-section" id="featured-work">
   <div class="signal-section-heading">
-    <p class="signal-kicker">Selected work</p>
+    <p class="signal-kicker">Featured work</p>
     <h2>Live production experience</h2>
     <a class="signal-text-link" href="/projects/">All work</a>
   </div>
   <div class="signal-cards signal-cards-2">
-    <a class="signal-card" href="/projects/AnswersInGenesisAV/">
+    <a class="signal-card" href="/projects/AiG/">
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
       <p>Event audio, video, and lighting, plus support for exhibit AV systems.</p>
       <span class="signal-card-link">View project</span>
     </a>
-    <a class="signal-card" href="/projects/ChapelAudio/">
+    <a class="signal-card" href="/projects/Ozark/">
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
-      <h3>Chapel, campus, and musical theatre</h3>
-      <p>FOH, sound design, line-by-line musical theatre mixing, and student team training.</p>
+      <h3>Chapel, special event, and musical theatre production</h3>
+      <p>FOH, sound design, line-by-line musical theatre mixing, and student training.</p>
       <span class="signal-card-link">View project</span>
     </a>
-    <a class="signal-card" href="/projects/SilverDollarCityAudio/">
+    <a class="signal-card" href="/projects/SDC/">
       <span class="signal-card-label">Silver Dollar City · 2025</span>
       <h3>Live entertainment audio</h3>
-      <p>FOH and monitor mixing, QLab playback, show communications, and troubleshooting.</p>
+      <p>FOH and monitor mixing, QLab playback, dynamic show execution.</p>
       <span class="signal-card-link">View project</span>
     </a>
-    <a class="signal-card signal-card-support" href="/projects/CIYLEDWall/">
+    <a class="signal-card signal-card-support" href="/projects/CIY/">
       <span class="signal-card-label">Christ in Youth · Touring</span>
       <h3>Touring show and LED systems</h3>
-      <p>Multi-venue LED wall setup, playback, graphics, and operation.</p>
+      <p>Multi-venue LED wall setup, playback, graphics, and operation across venues in the U.S.</p>
       <span class="signal-card-link">View project</span>
     </a>
   </div>
@@ -68,6 +68,6 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
     <p class="signal-kicker">About</p>
     <h2>Why I work in production</h2>
   </div>
-  <p>I enjoy the work that happens behind the scenes, especially mixing live shows. My goal in production is to remove distractions and allow people to focus on what is happening on stage. In ministry settings, that means helping people engage with the Gospel without technology getting in the way.</p>
+  <p>I enjoy working behind the scenes, especially mixing live shows. My goal is to remove distractions and allow people to focus on what is happening on stage without interruptions.</p>
   <a class="signal-text-link" href="/about/">More about me</a>
 </section>
