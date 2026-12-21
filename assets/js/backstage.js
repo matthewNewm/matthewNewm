@@ -6,12 +6,13 @@
   const recall = document.querySelector("#mix-recall");
   const trackSelect = document.querySelector("#mix-track");
   const tracks = {
-    pop: { name: "Soundcheck Pop", bpm: 132, genre: "SYNTH POP" },
-    funk: { name: "Pocket Funk", bpm: 112, genre: "FUNK" },
-    house: { name: "After Hours House", bpm: 124, genre: "HOUSE" },
-    chill: { name: "Late Night Lo-fi", bpm: 84, genre: "LO-FI" },
+    pop: { name: "Soundcheck Pop", bpm: 132, meter: 4, genre: "SYNTH POP", channels: ["Drums", "Bass", "Keys", "Lead"] },
+    orchestral: { name: "Orchestral", bpm: 100, meter: 4, genre: "ORCHESTRAL", channels: ["Timpani", "Cellos", "Strings", "Horns"] },
+    classical: { name: "Classical", bpm: 108, meter: 3, genre: "CLASSICAL", channels: ["Piano", "Cello", "Viola", "Violin"] },
+    jazz: { name: "Jazz", bpm: 118, meter: 4, genre: "JAZZ", channels: ["Brushes", "Upright Bass", "Piano", "Sax"] },
   };
   const strips = Array.from(document.querySelectorAll(".backstage-channel")).map((element) => ({
+    name: element.querySelector("h3"),
     fader: element.querySelector(".backstage-fader"),
     mute: element.querySelector(".backstage-mute"),
     solo: element.querySelector(".backstage-solo"),
@@ -133,149 +134,17 @@
     });
   }
 
-  // Distinct drum patterns, chord progressions, bass lines and melodies for the other sessions.
+  // Original genre-specific chamber, orchestral and jazz arrangements.
+  // Instrument stems use independent additive voices and percussion synthesis.
   function createAlternateLoops(audio, style) {
-    const beat = 60 / tracks[style].bpm;
-    const length = Math.round(beat * 32 * audio.sampleRate);
+    const track = tracks[style];
+    const beat = 60 / track.bpm;
+    const length = Math.round(beat * track.meter * 8 * audio.sampleRate);
     const buffers = Array.from({ length: 4 }, () => audio.createBuffer(1, length, audio.sampleRate));
     const data = buffers.map((buffer) => buffer.getChannelData(0));
-    const arrangements = {
-      funk: {
-        roots: [38, 38, 43, 43, 36, 36, 45, 43],
-        chords: [
-          [62, 65, 69, 72],
-          [62, 65, 69, 74],
-          [59, 62, 65, 67],
-          [59, 62, 65, 69],
-          [60, 64, 67, 71],
-          [60, 64, 67, 74],
-          [61, 64, 67, 69],
-          [59, 62, 65, 67],
-        ],
-        melody: [
-          [74, 77, 81, 79],
-          [77, 74, 72, 74],
-          [79, 77, 74, 71],
-          [74, 77, 79, 81],
-          [76, 79, 83, 79],
-          [76, 74, 72, 76],
-          [73, 76, 79, 81],
-          [79, 77, 74, 71],
-        ],
-        kick: [0, 0.75, 2, 2.75, 3.5],
-        snare: [1, 3],
-        bass: [
-          [0, 0.38, 0],
-          [0.75, 0.2, 12],
-          [1.25, 0.22, 7],
-          [1.75, 0.2, 0],
-          [2, 0.4, 0],
-          [2.75, 0.2, 7],
-          [3.25, 0.2, 10],
-          [3.75, 0.22, 12],
-        ],
-        keys: [
-          [0.5, 0.2],
-          [1.25, 0.2],
-          [2.5, 0.2],
-          [3.25, 0.22],
-        ],
-        lead: [
-          [0.25, 0.43],
-          [1.5, 0.25],
-          [2.25, 0.45],
-          [3.5, 0.3],
-        ],
-      },
-      house: {
-        roots: [44, 40, 47, 42, 44, 40, 47, 42],
-        chords: [
-          [56, 59, 63, 66],
-          [52, 56, 59, 63],
-          [59, 63, 66, 71],
-          [54, 58, 61, 66],
-          [56, 59, 63, 68],
-          [52, 56, 59, 64],
-          [59, 63, 66, 73],
-          [54, 58, 61, 68],
-        ],
-        melody: [
-          [68, 71, 75, 78],
-          [76, 75, 71, 68],
-          [71, 75, 78, 83],
-          [78, 73, 70, 73],
-          [75, 78, 80, 83],
-          [80, 76, 75, 71],
-          [71, 73, 75, 78],
-          [78, 75, 73, 70],
-        ],
-        kick: [0, 1, 2, 3],
-        snare: [1, 3],
-        bass: [
-          [0.5, 0.42, 0],
-          [1.5, 0.42, 0],
-          [2.5, 0.42, 12],
-          [3.5, 0.42, 0],
-        ],
-        keys: [
-          [0, 0.35],
-          [1.5, 0.28],
-          [2.5, 0.28],
-          [3, 0.65],
-        ],
-        lead: [
-          [0.25, 0.22],
-          [0.75, 0.22],
-          [2.25, 0.22],
-          [3.25, 0.52],
-        ],
-      },
-      chill: {
-        roots: [41, 38, 43, 36, 41, 38, 43, 36],
-        chords: [
-          [53, 57, 60, 64],
-          [50, 53, 57, 60],
-          [55, 58, 62, 65],
-          [48, 52, 55, 58],
-          [53, 57, 60, 67],
-          [50, 53, 57, 64],
-          [55, 58, 62, 69],
-          [48, 52, 55, 62],
-        ],
-        melody: [
-          [69, 72, 76, 74],
-          [65, 69, 72, 69],
-          [70, 74, 77, 74],
-          [67, 70, 72, 76],
-          [72, 76, 79, 76],
-          [69, 72, 74, 69],
-          [70, 74, 77, 79],
-          [76, 74, 72, 67],
-        ],
-        kick: [0, 1.75, 2.5],
-        snare: [1, 3],
-        bass: [
-          [0, 1.5, 0],
-          [1.75, 0.5, 7],
-          [2.5, 1.25, 0],
-        ],
-        keys: [
-          [0, 2.6],
-          [2.75, 1.1],
-        ],
-        lead: [
-          [0.5, 0.65],
-          [1.5, 0.4],
-          [2.25, 0.55],
-          [3.25, 0.6],
-        ],
-      },
-    };
-    const arrangement = arrangements[style];
     const hz = (note) => 440 * Math.pow(2, (note - 69) / 12);
-    const cycle = (frequency, t) => 2 * Math.PI * frequency * t;
-    const envelope = (t, duration, attack, decay) => Math.max(0, Math.min(1, t * attack, (duration - t) * 100)) * Math.exp(-t * decay);
-    let seed = 1297;
+    const wave = (phase) => Math.sin(phase);
+    let seed = 1771;
     const noise = () => {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       return (seed / 4294967296) * 2 - 1;
@@ -290,64 +159,170 @@
       }
     }
 
-    for (let bar = 0; bar < 8; bar++) {
-      const start = bar * 4;
-      arrangement.kick.forEach((position) => {
-        paint(0, start + position, 0.48, (t, duration) => {
-          const phase = 2 * Math.PI * (48 * t + 2.5 * (1 - Math.exp(-t * 45)));
-          return 0.22 * Math.sin(phase) * envelope(t, duration, 900, style === "house" ? 14 : 23);
-        });
-      });
-      arrangement.snare.forEach((position) => {
-        paint(0, start + position, 0.32, (t, duration) => {
-          const combined = noise() * 0.8 + Math.sin(cycle(180, t)) * 0.2;
-          return 0.115 * combined * envelope(t, duration, 1000, style === "chill" ? 30 : 21);
-        });
-      });
-      for (let tick = 0; tick < 8; tick++) {
-        const swing = style === "chill" && tick % 2 ? 0.08 : 0;
-        const accent = tick % 2 ? 1 : 0.45;
-        paint(0, start + tick / 2 + swing, 0.23, (t, duration) => {
-          const sizzle = noise() - noise();
-          return 0.025 * accent * sizzle * envelope(t, duration, 1300, tick % 2 ? 35 : 85);
-        });
-      }
-      arrangement.bass.forEach(([position, duration, interval]) => {
-        const frequency = hz(arrangement.roots[bar] + interval);
-        paint(1, start + position, duration, (t, seconds) => {
-          const phase = cycle(frequency, t);
-          const harmonic = style === "funk" ? 0.38 : style === "house" ? 0.25 : 0.12;
-          return 0.18 * envelope(t, seconds, 140, style === "chill" ? 1.5 : 4) * (Math.sin(phase) + harmonic * Math.sin(phase * 2));
-        });
-      });
-      arrangement.keys.forEach(([position, duration]) => {
-        paint(2, start + position, duration, (t, seconds) => {
-          const env = envelope(t, seconds, style === "chill" ? 35 : 180, style === "chill" ? 1.1 : 12);
-          const chord = arrangement.chords[bar].reduce((sum, note) => {
-            const phase = cycle(hz(note), t);
-            return sum + Math.sin(phase) + 0.2 * Math.sin(phase * 2 + 0.6 * Math.sin(phase));
-          }, 0);
-          return 0.045 * env * chord;
-        });
-      });
-      arrangement.lead.forEach(([position, duration], index) => {
-        const frequency = hz(arrangement.melody[bar][index]);
-        paint(3, start + position, duration, (t, seconds) => {
-          const phase = cycle(frequency, t);
-          const env = envelope(t, seconds, 160, style === "chill" ? 4 : 10);
-          const tone = Math.sin(phase + 0.4 * Math.sin(phase * 2)) + 0.18 * Math.sin(phase * 3);
-          return 0.14 * env * tone;
-        });
+    function playNote(channel, position, duration, note, voice, volume) {
+      const f = hz(note);
+      paint(channel, position, duration, (t, seconds) => {
+        const phase = 2 * Math.PI * f * t;
+        const bowed = voice === "strings" || voice === "cello" || voice === "violin" || voice === "viola";
+        const attack = bowed ? 12 : voice === "horn" || voice === "sax" ? 24 : 220;
+        const release = bowed ? 11 : 36;
+        const edge = Math.max(0, Math.min(1, t * attack, (seconds - t) * release));
+        const vibrato = Math.min(1, t * 3) * Math.sin(2 * Math.PI * 5.1 * t);
+        if (bowed) {
+          const p = phase + 0.32 * vibrato;
+          const ensemble = voice === "strings" ? 0.23 * wave(p * 1.002) + 0.23 * wave(p * 0.998) : 0;
+          const tone = wave(p) + 0.34 * wave(p * 2) + 0.22 * wave(p * 3) + 0.14 * wave(p * 4) + 0.09 * wave(p * 5);
+          return volume * edge * (tone + ensemble) * (0.92 + 0.08 * wave(t * 8));
+        }
+        if (voice === "horn" || voice === "sax") {
+          const p = phase + 0.3 * vibrato;
+          const tone = wave(p) + 0.3 * wave(2 * p) + 0.23 * wave(3 * p) + 0.09 * wave(5 * p);
+          return volume * edge * (tone + (voice === "sax" ? 0.04 * noise() : 0));
+        }
+        if (voice === "upright") {
+          return volume * edge * Math.exp(-t * 3.6) * (wave(phase) + 0.44 * wave(phase * 2) + 0.16 * wave(phase * 3));
+        }
+        // A percussive piano voice with decaying partials and slightly detuned strings.
+        const body = wave(phase) + 0.21 * wave(phase * 1.0015) + 0.07 * wave(phase * 0.9985);
+        const partials = 0.35 * wave(phase * 2.001) + 0.16 * wave(phase * 3.006) + 0.08 * wave(phase * 4.014);
+        return volume * edge * (body * Math.exp(-t * 2.3) + partials * Math.exp(-t * 6.4));
       });
     }
 
-    // Keep each stem within a conservative peak budget, even with every fader at unity.
-    const caps = [0.25, 0.17, 0.15, 0.13];
+    const orchestral = {
+      roots: [38, 34, 41, 36, 38, 34, 43, 33],
+      chords: [
+        [62, 65, 69],
+        [58, 62, 65],
+        [60, 65, 69],
+        [60, 64, 67],
+        [62, 65, 69],
+        [58, 62, 65],
+        [55, 62, 70],
+        [57, 61, 64],
+      ],
+      melody: [
+        [69, 72, 74, 77],
+        [77, 74, 72, 70],
+        [69, 72, 77, 76],
+        [74, 72, 67, 69],
+        [74, 77, 81, 77],
+        [77, 74, 70, 72],
+        [74, 70, 67, 70],
+        [69, 73, 76, 73],
+      ],
+    };
+    const classical = {
+      roots: [50, 45, 47, 42, 43, 50, 45, 50],
+      chords: [
+        [62, 66, 69],
+        [61, 64, 69],
+        [59, 62, 66],
+        [57, 62, 66],
+        [59, 62, 67],
+        [57, 62, 66],
+        [57, 61, 64],
+        [62, 66, 69],
+      ],
+      melody: [
+        [74, 78, 81, 78, 76, 74],
+        [73, 76, 81, 79, 76, 73],
+        [74, 78, 83, 81, 78, 74],
+        [69, 74, 78, 76, 74, 69],
+        [71, 74, 79, 78, 74, 71],
+        [69, 74, 78, 81, 78, 76],
+        [73, 76, 79, 76, 73, 69],
+        [74, 78, 81, 78, 74, 74],
+      ],
+    };
+    const jazz = {
+      roots: [38, 43, 36, 45, 38, 43, 36, 36],
+      chords: [
+        [62, 65, 69, 72],
+        [59, 62, 65, 69],
+        [60, 64, 67, 71],
+        [61, 64, 67, 71],
+        [62, 65, 69, 72],
+        [59, 62, 65, 69],
+        [60, 64, 67, 71],
+        [60, 64, 67, 69],
+      ],
+      melody: [
+        [74, 77, 76, 72, 69],
+        [71, 74, 77, 76, 74],
+        [72, 76, 79, 83, 79],
+        [73, 76, 79, 76, 73],
+        [74, 77, 81, 79, 77],
+        [74, 71, 74, 77, 71],
+        [72, 76, 79, 81, 79],
+        [76, 74, 72, 69, 72],
+      ],
+    };
+
+    for (let bar = 0; bar < 8; bar++) {
+      const start = bar * track.meter;
+      if (style === "orchestral") {
+        const { roots, chords, melody } = orchestral;
+        [0, 2.5].forEach((position) => {
+          const f = hz(roots[bar]);
+          paint(0, start + position, 1.3, (t, seconds) => {
+            const p = 2 * Math.PI * f * t;
+            const tone = wave(p) + 0.25 * wave(p * 1.59) + 0.12 * wave(p * 2.14);
+            return 0.17 * Math.exp(-t * 5) * Math.min(1, t * 1000, (seconds - t) * 30) * tone;
+          });
+        });
+        [0, 0.75, 1.5, 2, 2.75, 3.5].forEach((position, index) => {
+          playNote(1, start + position, 0.46, roots[bar] + 12 + (index % 3 === 2 ? 7 : 0), "cello", 0.09);
+        });
+        chords[bar].forEach((note) => playNote(2, start, 3.9, note, "strings", 0.052));
+        [0, 1.5, 2.5, 3.25].forEach((position, index) => {
+          const duration = [1.4, 0.9, 0.66, 0.68][index];
+          playNote(3, start + position, duration, melody[bar][index], "horn", 0.09);
+        });
+      } else if (style === "classical") {
+        const { roots, chords, melody } = classical;
+        for (let eighth = 0; eighth < 6; eighth++) {
+          const pianoNote = eighth === 0 ? roots[bar] : chords[bar][(eighth - 1) % 3];
+          playNote(0, start + eighth * 0.5, 0.9, pianoNote, "piano", 0.09);
+          playNote(3, start + eighth * 0.5, 0.47, melody[bar][eighth], "violin", 0.078);
+        }
+        playNote(1, start, 2.8, roots[bar], "cello", 0.095);
+        [0, 1, 2].forEach((position, index) => {
+          playNote(2, start + position, 0.94, chords[bar][(index + 1) % 3] - 12, "viola", 0.081);
+        });
+      } else {
+        const { roots, chords, melody } = jazz;
+        [0, 0.67, 1, 1.67, 2, 2.67, 3, 3.67].forEach((position) => {
+          const accent = Math.floor(position) % 2 ? 1 : 0.45;
+          paint(0, start + position, 0.27, (t, seconds) => {
+            const brush = noise() - noise();
+            return 0.055 * accent * brush * Math.exp(-t * 20) * Math.min(1, t * 600, (seconds - t) * 50);
+          });
+        });
+        [0, 1, 2, 3].forEach((position, index) => {
+          const note = [roots[bar], roots[bar] + 7, roots[bar] + 12, roots[(bar + 1) % 8] - 1][index];
+          playNote(1, start + position, 0.92, note, "upright", 0.12);
+        });
+        [0.67, 1.75, 3].forEach((position) => {
+          chords[bar].forEach((note) => playNote(2, start + position, 0.48, note, "piano", 0.044));
+        });
+        [0, 0.67, 1.67, 2.5, 3.5].forEach((position, index) => {
+          playNote(3, start + position, [0.55, 0.88, 0.69, 0.88, 0.44][index], melody[bar][index], "sax", 0.095);
+        });
+      }
+    }
+
+    // Add short room reflections and cap combined peak levels at unity.
+    const caps = [0.22, 0.17, 0.15, 0.14];
     data.forEach((samples, channel) => {
+      const delay = Math.round(audio.sampleRate * (style === "jazz" ? 0.035 : 0.047));
+      for (let i = length - 1; i >= delay * 2; i--) {
+        samples[i] += samples[i - delay] * 0.12 + samples[i - delay * 2] * 0.07;
+      }
       const peak = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
       const trim = Math.min(1, caps[channel] / Math.max(peak, 0.000001));
       for (let i = 0; i < length; i++) {
-        samples[i] *= trim * Math.min(1, i / 128, (length - 1 - i) / 128);
+        samples[i] *= trim * Math.min(1, i / 128, (length - 1 - i) / 256);
       }
     });
     return buffers;
@@ -470,7 +445,15 @@
     buffers = undefined;
     const track = tracks[trackSelect.value];
     document.querySelector("#mix-bpm").textContent = `${track.bpm} BPM`;
-    document.querySelector("#mix-genre").textContent = `4/4 · ${track.genre}`;
+    document.querySelector("#mix-genre").textContent = `${track.meter}/4 · ${track.genre}`;
+    channels.forEach((strip, index) => {
+      const name = track.channels[index];
+      strip.name.textContent = name;
+      strip.fader.setAttribute("aria-label", `${name} level`);
+      strip.pan.setAttribute("aria-label", `${name} pan`);
+      strip.mute.setAttribute("aria-label", `Mute ${name}`);
+      strip.solo.setAttribute("aria-label", `Solo ${name}`);
+    });
     status.textContent = `${track.name} selected · Press Play.`;
   });
 
