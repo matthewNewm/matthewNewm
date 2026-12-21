@@ -1122,7 +1122,10 @@ body.signal-body {
 .backstage-track label {
   margin: 0;
   color: #aab7bd;
-  font: 0.66rem "SFMono-Regular", Consolas, monospace;
+  font:
+    0.66rem "SFMono-Regular",
+    Consolas,
+    monospace;
   letter-spacing: 0.08em;
 }
 
