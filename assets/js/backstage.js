@@ -165,7 +165,8 @@
         analyser.getFloatTimeDomainData(samples);
         const peak = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
         const db = 20 * Math.log10(Math.max(peak, 0.000001));
-        strip.meters[index].style.setProperty("--level", Math.max(0, Math.min(1, (db + 60) / 60)).toFixed(3));
+        const cutoff = (100 * (1 - Math.max(0, Math.min(1, (db + 60) / 60)))).toFixed(1);
+        strip.meters[index].style.clipPath = `inset(${cutoff}% 0 0 0)`;
       });
     });
     frame = requestAnimationFrame(meterTick);
@@ -179,7 +180,7 @@
       source.disconnect();
     });
     sources = [];
-    strips.forEach((strip) => strip.meters.forEach((meter) => meter.style.setProperty("--level", "0")));
+    strips.forEach((strip) => strip.meters.forEach((meter) => (meter.style.clipPath = "inset(100% 0 0 0)")));
     play.textContent = "▶ Play";
     play.setAttribute("aria-pressed", "false");
     transport.textContent = "STOPPED";

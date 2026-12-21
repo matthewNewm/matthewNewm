@@ -1407,7 +1407,7 @@ body.signal-body {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, #20994f 0%, #56db6b 67%, #e9ce38 84%, #ea5948 98%);
-  clip-path: inset(calc((1 - var(--level, 0)) * 100%) 0 0 0);
+  clip-path: inset(100% 0 0 0);
 }
 
 .backstage-meter::after {
