@@ -20,6 +20,9 @@ body.signal-body {
 }
 
 .signal-site {
+  // The portfolio is always dark, regardless of the original theme's setting.
+  --global-text-color: #{$signal-ink};
+  --global-text-color-light: #{$signal-muted};
   --signal-ink: #{$signal-ink};
   --signal-muted: #{$signal-muted};
   --signal-accent: #{$signal-accent};

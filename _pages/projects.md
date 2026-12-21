@@ -4,7 +4,7 @@ signal_site: true
 permalink: /projects/
 title: Projects | Matthew Newman
 signal_heading: Production work
-eyebrow: Selected projects · Audio first
+eyebrow: Selected projects
 description: A closer look at event and exhibit AV, campus production, live entertainment, touring systems, and creative audio work.
 nav: false
 ---
@@ -94,13 +94,6 @@ nav: false
     <p>Selected independent music and video work from the original portfolio.</p>
   </div>
   <div class="signal-cards">
-    <a class="signal-card signal-card-media" href="/projects/Songs/">
-      <img class="signal-card-image" src="/assets/img/ThousandHallelujahs.png" alt="A Thousand Hallelujahs artwork" loading="lazy">
-      <span class="signal-card-label">Music · Selected work</span>
-      <h3>Music projects</h3>
-      <p>Selected songs from my earlier portfolio.</p>
-      <span class="signal-card-link">Open music page</span>
-    </a>
     <a class="signal-card signal-card-media" href="/projects/lyricvid/">
       <img class="signal-card-image" src="/assets/img/lyricvid.jpeg" alt="Lyric video still" loading="lazy">
       <span class="signal-card-label">Video · Lyric video</span>
@@ -115,11 +108,16 @@ nav: false
       <p>Interview video with Israel Tuttle.</p>
       <span class="signal-card-link">Watch sample</span>
     </a>
+    <a class="signal-card signal-card-media" href="/projects/Songs/">
+      <img class="signal-card-image" src="/assets/img/ThousandHallelujahs.png" alt="A Thousand Hallelujahs artwork" loading="lazy">
+      <span class="signal-card-label">Music · Selected work</span>
+      <h3>Music projects</h3>
+      <p>Selected songs from my earlier portfolio.</p>
+      <span class="signal-card-link">Open music page</span>
+    </a>
   </div>
 </section>
 
 <section class="signal-callout">
-  <p class="signal-kicker">More live audio samples coming</p>
-  <p>Photos and short clips will make the show work easier to picture. Each case study can pair a sample with my role, the production context, and the relevant tools or systems.</p>
   <a class="signal-text-link" href="/contact/">Contact me on LinkedIn</a>
 </section>
