@@ -55,8 +55,7 @@ sitemap: false
         <select id="music-key">
           {% assign keys = 'C,C♯,D,E♭,E,F,F♯,G,A♭,A,B♭,B' | split: ',' %} {% for key in keys %}
           <option value="{{ forloop.index0 }}">{{ key }} major</option>
-          {% endfor %}
-          {% for key in keys %}
+          {% endfor %} {% for key in keys %}
           <option value="{{ forloop.index0 | plus: 12 }}">{{ key }} minor</option>
           {% endfor %}
         </select>
@@ -113,7 +112,8 @@ sitemap: false
     <a class="signal-button signal-button-secondary" id="music-download" hidden>Download WAV</a>
     <p class="backstage-status" id="music-export-status" role="status">Exports use the current settings, output level, and a new arrangement.</p>
     <p class="music-note">
-      For show-critical playback, use the exported file. Live browser playback can be interrupted by background tab suspension, device sleep, or system audio changes.
+      For show-critical playback, use the exported file. Live browser playback can be interrupted by background tab suspension, device sleep, or
+      system audio changes.
     </p>
   </section>
 </div>

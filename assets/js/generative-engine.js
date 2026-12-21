@@ -173,7 +173,7 @@
         const count = standby ? 1 : energy > 0.55 ? 4 : random() < 0.5 ? 2 : 3;
         for (let i = 0; i < count; i++) {
           if (standby && index % 2) continue;
-          const at = count === 4 ? i : i * 3.5 / count + 0.35;
+          const at = count === 4 ? i : (i * 3.5) / count + 0.35;
           add("melody", orchestral ? "horn" : "bell", melodyNote(i, i === 0), at, count === 4 ? 0.87 : 1.15, velocity(0.063 * texture), 0.24);
         }
       } else if (style === "acoustic" || style === "jazz") {
@@ -186,14 +186,12 @@
         });
         if (jazz) {
           const comps = standby ? [0] : energy > 0.5 ? [swing, 1.5, 2 + swing, 3.5] : [0, 1 + swing, 3];
-          comps.forEach((at) =>
-            chord.forEach((note, i) => add("harmony", "piano", note, at, 0.7, velocity(0.026 * texture), i % 2 ? 0.28 : -0.28))
-          );
+          comps.forEach((at) => chord.forEach((note, i) => add("harmony", "piano", note, at, 0.7, velocity(0.026 * texture), i % 2 ? 0.28 : -0.28)));
         } else {
           const count = standby ? 4 : 8;
           for (let i = 0; i < count; i++) {
             const note = chord[(i + index) % chord.length];
-            add("harmony", "piano", note, i * 4 / count, 0.82, velocity(0.062 * texture), i % 2 ? 0.3 : -0.3);
+            add("harmony", "piano", note, (i * 4) / count, 0.82, velocity(0.062 * texture), i % 2 ? 0.3 : -0.3);
           }
         }
         if (!standby && energy > 0.12) {
@@ -236,7 +234,7 @@
     return { next };
   }
 
-  const table = Float32Array.from({ length: 4096 }, (_, i) => Math.sin(i * Math.PI * 2 / 4096));
+  const table = Float32Array.from({ length: 4096 }, (_, i) => Math.sin((i * Math.PI * 2) / 4096));
   const sine = (cycles) => table[Math.floor(cycles * 4096) & 4095];
   const instruments = {
     pad: { harmonics: [1, 0.18, 0.07], attack: 0.28, release: 0.38, decay: 0.05, chorus: 0.2, vibrato: 0.025 },
@@ -283,7 +281,7 @@
         const edge = Math.min(1, n / attack, (duration - n - 1) / release);
         let value = 0;
         if (voice) {
-          const p = phase + voice.vibrato * sine(n * 5.1 / sampleRate);
+          const p = phase + voice.vibrato * sine((n * 5.1) / sampleRate);
           for (let harmonic = 0; harmonic < voice.harmonics.length; harmonic++) {
             const pitch = event.voice === "bell" && harmonic === 2 ? 2.76 : harmonic + 1;
             value += sine(p * pitch) * voice.harmonics[harmonic];
