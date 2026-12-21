@@ -11,6 +11,12 @@ gallery:
   - src: /assets/img/ozark/christmas-carol-foh.webp
     alt: "Audio console with a view of the stage during A Christmas Carol"
     caption: "FOH position for A Christmas Carol"
+  - src: /assets/img/ozark/christmas-post-cast.webp
+    alt: "Cast of The Christmas Post on the stage set"
+    caption: "The Christmas Post cast (2026)"
+  - src: /assets/img/ozark/christmas-post-crew.webp
+    alt: "Technical crew standing in front of the stage set"
+    caption: "The Christmas Post production crew (2026)"
   - src: /assets/img/sdc/circus.webp
     alt: "Silver Dollar City circus stage with curtains and stage lighting"
     caption: "Circus production at Silver Dollar City"

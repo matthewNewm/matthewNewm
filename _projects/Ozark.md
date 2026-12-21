@@ -14,6 +14,18 @@ gallery:
   - src: /assets/img/ozark/christmas-carol-foh.webp
     alt: "Front-of-house audio console and TheatreMix screen during A Christmas Carol"
     caption: "FOH position for A Christmas Carol"
+  - src: /assets/img/ozark/chapel-lighting.webp
+    alt: "A chapel worship service with colorful stage lighting"
+    caption: "Chapel lighting"
+  - src: /assets/img/ozark/getaway-setup.webp
+    alt: "Event venue with LED screens, lighting, and seating ready for Getaway"
+    caption: "Getaway middle school event setup"
+  - src: /assets/img/ozark/christmas-post-cast.webp
+    alt: "Cast of The Christmas Post on the stage set"
+    caption: "The Christmas Post cast (2026)"
+  - src: /assets/img/ozark/christmas-post-crew.webp
+    alt: "Technical crew standing in front of the stage set"
+    caption: "The Christmas Post production crew (2026)"
 importance: 1
 category: audio
 case_studies:

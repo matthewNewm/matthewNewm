@@ -10,10 +10,10 @@ image_alt: "Christ in Youth live session with lyrics on a large LED wall"
 gallery:
   - src: /assets/img/ciy/event-control.webp
     alt: "Live stage production and playback computer seen from the control position"
-    caption: "Event production"
+    caption: "Custom LED Wall config"
   - src: /assets/img/ciy/playback.webp
     alt: "Playback and graphics computers with a live stage in the background"
-    caption: "Graphics and playback position"
+    caption: "Propresenter and playback"
   - src: /assets/img/ciy/team.webp
     alt: "Production team standing in front of the LED wall"
     caption: "Production team"

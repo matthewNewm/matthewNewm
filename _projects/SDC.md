@@ -11,12 +11,9 @@ gallery:
   - src: /assets/img/sdc/arbour-season.webp
     alt: "Arbour Season performing on an outdoor stage"
     caption: "Arbour Season"
-  - src: /assets/img/sdc/arbour-season-wide.webp
-    alt: "Wide view of the outdoor stage for Arbour Season"
-    caption: "Arbour Season stage"
   - src: /assets/img/sdc/live-show.webp
     alt: "Live performers on an illuminated outdoor stage at night"
-    caption: "Live entertainment"
+    caption: "Drone & fireworks preshow"
   - src: /assets/img/sdc/wild-west-show.webp
     alt: "Group standing on the Wild West show set"
     caption: "Wild West show"

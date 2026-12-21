@@ -7,6 +7,25 @@ title: Live Event and Exhibit AV
 description: "Live event audio, video, and lighting, as well as exhibit AV support."
 image: /assets/img/ark-av/ark-av-header.webp
 image_alt: "Stage production seen from an AV position"
+gallery:
+  - src: /assets/img/ark-av/monitor-mixing.webp
+    alt: "Monitor mixing position beside a brightly lit stage"
+    caption: "Monitor mixing"
+  - src: /assets/img/ark-av/guest-artist.webp
+    alt: "Guest performers on an outdoor stage"
+    caption: "Guest artist"
+  - src: /assets/img/ark-av/matthew-west.webp
+    alt: "Matthew West concert stage seen from the audio position"
+    caption: "Matthew West"
+  - src: /assets/img/ark-av/astronaut-encounter.webp
+    alt: "Astronaut presentation on stage with two large screens"
+    caption: "Astronaut Encounter"
+  - src: /assets/img/ark-av/k9-demo.webp
+    alt: "Stage lit with blue and white spotlights"
+    caption: "K9 demo"
+  - src: /assets/img/ark-av/ark.webp
+    alt: "Exterior of the Ark Encounter"
+    caption: "Ark Encounter"
 importance: 3
 category: video
 case_studies:
