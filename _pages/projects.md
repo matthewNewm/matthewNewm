@@ -17,7 +17,7 @@ nav: false
   </div>
   <div class="signal-cards signal-cards-2 signal-project-grid">
     <a class="signal-card signal-card-featured" href="/projects/AnswersInGenesisAV/">
-      <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.jpeg" alt="Stage production seen from a backstage AV position" loading="lazy">
+      <!-- Add this once I add images to others <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.jpeg" alt="Stage production seen from a AV position" loading="lazy">  --> 
       <span class="signal-project-number">01</span>
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
@@ -27,8 +27,8 @@ nav: false
     <a class="signal-card" href="/projects/ChapelAudio/">
       <span class="signal-project-number">02</span>
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
-      <h3>Chapel and campus audio</h3>
-      <p>Weekly services, campus events, musical theatre mixing, RF coordination, and student operator training.</p>
+      <h3>Chapel, Theatre, and Campus Events</h3>
+      <p>FOH audio for musical theatre, directed and ran weekly chapel services, campus events, RF coordination, and student training.</p>
       <span class="signal-card-link">Open project</span>
     </a>
     <a class="signal-card" href="/projects/SilverDollarCityAudio/">
