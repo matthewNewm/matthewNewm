@@ -45,12 +45,6 @@
       description:
         - Maintain and repair 50+ scanning devices and provide technical support to volunteers.
         - Support audiovisual production with ProPresenter and a Roland VR-50HD MK II mixer.
-    - title: Information Technology Consultant
-      institution: Felton Bible Church, Felton, CA
-      year: January 2015 – March 2025
-      description:
-        - Recommended production equipment and technical workflow upgrades.
-        - Upgraded and maintained campus network infrastructure.
 
 - title: Education
   type: time_table
@@ -71,6 +65,28 @@
       description:
         - Plan and lead weekly chapel services with pastors, musicians, and production teams.
         - Play keys on one of three chapel teams and coordinate rehearsals and service flow.
+
+- title: Volunteer Production Experience
+  type: time_table
+  contents:
+    - title: Church AV and Technology Volunteer
+      institution: Various churches
+      year: Since 2015
+      description:
+        - Operated sound, slides, and cameras for services and events.
+        - Recommended and implemented equipment and workflow upgrades.
+        - Maintained network infrastructure and provided technical support and volunteer training.
+    - title: Volunteer Sound Mentor
+      institution: College Heights Christian Church, Joplin, MO
+      year: 2024
+      description:
+        - Mentored middle school students in soundboard operation for their youth group.
+    - title: Volunteer Event Production
+      institution: Mount Hermon Christian Camp and Conference Center, CA
+      year: 2021–2023
+      description:
+        - Operated lighting, cameras, video switching, and ProPresenter for concerts and events.
+        - Operated three PTZ cameras for the AIM conference in May 2022.
 
 - title: Certifications
   type: list

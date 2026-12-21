@@ -68,6 +68,6 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
     <p class="signal-kicker">About</p>
     <h2>Why I work in production</h2>
   </div>
-  <p>I enjoy the work that happens behind the scenes, especially mixing live shows. My goal in production is to support the people on stage and remove distractions for the audience. Ministry has shaped how I approach that work.</p>
+  <p>I enjoy the work that happens behind the scenes, especially mixing live shows. My goal in production is to remove distractions and allow people to focus on what is happening on stage. In ministry settings, that means helping people engage with the Gospel without technology getting in the way.</p>
   <a class="signal-text-link" href="/about/">More about me</a>
 </section>

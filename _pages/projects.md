@@ -52,13 +52,13 @@ nav: false
   <div class="signal-section-heading">
     <p class="signal-kicker">02 / Independent work and technical support</p>
     <h2>Event production and technical support</h2>
-    <p>Other work in event planning, church AV, and technical support.</p>
+    <p>Independent events, technical support, and volunteer production work.</p>
   </div>
   <div class="signal-cards signal-cards-2">
     <a class="signal-card" href="/projects/IndependentProductionSupport/">
-      <span class="signal-card-label">Freelance · Regional events and churches</span>
+      <span class="signal-card-label">Freelance · Regional events</span>
       <h3>Independent production support</h3>
-      <p>Equipment requests, rental-house coordination, event setup and operation, and church technology projects.</p>
+      <p>Equipment requests, rental-house coordination, and event setup and operation.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
     <a class="signal-card" href="/projects/ScannerSupport/">
@@ -66,6 +66,12 @@ nav: false
       <h3>Scanner and AV technical support</h3>
       <p>Maintaining more than 50 scanning devices and providing technical support for volunteers.</p>
       <span class="signal-card-link">Read case study</span>
+    </a>
+    <a class="signal-card" href="/projects/VolunteerProduction/">
+      <span class="signal-card-label">Volunteer · Churches and Mount Hermon</span>
+      <h3>Volunteer production work</h3>
+      <p>Church AV support and upgrades, mentoring student technicians, and production for concerts and conferences.</p>
+      <span class="signal-card-link">Open project</span>
     </a>
   </div>
 </section>
