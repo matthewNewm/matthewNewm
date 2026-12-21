@@ -5,6 +5,21 @@ project_detail: true
 eyebrow: Silver Dollar City · 2025
 title: Live Entertainment Audio
 description: "FOH and monitor mixing, QLab playback, and show operation at Silver Dollar City."
+image: /assets/img/sdc/circus.webp
+image_alt: "Silver Dollar City circus stage with illuminated red curtains"
+gallery:
+  - src: /assets/img/sdc/arbour-season.webp
+    alt: "Arbour Season performing on an outdoor stage"
+    caption: "Arbour Season"
+  - src: /assets/img/sdc/arbour-season-wide.webp
+    alt: "Wide view of the outdoor stage for Arbour Season"
+    caption: "Arbour Season stage"
+  - src: /assets/img/sdc/live-show.webp
+    alt: "Live performers on an illuminated outdoor stage at night"
+    caption: "Live entertainment"
+  - src: /assets/img/sdc/wild-west-show.webp
+    alt: "Group standing on the Wild West show set"
+    caption: "Wild West show"
 importance: 2
 category: audio
 case_studies:

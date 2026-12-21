@@ -5,6 +5,18 @@ project_detail: true
 eyebrow: Ozark Christian College · Silver Dollar City
 title: Musicals and Shows
 description: "Sound design and line-by-line mixing for musical theatre, plus live show mixing at Silver Dollar City."
+image: /assets/img/ozark/christmas-carol.webp
+image_alt: "Cast of A Christmas Carol on the Ozark Christian College stage"
+gallery:
+  - src: /assets/img/ozark/christmas-carol-foh.webp
+    alt: "Audio console with a view of the stage during A Christmas Carol"
+    caption: "FOH position for A Christmas Carol"
+  - src: /assets/img/sdc/circus.webp
+    alt: "Silver Dollar City circus stage with curtains and stage lighting"
+    caption: "Circus production at Silver Dollar City"
+  - src: /assets/img/sdc/wild-west-show.webp
+    alt: "Group standing on a Western-themed show set"
+    caption: "Wild West show at Silver Dollar City"
 importance: 2
 category: audio
 case_studies:

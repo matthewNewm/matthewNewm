@@ -5,6 +5,8 @@ project_detail: true
 eyebrow: Ark Encounter & Creation Museum · 2026
 title: Live Event and Exhibit AV
 description: "Live event audio, video, and lighting, as well as exhibit AV support."
+image: /assets/img/ark-av/ark-av-header.webp
+image_alt: "Stage production seen from an AV position"
 importance: 3
 category: video
 case_studies:

@@ -5,6 +5,15 @@ project_detail: true
 eyebrow: Ozark Christian College · 2023–present
 title: Chapel, Special Event, and Musical Theatre Production
 description: "FOH mixing, sound design, production directing, and student training."
+image: /assets/img/ozark/chapel.webp
+image_alt: "Ozark Christian College chapel worship service with stage lighting and an audience"
+gallery:
+  - src: /assets/img/ozark/christmas-carol.webp
+    alt: "Cast of A Christmas Carol on stage"
+    caption: "A Christmas Carol (2025)"
+  - src: /assets/img/ozark/christmas-carol-foh.webp
+    alt: "Front-of-house audio console and TheatreMix screen during A Christmas Carol"
+    caption: "FOH position for A Christmas Carol"
 importance: 1
 category: audio
 case_studies:

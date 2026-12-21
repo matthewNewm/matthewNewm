@@ -16,29 +16,32 @@ nav: false
     <p>My work has taken me to events, themed entertainment, and touring productions.</p>
   </div>
   <div class="signal-cards signal-cards-2 signal-project-grid">
-    <a class="signal-card signal-card-featured" href="/projects/AiG/">
-      <!-- Add this once I add images to others <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.jpeg" alt="Stage production seen from a AV position" loading="lazy">  --> 
+    <a class="signal-card signal-card-featured signal-card-photo" href="/projects/AiG/">
+      <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.webp" alt="Stage production seen from an AV position" loading="lazy">
       <span class="signal-project-number">01</span>
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
       <p>Audio, video, and lighting for live events, plus exhibit AV maintenance and troubleshooting.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card" href="/projects/Ozark/">
+    <a class="signal-card signal-card-photo" href="/projects/Ozark/">
+      <img class="signal-card-image" src="/assets/img/ozark/chapel.webp" alt="Ozark Christian College chapel worship service with stage lighting and an audience" loading="lazy">
       <span class="signal-project-number">02</span>
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
       <h3>Chapel, special event, and musical theatre production</h3>
       <p>FOH mixing, production directing, large event setup, RF coordination, and training student teams for chapel, theatre, and events.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card" href="/projects/SDC/">
+    <a class="signal-card signal-card-photo" href="/projects/SDC/">
+      <img class="signal-card-image" src="/assets/img/sdc/circus.webp" alt="Silver Dollar City circus stage with illuminated red curtains" loading="lazy">
       <span class="signal-project-number">03</span>
       <span class="signal-card-label">Silver Dollar City · 2025</span>
       <h3>Live entertainment audio</h3>
       <p>FOH and monitor mixing, QLab playback, dynamic show execution.</p>
       <span class="signal-card-link">Read case study</span>
     </a>
-    <a class="signal-card signal-card-support" href="/projects/CIY/">
+    <a class="signal-card signal-card-support signal-card-photo" href="/projects/CIY/">
+      <img class="signal-card-image" src="/assets/img/ciy/led-wall.webp" alt="Christ in Youth live session with lyrics on a large LED wall" loading="lazy">
       <span class="signal-project-number">04</span>
       <span class="signal-card-label">Christ in Youth · Touring · 2024</span>
       <h3>Touring show systems</h3>
@@ -91,7 +94,8 @@ nav: false
     <p>My theatre work and approach to preparing and mixing a show.</p>
   </div>
   <div class="signal-cards signal-cards-2">
-    <a class="signal-card" href="/projects/Shows/">
+    <a class="signal-card signal-card-photo" href="/projects/Shows/">
+      <img class="signal-card-image" src="/assets/img/ozark/christmas-carol.webp" alt="Cast of A Christmas Carol on the Ozark Christian College stage" loading="lazy">
       <span class="signal-card-label">Ozark Christian College · Silver Dollar City</span>
       <h3>Musicals and shows</h3>
       <p>Line-by-line musical theatre mixing, theatrical productions, and circus shows.</p>

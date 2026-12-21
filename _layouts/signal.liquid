@@ -19,7 +19,12 @@ layout: default
           </a>
         {% endif %}
         {% if page.image %}
-          <img class="signal-project-image" src="{{ page.image | relative_url }}" alt="{{ page.title }} project still" loading="lazy">
+          <img
+            class="signal-project-image"
+            src="{{ page.image | relative_url }}"
+            alt="{{ page.image_alt | default: page.title | escape }}"
+            loading="lazy"
+          >
         {% endif %}
       </header>
     {% endif %}
@@ -47,6 +52,25 @@ layout: default
       <article class="signal-prose signal-project-prose">
         {{ content }}
       </article>
+      {% if page.gallery %}
+        <section class="signal-photo-gallery" aria-labelledby="project-photos-heading">
+          <div class="signal-section-heading">
+            <h2 id="project-photos-heading">Photos</h2>
+          </div>
+          <div class="signal-gallery-grid">
+            {% for photo in page.gallery %}
+              <figure class="signal-gallery-item">
+                <a href="{{ photo.src | relative_url }}" aria-label="View full photo: {{ photo.alt | escape }}">
+                  <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+                </a>
+                {% if photo.caption %}
+                  <figcaption>{{ photo.caption | escape }}</figcaption>
+                {% endif %}
+              </figure>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
       {% if page.case_studies %}
         <section class="signal-case-studies" aria-labelledby="case-study-heading">
           <div class="signal-section-heading">
