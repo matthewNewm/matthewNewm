@@ -13,7 +13,7 @@ sitemap: false
     <div class="backstage-heading">
       <div>
         <h2 id="mixer-title">Mixing console</h2>
-        <p>Mix an original 132 BPM instrumental. Start with your device volume low.</p>
+        <p>Choose an original instrumental to mix. Start with your device volume low.</p>
       </div>
     </div>
     <div class="backstage-desk">
@@ -21,8 +21,17 @@ sitemap: false
         <div class="backstage-desk-brand"><strong>MN / LIVE AUDIO</strong><small>4-channel digital mixer</small></div>
         <div class="backstage-lcd">
           <span id="mix-transport">STOPPED</span>
-          <strong>132 BPM</strong>
-          <span>4/4 · SYNTH POP</span>
+          <strong id="mix-bpm">132 BPM</strong>
+          <span id="mix-genre">4/4 · SYNTH POP</span>
+        </div>
+        <div class="backstage-track">
+          <label for="mix-track">TRACK SELECT</label>
+          <select id="mix-track">
+            <option value="pop">Soundcheck Pop</option>
+            <option value="funk">Pocket Funk</option>
+            <option value="house">After Hours House</option>
+            <option value="chill">Late Night Lo-fi</option>
+          </select>
         </div>
         <div class="backstage-actions">
           <button class="backstage-transport" type="button" id="mix-play" aria-pressed="false">▶ Play</button>

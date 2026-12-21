@@ -1113,6 +1113,32 @@ body.signal-body {
   grid-column: 1 / -1;
 }
 
+.backstage-track {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.backstage-track label {
+  margin: 0;
+  color: #aab7bd;
+  font: 0.66rem "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.backstage-track select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid #626d74;
+  border-radius: 4px;
+  background: #172128;
+  color: #f3f6f8;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
 .backstage-transport {
   min-height: 36px;
   padding: 6px 12px;
