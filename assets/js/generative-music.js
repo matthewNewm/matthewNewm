@@ -22,6 +22,7 @@
   let composer;
   let room;
   let liveConfig;
+  let liveSamples;
   let playing = false;
   let starting = false;
   let generation = 0;
@@ -136,7 +137,7 @@
   }
 
   function scheduleMeasure(measure) {
-    const rendered = engine.renderBar(measure, context.sampleRate, liveConfig.tempo, room);
+    const rendered = engine.renderBar(measure, context.sampleRate, liveConfig.tempo, room, liveSamples);
     const buffer = context.createBuffer(2, rendered.left.length, context.sampleRate);
     buffer.copyToChannel(rendered.left, 0);
     buffer.copyToChannel(rendered.right, 1);
@@ -217,6 +218,9 @@
       if (!context) initializeAudio();
       await context.resume();
       if (token !== generation) return;
+      status.textContent = "Loading recorded instruments…";
+      liveSamples = await globalThis.GenerativeSamples.load(liveConfig.style, context);
+      if (token !== generation) return;
       composer = engine.createComposer(liveConfig, seed());
       room = engine.createRoom(context.sampleRate);
       mode = "play";
@@ -237,7 +241,7 @@
         animate();
       }
     } catch {
-      if (token === generation) finish("Audio could not start in this browser.");
+      if (token === generation) finish("Audio or recorded instruments could not load. Check the connection and try again.");
     }
   });
 
@@ -317,7 +321,7 @@
     return header;
   }
 
-  exportButton.addEventListener("click", () => {
+  exportButton.addEventListener("click", async () => {
     if (playing || starting || worker) return;
     const config = settings();
     if (!Object.values(config.layers).some(Boolean) || config.volume === 0) {
@@ -358,9 +362,14 @@
       worker.addEventListener("error", () => {
         if (worker === activeWorker) cancelExport("The export worker could not start in this browser.");
       });
-      worker.postMessage({ config, seed: seed(), minutes });
+      exportStatus.textContent = "Loading recorded instruments for export…";
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const decoder = context || new Offline(1, 1, 44100);
+      const samples = await globalThis.GenerativeSamples.load(config.style, decoder);
+      if (worker !== activeWorker) return;
+      worker.postMessage({ config, seed: seed(), minutes, samples });
     } catch {
-      cancelExport("WAV export is not supported in this browser.");
+      if (worker) cancelExport("WAV export or recorded instruments could not load. Check the connection and try again.");
     }
   });
 

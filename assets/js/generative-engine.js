@@ -1,8 +1,8 @@
-/* Pure composition and synthesis shared by the live player and the export worker. */
+/* Seeded composition and recorded-sample rendering, shared by live playback and WAV export. */
 (() => {
   const styles = {
-    ambient: { name: "Ambient", bpm: 92, voices: ["Soft percussion", "Warm bass", "Atmospheric pad", "Bells"] },
-    orchestral: { name: "Orchestral", bpm: 96, voices: ["Timpani", "Cellos", "Strings", "Horns"] },
+    ambient: { name: "Piano", bpm: 76, voices: ["Soft cymbal", "Low piano", "Piano accompaniment", "Piano melody"] },
+    orchestral: { name: "Orchestral", bpm: 82, voices: ["Soft cymbal", "Cellos", "Violin section", "Flute"] },
     acoustic: { name: "Acoustic", bpm: 106, voices: ["Brushes", "Upright bass", "Piano", "Plucked guitar"] },
     jazz: { name: "Jazz", bpm: 112, voices: ["Brush kit", "Walking bass", "Jazz piano", "Sax"] },
     electronic: { name: "Electronic", bpm: 122, voices: ["Electronic drums", "Synth bass", "Synth chords", "Synth lead"] },
@@ -139,11 +139,12 @@
       const enabled = settings.layers;
       const add = (layer, voice, note, at, duration, amplitude, pan = 0) => {
         if (!enabled[layer] || at >= 4 || duration <= 0) return;
-        events.push({ voice, note, at, duration: Math.min(duration, 4 - at), amplitude, pan });
+        const offset = final ? at : clamp(at + (random() - 0.5) * 0.045, 0, 3.99);
+        events.push({ voice, note, at: offset, duration: Math.min(duration, 4 - offset), amplitude, pan });
       };
       const velocity = (base) => base * (0.84 + random() * 0.28);
       const melodyNote = (i, strong) => {
-        const raw = strong ? pick([0, 2, 4]) : motif[(i + index) % motif.length];
+        const raw = strong ? [0, 2, 4][mod(motif[0], 3)] : motif[mod(i + index, motif.length)];
         let note = range(degreeNote(degree + raw, 72), 65, 83);
         if (previousMelody !== null) {
           if (note - previousMelody > 7 && note - 12 >= 65) note -= 12;
@@ -154,28 +155,40 @@
       };
 
       if (final) {
-        const harmonyVoice = style === "orchestral" ? "strings" : style === "ambient" ? "pad" : style === "electronic" ? "synth" : "piano";
-        chord.forEach((note, i) => add("harmony", harmonyVoice, note, 0, 3.85, 0.036, i % 2 ? 0.32 : -0.32));
-        add("bass", style === "orchestral" ? "cello" : "bass", bass, 0, 3.8, 0.085);
-        add("melody", style === "orchestral" ? "horn" : style === "jazz" ? "reed" : "bell", range(degreeNote(0, 72), 65, 83), 0, 3.4, 0.055, 0.2);
-        add("drums", style === "orchestral" ? "timpani" : "kick", bass, 0, 1, 0.035);
-      } else if (style === "ambient" || style === "orchestral") {
-        const orchestral = style === "orchestral";
-        const harmonyVoice = orchestral ? "strings" : "pad";
-        chord.forEach((note, i) => add("harmony", harmonyVoice, note, 0, 3.95, velocity(0.036 * texture), i % 2 ? 0.36 : -0.36));
-        const pulses = orchestral && energy > 0.45 && !standby ? [0, 1, 2, 3] : [0, 2];
-        pulses.forEach((at, i) => {
-          const note = i % 2 && random() < variation * 0.45 ? bass + 7 : bass;
-          add("bass", orchestral ? "cello" : "bass", note, at, pulses.length === 4 ? 0.86 : 1.95, velocity(0.085 * texture));
-        });
-        const hits = orchestral && energy > 0.55 ? [0, 2.5] : [0];
-        if (!standby && energy > 0.22) hits.forEach((at) => add("drums", orchestral ? "timpani" : "hat", bass, at, 0.8, 0.04 * energy));
-        const count = standby ? 1 : energy > 0.55 ? 4 : random() < 0.5 ? 2 : 3;
-        for (let i = 0; i < count; i++) {
-          if (standby && index % 2) continue;
-          const at = count === 4 ? i : (i * 3.5) / count + 0.35;
-          add("melody", orchestral ? "horn" : "bell", melodyNote(i, i === 0), at, count === 4 ? 0.87 : 1.15, velocity(0.063 * texture), 0.24);
-        }
+        const harmonyVoice = style === "orchestral" ? "strings" : style === "electronic" ? "synth" : "piano";
+        const melodyVoice = style === "orchestral" ? "flute" : style === "jazz" ? "reed" : style === "electronic" ? "lead" : "piano";
+        const bassVoice = style === "orchestral" ? "cello" : style === "ambient" ? "piano" : style === "electronic" ? "synth" : "upright";
+        chord.forEach((note, i) => add("harmony", harmonyVoice, note, i * 0.016, 3.7, style === "electronic" ? 0.036 : 0.12, i % 2 ? 0.2 : -0.2));
+        add("bass", bassVoice, bass, 0, 3.65, style === "electronic" ? 0.085 : 0.16, -0.12);
+        add("melody", melodyVoice, range(degreeNote(0, 72), 65, 83), 0.65, 2.8, style === "electronic" || style === "jazz" ? 0.055 : 0.14, 0.16);
+      } else if (style === "ambient") {
+        // A quiet pianist: grounded left hand, broken chords and a recurring melodic idea.
+        const low = range(bass, 36, 48);
+        const beats = standby ? [0] : [0, 2];
+        beats.forEach((at, i) => add("bass", "piano", i ? low + 7 : low, at, 1.8, velocity(0.18 * texture), -0.22));
+        const pattern = index % 2 ? [0, 2, 1, 3, 2, 1] : [0, 1, 2, 3, 1, 2];
+        const positions = standby ? [0, 2] : energy > 0.48 ? [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] : [0, 0.75, 1.5, 2.5, 3.25];
+        positions.forEach((at, i) =>
+          add("harmony", "piano", range(chord[pattern[i % pattern.length] % chord.length], 53, 72), at, 1.1, velocity(0.11 * texture), -0.06)
+        );
+        const melodyBeats = standby ? [] : energy > 0.55 ? [0, 1, 1.75, 2.5, 3.25] : index % 4 === 3 ? [0, 2] : [0.5, 1.75, 3];
+        melodyBeats.forEach((at, i) =>
+          add("melody", "piano", melodyNote(i, i === 0), at, i === melodyBeats.length - 1 ? 1.4 : 1.1, velocity(0.19 * texture), 0.17)
+        );
+        if (!standby && energy > 0.75 && index % 4 === 0) add("drums", "cymbal", 0, 0, 2.2, 0.05, 0.2);
+      } else if (style === "orchestral") {
+        // Legato strings, long cello lines and a restrained woodwind melody.
+        const swell = (0.82 + 0.18 * Math.sin(((index % 4) * Math.PI) / 4)) * texture;
+        chord.forEach((note, i) =>
+          add("harmony", "strings", range(note, 60, 78), i * 0.035, 3.95 - i * 0.035, velocity(0.13 * swell), i % 2 ? 0.24 : -0.25)
+        );
+        add("bass", "cello", range(bass, 36, 52), 0, standby || energy < 0.5 ? 3.95 : 1.95, velocity(0.2 * swell), -0.25);
+        if (!standby && energy >= 0.5) add("bass", "cello", range(bass + (index % 2 ? 7 : 0), 36, 55), 2, 1.95, velocity(0.18 * swell), -0.25);
+        const fluteBeats = standby ? [] : index % 4 === 2 ? [0.3, 2.1] : energy > 0.6 ? [0, 1, 2.3, 3.25] : [0.3, 1.8, 3];
+        fluteBeats.forEach((at, i) =>
+          add("melody", "flute", melodyNote(i, i === 0), at, i === fluteBeats.length - 1 ? 1.3 : 1.45, velocity(0.15 * swell), 0.2)
+        );
+        if (!standby && energy > 0.5 && index % 4 === 0) add("drums", "cymbal", 0, 0, 2.7, 0.075 * energy, 0.15);
       } else if (style === "acoustic" || style === "jazz") {
         const jazz = style === "jazz";
         const swing = jazz ? 2 / 3 : 0.5;
@@ -251,21 +264,64 @@
     lead: { harmonics: [1, 0.27, 0.17, 0.09], attack: 0.009, release: 0.095, decay: 1.3, chorus: 0.09, vibrato: 0.014 },
   };
 
-  function createRoom(sampleRate) {
-    const length = Math.round(sampleRate * 0.083);
-    return { left: new Float32Array(length), right: new Float32Array(length), cursor: 0 };
+  const sampleVoices = new Set(["piano", "strings", "cello", "flute", "cymbal", "upright"]);
+
+  function renderSample(event, variants, sampleRate, start, duration, left, right, random) {
+    const percussion = event.voice === "cymbal";
+    const sample = percussion
+      ? variants[Math.floor(random() * variants.length)]
+      : variants.reduce((best, item) => (Math.abs(item.note - event.note) < Math.abs(best.note - event.note) ? item : best));
+    const ratio = (sample.rate / sampleRate) * (percussion ? 1 : Math.pow(2, (event.note - sample.note) / 12));
+    const sustained = ["strings", "cello", "flute"].includes(event.voice);
+    const release = Math.round(sampleRate * (sustained ? 0.34 : percussion ? 0.24 : 0.55));
+    const attack = Math.max(1, Math.round(sampleRate * (sustained ? 0.065 : 0.004)));
+    const total = Math.min(left.length - start, duration + release, Math.floor((sample.left.length - 2) / ratio));
+    const lGain = Math.sqrt((1 - event.pan) / 2) * event.amplitude;
+    const rGain = Math.sqrt((1 + event.pan) / 2) * event.amplitude;
+    for (let n = 0; n < total; n++) {
+      const pos = n * ratio;
+      const i = Math.floor(pos);
+      const fraction = pos - i;
+      const releaseGain = n < duration ? 1 : Math.pow(Math.max(0, 1 - (n - duration) / release), 2);
+      const edge = Math.min(1, n / attack, (total - n - 1) / Math.max(1, sampleRate * 0.04));
+      const env = edge * releaseGain;
+      const l = sample.left[i] + (sample.left[i + 1] - sample.left[i]) * fraction;
+      const sourceR = sample.right || sample.left;
+      const r = sourceR[i] + (sourceR[i + 1] - sourceR[i]) * fraction;
+      left[start + n] += l * lGain * env;
+      right[start + n] += r * rGain * env;
+    }
   }
 
-  function renderBar(measure, sampleRate, tempo, room) {
+  function createRoom(sampleRate) {
+    const length = Math.round(sampleRate * 0.083);
+    return {
+      left: new Float32Array(length),
+      right: new Float32Array(length),
+      cursor: 0,
+      tailL: new Float32Array(Math.ceil(sampleRate * 0.6)),
+      tailR: new Float32Array(Math.ceil(sampleRate * 0.6)),
+    };
+  }
+
+  function renderBar(measure, sampleRate, tempo, room, samples = {}) {
     const secondsPerBeat = 60 / tempo;
     const frames = Math.round(sampleRate * secondsPerBeat * 4);
-    const left = new Float32Array(frames);
-    const right = new Float32Array(frames);
+    const left = new Float32Array(frames + room.tailL.length);
+    const right = new Float32Array(frames + room.tailR.length);
+    left.set(room.tailL);
+    right.set(room.tailR);
     const random = randomGenerator(measure.noiseSeed);
     measure.events.forEach((event) => {
       const start = Math.round(event.at * secondsPerBeat * sampleRate);
       const duration = Math.min(frames - start, Math.round(event.duration * secondsPerBeat * sampleRate));
       if (duration <= 0) return;
+      if (sampleVoices.has(event.voice)) {
+        const variants = samples[event.voice];
+        if (!variants?.length) throw new Error(`Missing recorded instrument: ${event.voice}`);
+        renderSample(event, variants, sampleRate, start, duration, left, right, random);
+        return;
+      }
       const frequency = 440 * Math.pow(2, (event.note - 69) / 12);
       const lGain = Math.sqrt((1 - event.pan) / 2) * event.amplitude;
       const rGain = Math.sqrt((1 + event.pan) / 2) * event.amplitude;
@@ -305,6 +361,8 @@
       }
     });
 
+    room.tailL.set(left.subarray(frames));
+    room.tailR.set(right.subarray(frames));
     for (let i = 0; i < frames; i++) {
       const cursor = room.cursor;
       const delayedL = room.left[cursor];
@@ -318,7 +376,7 @@
       left[i] = clamp((dryL + delayedL * 0.14) * fade, -0.92, 0.92);
       right[i] = clamp((dryR + delayedR * 0.14) * fade, -0.92, 0.92);
     }
-    return { left, right };
+    return { left: left.subarray(0, frames), right: right.subarray(0, frames) };
   }
 
   globalThis.GenerativeMusic = { styles, keyName, randomGenerator, createComposer, createRoom, renderBar };

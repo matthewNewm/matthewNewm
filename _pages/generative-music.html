@@ -18,7 +18,7 @@ sitemap: false
       <div>
         <span id="music-state" class="music-state" data-state="stopped">STOPPED</span>
         <strong id="music-clock">00:00</strong>
-        <span id="music-musical-info">Ambient · 92 BPM · C major</span>
+        <span id="music-musical-info">Piano · 76 BPM · C major</span>
       </div>
       <div class="music-display-detail">
         <span>ARRANGEMENT</span>
@@ -43,7 +43,7 @@ sitemap: false
       <label for="music-style">
         Style
         <select id="music-style">
-          <option value="ambient">Ambient</option>
+          <option value="ambient">Piano</option>
           <option value="orchestral">Orchestral</option>
           <option value="acoustic">Acoustic</option>
           <option value="jazz">Jazz</option>
@@ -61,8 +61,8 @@ sitemap: false
         </select>
       </label>
       <label for="music-tempo">
-        Tempo <output id="music-tempo-value" for="music-tempo">92 BPM</output>
-        <input id="music-tempo" type="range" min="60" max="150" step="1" value="92" />
+        Tempo <output id="music-tempo-value" for="music-tempo">76 BPM</output>
+        <input id="music-tempo" type="range" min="60" max="150" step="1" value="76" />
       </label>
       <label for="music-energy">
         Energy <output id="music-energy-value" for="music-energy">40%</output>
@@ -79,13 +79,14 @@ sitemap: false
     </div>
     <fieldset class="music-instruments">
       <legend>Instrumentation</legend>
-      <label><input type="checkbox" id="music-drums" checked /> <span id="music-drums-label">Soft percussion</span></label>
-      <label><input type="checkbox" id="music-bass" checked /> <span id="music-bass-label">Warm bass</span></label>
-      <label><input type="checkbox" id="music-harmony" checked /> <span id="music-harmony-label">Atmospheric pad</span></label>
-      <label><input type="checkbox" id="music-melody" checked /> <span id="music-melody-label">Bells</span></label>
+      <label><input type="checkbox" id="music-drums" checked /> <span id="music-drums-label">Soft cymbal</span></label>
+      <label><input type="checkbox" id="music-bass" checked /> <span id="music-bass-label">Low piano</span></label>
+      <label><input type="checkbox" id="music-harmony" checked /> <span id="music-harmony-label">Piano accompaniment</span></label>
+      <label><input type="checkbox" id="music-melody" checked /> <span id="music-melody-label">Piano melody</span></label>
     </fieldset>
     <p class="music-note">
-      Style, key, and tempo are set before playback. Energy, variation, and instrument changes take effect as the music develops.
+      Piano and Orchestral use recorded instruments. Style, key, and tempo are set before playback. Energy, variation, and instrument changes take
+      effect as the music develops.
     </p>
   </section>
   <section class="backstage-panel" aria-labelledby="music-export-title">
@@ -116,6 +117,16 @@ sitemap: false
       system audio changes.
     </p>
   </section>
+  <p class="music-note">
+    Recorded instruments: <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm (<a
+      href="https://creativecommons.org/licenses/by/3.0/"
+      >CC BY 3.0</a
+    >) and <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a> by Versilian Studios (<a
+      href="https://creativecommons.org/publicdomain/zero/1.0/"
+      >CC0</a
+    >). Samples are repitched, mixed, and shaped during playback.
+  </p>
 </div>
 <script src="/assets/js/generative-engine.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/generative-samples.js?v={{ site.time | date: '%s' }}" defer></script>
 <script src="/assets/js/generative-music.js?v={{ site.time | date: '%s' }}" defer></script>
