@@ -895,3 +895,82 @@ body.signal-body {
     animation: none;
   }
 }
+
+/* Project detail pages and case studies */
+.signal-project-prose {
+  padding-bottom: 12px;
+}
+
+.signal-project-prose li {
+  margin-bottom: 8px;
+  color: $signal-muted;
+  line-height: 1.7;
+}
+
+.signal-project-prose a {
+  color: $signal-accent !important;
+  text-decoration: underline;
+}
+
+.signal-case-studies {
+  max-width: 820px;
+  margin: 28px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid $signal-line;
+}
+
+.signal-case-study {
+  padding: clamp(20px, 4vw, 32px);
+  margin-bottom: 16px;
+  border: 1px solid $signal-line;
+  border-radius: 8px;
+  background: $signal-panel;
+}
+
+.signal-case-study h3 {
+  margin: 0 0 18px;
+  color: $signal-ink !important;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.3;
+}
+
+.signal-case-study h4 {
+  margin: 22px 0 7px;
+  color: $signal-accent !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.signal-case-study p {
+  max-width: 70ch;
+  margin: 0;
+  color: $signal-muted !important;
+  line-height: 1.75;
+}
+
+.signal-case-study .signal-case-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: 0 0 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid $signal-line;
+}
+
+.signal-case-metric strong {
+  color: $signal-accent;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.signal-case-metric span {
+  color: $signal-muted;
+  font-size: 0.88rem;
+}
+
+.signal-project-back {
+  margin: 28px 0 56px;
+}

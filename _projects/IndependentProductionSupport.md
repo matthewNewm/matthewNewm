@@ -4,15 +4,14 @@ signal_site: true
 project_detail: true
 eyebrow: Independent · Event and church AV
 title: Independent Production Support
-description: Event equipment planning and operation, plus technical support for local churches.
+description: "Equipment planning, rental coordination, live event production, and church AV support."
 importance: 3
 category: audio
+case_studies:
+  - title: "Planning and running a gala"
+    challenge: "The event needed production equipment, but before setup could begin, the team had to determine what to rent and coordinate getting it on site."
+    approach: "I helped put together the equipment request based on the production needs, coordinated with the rental house, and worked with the crew to set up and operate the event."
+    outcome: "I got to see the equipment plan through from the initial rental request to setting up and running the event."
 ---
 
-Alongside staff and touring roles, I take on independent event production and church technology work.
-
-For a gala event, I translated the production needs into a rental-equipment request, coordinated with the rental house, and worked with the crew to set up and run the event.
-
-I also provide technical help to multiple churches in the area and assisted with a technology overhaul at one church. The work varies by organization and can include diagnosing issues, improving equipment and workflows, and helping teams use their systems reliably.
-
-The organizations are left unnamed here; the focus is on the work: planning, coordination, setup, live operation, and practical follow-through.
+Alongside my other production work, I help with independent events and local church AV. I've assisted with troubleshooting, equipment upgrades, and a larger technology overhaul at one church.

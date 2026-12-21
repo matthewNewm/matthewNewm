@@ -10,7 +10,7 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
   <div class="signal-hero-copy">
     <p class="signal-kicker">Matthew Newman · Joplin, Missouri</p>
     <h1>Live audio<br><span>engineer.</span></h1>
-    <p class="signal-lede">FOH and monitor mixing, sound design, and show operation for live entertainment, theatre, and campus events. I also bring video, lighting, and LED production experience.</p>
+    <p class="signal-lede">I work in FOH and monitor mixing, sound design, and show operation for theatre, live entertainment, and campus events. I also have experience with video, lighting, and LED systems.</p>
     <div class="signal-actions">
       <a class="signal-button" href="/projects/#live-production">See production work</a>
       <a class="signal-button signal-button-secondary" href="/cv/">View résumé</a>
@@ -32,7 +32,7 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
 <section class="signal-section" id="featured-work">
   <div class="signal-section-heading">
     <p class="signal-kicker">Selected work</p>
-    <h2>Production across venues, events, and shows.</h2>
+    <h2>Live production experience</h2>
     <a class="signal-text-link" href="/projects/">All work</a>
   </div>
   <div class="signal-cards signal-cards-2">
@@ -66,8 +66,8 @@ description: Live audio, FOH and monitor mixing, sound design, and show producti
 <section class="signal-about-strip">
   <div>
     <p class="signal-kicker">About</p>
-    <h2>Technical work, built around the people using it.</h2>
+    <h2>Why I work in production</h2>
   </div>
-  <p>My experience spans event and exhibit AV at Answers in Genesis, campus production at Ozark Christian College, live entertainment at Silver Dollar City, and touring systems with Christ in Youth. Ministry remains part of my background and informs how I collaborate with performers, production teams, and event leaders.</p>
+  <p>I enjoy the work that happens behind the scenes, especially mixing live shows. My goal in production is to support the people on stage and remove distractions for the audience. Ministry has shaped how I approach that work.</p>
   <a class="signal-text-link" href="/about/">More about me</a>
 </section>
