@@ -1,0 +1,100 @@
+---
+layout: signal
+signal_site: true
+permalink: /backstage/
+title: Backstage
+signal_heading: Backstage
+description: A few things to play around with when the show isn't running.
+sitemap: false
+---
+
+<div class="backstage">
+  <section class="backstage-panel" aria-labelledby="mixer-title">
+    <div class="backstage-heading">
+      <div>
+        <h2 id="mixer-title">Sound check</h2>
+        <p>Mix an original four-channel synth loop. No audio until you press Play.</p>
+      </div>
+      <div class="backstage-actions">
+        <button class="signal-button" type="button" id="mix-play">Play</button>
+        <button class="signal-button signal-button-secondary" type="button" id="mix-reset">Reset</button>
+      </div>
+    </div>
+    <div class="backstage-console" id="mix-console">
+      {% assign channels = 'Drums,Bass,Keys,Lead' | split: ',' %}
+      {% for name in channels %}
+        <div class="backstage-channel" data-channel="{{ forloop.index0 }}">
+          <h3>{{ name }}</h3>
+          <output class="backstage-db" for="fader-{{ forloop.index0 }}">-6 dB</output>
+          <div class="backstage-fader-area">
+            <input id="fader-{{ forloop.index0 }}" type="range" min="-60" max="0" step="1" value="-6" aria-label="{{ name }} level">
+            <div class="backstage-meter" aria-hidden="true"><span></span></div>
+          </div>
+          <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute {{ name }}">Mute</button>
+        </div>
+      {% endfor %}
+      <div class="backstage-channel backstage-master" data-master>
+        <h3>Master</h3>
+        <output class="backstage-db" for="fader-master">-6 dB</output>
+        <div class="backstage-fader-area">
+          <input id="fader-master" type="range" min="-60" max="0" step="1" value="-6" aria-label="Master level">
+          <div class="backstage-meter" aria-hidden="true"><span></span></div>
+        </div>
+        <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute master">Mute</button>
+      </div>
+    </div>
+    <p id="mix-status" class="backstage-status" role="status">Stopped · Start with your device volume low.</p>
+  </section>
+  <section class="backstage-panel" aria-labelledby="tools-title">
+    <div class="backstage-heading">
+      <h2 id="tools-title">Audio calculators</h2>
+    </div>
+    <div class="backstage-tools">
+      <div class="backstage-tool">
+        <h3>Delay</h3>
+        <label for="delay-distance">Distance (ft)</label>
+        <input type="number" id="delay-distance" min="0" step="any" value="30">
+        <output id="delay-result" for="delay-distance"></output>
+        <small>Speed of sound: 343 m/s at 20°C.</small>
+      </div>
+      <div class="backstage-tool">
+        <h3>Wavelength</h3>
+        <label for="wave-frequency">Frequency (Hz)</label>
+        <input type="number" id="wave-frequency" min="1" step="any" value="1000">
+        <output id="wave-result" for="wave-frequency"></output>
+        <small>In air at 20°C.</small>
+      </div>
+      <div class="backstage-tool">
+        <h3>Level summation</h3>
+        <label for="level-a">Source A (dB SPL)</label>
+        <input type="number" id="level-a" step="any" value="85">
+        <label for="level-b">Source B (dB SPL)</label>
+        <input type="number" id="level-b" step="any" value="85">
+        <output id="level-result" for="level-a level-b"></output>
+        <small>Two uncorrelated sources.</small>
+      </div>
+      <div class="backstage-tool">
+        <h3>Frequency to note</h3>
+        <label for="note-frequency">Frequency (Hz)</label>
+        <input type="number" id="note-frequency" min="1" step="any" value="440">
+        <output id="note-result" for="note-frequency"></output>
+        <small>Equal temperament, A4 = 440 Hz.</small>
+      </div>
+    </div>
+  </section>
+  <section class="backstage-panel" aria-labelledby="terminal-title">
+    <div class="backstage-heading">
+      <h2 id="terminal-title">Production terminal</h2>
+    </div>
+    <div class="backstage-terminal">
+      <pre id="terminal-output" role="log" aria-label="Terminal output">matthew@backstage:~$ help
+Try: whoami, gear, music, faith, soundcheck, clear</pre>
+      <form id="terminal-form">
+        <label for="terminal-command">matthew@backstage:~$</label>
+        <input id="terminal-command" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" aria-label="Terminal command">
+        <button type="submit" class="signal-button signal-button-secondary">Run</button>
+      </form>
+    </div>
+  </section>
+</div>
+<script src="/assets/js/backstage.js" defer></script>

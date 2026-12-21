@@ -974,3 +974,295 @@ body.signal-body {
 .signal-project-back {
   margin: 28px 0 56px;
 }
+
+/* The animated waveform doubles as the entrance to Backstage. */
+.signal-wave-link {
+  display: grid;
+  align-content: center;
+  text-decoration: none !important;
+  transition: border-color 150ms ease;
+}
+
+.signal-wave-link:hover,
+.signal-wave-link:focus-visible {
+  border-color: $signal-accent;
+}
+
+.signal-wave-active i {
+  animation: none;
+  transform: scaleY(var(--response, 0.3));
+  transition: transform 90ms ease-out;
+}
+
+.signal-wave-active::after {
+  opacity: 0;
+}
+
+.backstage {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 64px;
+}
+
+.backstage-panel {
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid $signal-line;
+  border-radius: 8px;
+  background: $signal-panel;
+  min-width: 0;
+}
+
+.backstage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.backstage-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.backstage-heading p,
+.backstage-status,
+.backstage-tool small {
+  color: $signal-muted !important;
+  font-size: 0.85rem;
+}
+
+.backstage-heading p {
+  margin: 6px 0 0;
+}
+
+.backstage-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.backstage button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.backstage button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.backstage-console {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.backstage-channel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px 4px;
+  border: 1px solid $signal-line;
+  border-radius: 6px;
+  background: #101820;
+  min-width: 0;
+}
+
+.backstage-channel h3 {
+  margin: 0;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+}
+
+.backstage-master {
+  border-color: rgba(103, 232, 208, 0.65);
+}
+
+.backstage-db,
+.backstage-tool output {
+  color: $signal-accent;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.backstage-db {
+  font-size: clamp(0.63rem, 1.5vw, 0.8rem);
+  white-space: nowrap;
+}
+
+.backstage-fader-area {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  height: 150px;
+}
+
+.backstage-fader-area input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 100%;
+  margin: 0;
+  accent-color: $signal-accent;
+  cursor: ns-resize;
+}
+
+.backstage-meter {
+  display: flex;
+  align-items: flex-end;
+  width: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #080d12;
+}
+
+.backstage-meter span {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #30c6a5 0%, #67e8d0 72%, #f7c65f 90%, #f07575 100%);
+  transform: scaleY(var(--level, 0));
+  transform-origin: bottom;
+}
+
+.backstage-mute {
+  width: 100%;
+  max-width: 100px;
+  min-height: 38px;
+  padding: 4px;
+  border: 1px solid $signal-line;
+  border-radius: 4px;
+  background: #18232d;
+  color: $signal-ink;
+  font-size: 0.75rem;
+}
+
+.backstage-mute[aria-pressed="true"] {
+  border-color: #fab663;
+  background: #50351f;
+  color: #ffda9f;
+}
+
+.backstage-status {
+  margin: 14px 0 0;
+}
+
+.backstage-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.backstage-tool {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid $signal-line;
+  border-radius: 6px;
+  background: #101820;
+}
+
+.backstage-tool h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.backstage-tool label {
+  margin: 0;
+  color: $signal-muted;
+  font-size: 0.8rem;
+}
+
+.backstage-tool input,
+.backstage-terminal input {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid $signal-line;
+  border-radius: 4px;
+  background: #080d12;
+  color: $signal-ink;
+  font: inherit;
+}
+
+.backstage-tool output {
+  display: block;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  font-size: 1.35rem;
+}
+
+.backstage-terminal {
+  padding: 16px;
+  border: 1px solid $signal-line;
+  border-radius: 6px;
+  background: #080d12;
+  color: $signal-accent;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.86rem;
+}
+
+.backstage-terminal pre {
+  height: 220px;
+  overflow: auto;
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.backstage-terminal form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.backstage-terminal label {
+  margin: 0;
+}
+
+.backstage-terminal input {
+  flex: 1 1 130px;
+}
+
+.backstage :focus-visible,
+.signal-wave-link:focus-visible {
+  outline: 2px solid $signal-accent;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .backstage-panel {
+    padding: 12px;
+  }
+
+  .backstage-console {
+    gap: 4px;
+  }
+
+  .backstage-channel {
+    padding: 12px 2px;
+  }
+
+  .backstage-fader-area {
+    gap: 3px;
+  }
+
+  .backstage-fader-area input {
+    width: 20px;
+  }
+
+  .backstage-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .backstage-terminal form label {
+    flex-basis: 100%;
+  }
+}

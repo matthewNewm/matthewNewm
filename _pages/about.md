@@ -17,10 +17,11 @@ description: Live audio, FOH and monitor mixing, theatre sound designer, with vi
       <a class="signal-text-link" href="/contact/">Contact</a>
     </div>
   </div>
-  <div class="signal-hero-graphic" aria-hidden="true">
-    <div class="signal-wave">{% for i in (1..56) %}<i style="--bar-index: {{ forloop.index0 }}"></i>{% endfor %}</div>
-  </div>
+  <a class="signal-hero-graphic signal-wave-link" href="/backstage/" aria-label="Explore backstage" title="Backstage">
+    <div class="signal-wave" aria-hidden="true">{% for i in (1..56) %}<i style="--bar-index: {{ forloop.index0 }}"></i>{% endfor %}</div>
+  </a>
 </section>
+<script src="/assets/js/signal-wave.js" defer></script>
 
 <section class="signal-facts" aria-label="Production experience at a glance">
   <div><strong>Answers in Genesis</strong><span>Live event and exhibit AV</span></div>
