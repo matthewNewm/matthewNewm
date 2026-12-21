@@ -2,79 +2,130 @@
   const play = document.querySelector("#mix-play");
   const reset = document.querySelector("#mix-reset");
   const status = document.querySelector("#mix-status");
+  const transport = document.querySelector("#mix-transport");
+  const recall = document.querySelector("#mix-recall");
   const strips = Array.from(document.querySelectorAll(".backstage-channel")).map((element) => ({
-    fader: element.querySelector("input"),
-    mute: element.querySelector("button"),
-    output: element.querySelector("output"),
-    meter: element.querySelector(".backstage-meter span"),
+    fader: element.querySelector(".backstage-fader"),
+    mute: element.querySelector(".backstage-mute"),
+    solo: element.querySelector(".backstage-solo"),
+    pan: element.querySelector(".backstage-pan-input"),
+    knob: element.querySelector(".backstage-knob"),
+    panValue: element.querySelector(".backstage-pan-value"),
+    output: element.querySelector(".backstage-db"),
+    meters: Array.from(element.querySelectorAll(".backstage-meter span")),
   }));
+  const master = strips[strips.length - 1];
+  const channels = strips.slice(0, -1);
   let context;
   let buffers;
   let sources = [];
   let running = false;
   let frame = 0;
+  let scene;
 
+  const pressed = (button) => button && button.getAttribute("aria-pressed") === "true";
+  const toggle = (button) => button.setAttribute("aria-pressed", String(!pressed(button)));
   const level = (strip) => {
     const db = Number(strip.fader.value);
-    return strip.mute.getAttribute("aria-pressed") === "true" || db === -60 ? 0 : Math.pow(10, db / 20);
+    const excluded = strip !== master && channels.some((channel) => pressed(channel.solo)) && !pressed(strip.solo);
+    return pressed(strip.mute) || excluded || db === -60 ? 0 : Math.pow(10, db / 20);
   };
 
-  const update = (strip) => {
-    const db = Number(strip.fader.value);
-    strip.output.textContent = db === -60 ? "−∞ dB" : `${db} dB`;
-    if (context && strip.gain) strip.gain.gain.setTargetAtTime(level(strip), context.currentTime, 0.015);
-  };
+  function updateAll() {
+    strips.forEach((strip) => {
+      const db = Number(strip.fader.value);
+      strip.output.textContent = db === -60 ? "−∞ dB" : `${db} dB`;
+      strip.fader.setAttribute("aria-valuetext", strip.output.textContent);
+      if (strip.pan) {
+        const pan = Number(strip.pan.value);
+        strip.panValue.textContent = pan === 0 ? "C" : `${pan < 0 ? "L" : "R"} ${Math.abs(pan)}`;
+        strip.pan.setAttribute("aria-valuetext", strip.panValue.textContent);
+        strip.knob.style.setProperty("--pan-angle", `${pan * 1.35}deg`);
+        if (context && strip.panner) strip.panner.pan.setTargetAtTime(pan / 100, context.currentTime, 0.02);
+      }
+      if (context && strip.gain) strip.gain.gain.setTargetAtTime(level(strip), context.currentTime, 0.015);
+    });
+  }
 
-  // A short, original four-bar synth pattern. All audio is generated locally.
+  // Original eight-bar synth-pop groove at 132 BPM, synthesized locally.
   function createLoops(audio) {
-    const beat = 0.5;
-    const seconds = 8;
-    const length = Math.round(seconds * audio.sampleRate);
-    const notes = [48, 48, 55, 48, 45, 45, 52, 45, 53, 53, 60, 53, 55, 55, 62, 55];
+    const beat = 60 / 132;
+    const step = beat / 4;
+    const length = Math.round(beat * 32 * audio.sampleRate);
     const chords = [
-      [60, 64, 67],
-      [57, 60, 64],
-      [53, 57, 60],
-      [55, 59, 62],
+      [60, 64, 67, 71],
+      [57, 60, 64, 67],
+      [53, 57, 60, 64],
+      [55, 59, 62, 67],
+      [60, 64, 67, 74],
+      [57, 60, 64, 69],
+      [53, 57, 60, 67],
+      [55, 59, 62, 65],
     ];
-    const melody = [72, 76, 79, 76, 69, 72, 76, 72, 69, 72, 77, 72, 71, 74, 79, 74];
+    const roots = [36, 33, 41, 43, 36, 33, 41, 43];
+    const melody = [
+      [76, 79, 81, 79, 72, 76, 74, 76],
+      [76, 72, 69, 72, 76, 79, 76, 74],
+      [77, 76, 72, 69, 72, 76, 77, 79],
+      [74, 79, 83, 81, 79, 74, 71, 74],
+      [76, 79, 84, 83, 79, 76, 74, 79],
+      [81, 79, 76, 72, 76, 79, 81, 76],
+      [77, 81, 84, 81, 79, 77, 76, 72],
+      [74, 79, 77, 74, 71, 74, 79, 71],
+    ];
     const hz = (note) => 440 * Math.pow(2, (note - 69) / 12);
-    let seed = 137;
+    const envelope = (t, duration, attack, decay) => Math.max(0, Math.min(1, t * attack, (duration - t) * 100)) * Math.exp(-t * decay);
+    let seed = 451;
 
     return Array.from({ length: 4 }, (_, channel) => {
       const buffer = audio.createBuffer(1, length, audio.sampleRate);
       const samples = buffer.getChannelData(0);
       for (let i = 0; i < length; i++) {
         const t = i / audio.sampleRate;
-        const index = Math.min(15, Math.floor(t / beat));
-        const local = t % beat;
+        const bar = Math.min(7, Math.floor(t / (beat * 4)));
+        const tick = Math.floor(t / step) % 16;
+        const quarter = t % beat;
         const eighth = t % (beat / 2);
+        const sixteenth = t % step;
         let sample = 0;
         if (channel === 0) {
           seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
           const noise = (seed / 4294967296) * 2 - 1;
-          const kick = index % 2 === 0 ? Math.sin(2 * Math.PI * (45 * local + 3 * (1 - Math.exp(-local * 35)))) * Math.exp(-17 * local) : 0;
-          const snare = index % 4 === 1 || index % 4 === 3 ? noise * Math.exp(-26 * local) : 0;
-          const hat = noise * Math.exp(-85 * eighth);
-          sample = 0.17 * kick + 0.09 * snare + 0.028 * hat;
+          const kick = Math.sin(2 * Math.PI * (49 * quarter + 2.8 * (1 - Math.exp(-quarter * 44)))) * Math.exp(-22 * quarter);
+          const snare = (tick >= 4 && tick < 8) || tick >= 12 ? noise * Math.exp(-25 * quarter) : 0;
+          const hat = noise * Math.exp(-(tick % 4 === 2 ? 42 : 100) * sixteenth);
+          sample = 0.19 * kick + 0.075 * snare + (tick % 2 === 0 ? 0.026 : 0.012) * hat;
         } else if (channel === 1) {
-          const phase = 2 * Math.PI * hz(notes[index] - 12) * local;
-          const env = Math.min(1, local * 100, (beat - local) * 30) * Math.exp(-2 * local);
-          sample = 0.17 * env * (Math.sin(phase) + 0.2 * Math.sin(phase * 2));
+          const bassPattern = [0, 0, 12, 7, 0, 0, 7, 12, 0, 0, 12, 7, 0, 7, 12, 7];
+          const phase = 2 * Math.PI * hz(roots[bar] + bassPattern[tick]) * sixteenth;
+          const env = envelope(sixteenth, step, 160, 5);
+          sample = 0.155 * env * (Math.sin(phase) + 0.24 * Math.sin(phase * 2) + 0.1 * Math.sin(phase * 3));
         } else if (channel === 2) {
-          const chordTime = t % 2;
-          const env = Math.min(1, chordTime * 15, (2 - chordTime) * 15) * Math.exp(-0.8 * chordTime);
-          sample = 0.055 * env * chords[Math.floor(t / 2)].reduce((sum, note) => sum + Math.sin(2 * Math.PI * hz(note) * chordTime), 0);
+          const chordTime = tick % 4 === 2 || tick % 4 === 3 ? (t % beat) - beat / 2 : t % beat;
+          const offbeat = tick % 4 >= 2;
+          const duration = offbeat ? beat / 2 : beat / 4;
+          const env = envelope(chordTime, duration, 140, 8);
+          sample = 0.039 * env * chords[bar].reduce((sum, note) => {
+            const phase = 2 * Math.PI * hz(note) * chordTime;
+            return sum + Math.sin(phase) + 0.24 * Math.sin(phase * 2);
+          }, 0);
         } else {
-          const phase = 2 * Math.PI * hz(melody[index]) * local;
-          const env = Math.min(1, local * 80, (beat - local) * 25) * Math.exp(-8 * local);
-          sample = 0.11 * env * (Math.sin(phase) + 0.16 * Math.sin(phase * 3));
+          const note = melody[bar][Math.floor(tick / 2)];
+          const phase = 2 * Math.PI * hz(note) * eighth;
+          const env = envelope(eighth, beat / 2, 160, 6);
+          const accent = tick % 4 < 2 ? 1 : 0.72;
+          sample = 0.095 * accent * env * (Math.sin(phase) + 0.3 * Math.sin(phase * 2) + 0.15 * Math.sin(phase * 3));
         }
-        // A short fade at the loop boundary prevents clicks.
         samples[i] = sample * Math.min(1, i / 128, (length - 1 - i) / 128);
       }
       return buffer;
     });
+  }
+
+  function createMeter() {
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 512;
+    return { analyser, samples: new Float32Array(analyser.fftSize) };
   }
 
   function initialize() {
@@ -82,26 +133,37 @@
     if (!Audio) throw new Error("Web Audio unavailable");
     context = new Audio();
     buffers = createLoops(context);
-    strips.forEach((strip) => {
-      strip.gain = context.createGain();
-      strip.analyser = context.createAnalyser();
-      strip.analyser.fftSize = 512;
-      strip.samples = new Float32Array(strip.analyser.fftSize);
-      strip.gain.gain.value = level(strip);
-      strip.gain.connect(strip.analyser);
+    master.gain = context.createGain();
+    master.gain.gain.value = level(master);
+    master.gain.connect(context.destination);
+    const splitter = context.createChannelSplitter(2);
+    master.gain.connect(splitter);
+    master.measurements = master.meters.map((_, index) => {
+      const meter = createMeter();
+      splitter.connect(meter.analyser, index);
+      return meter;
     });
-    const master = strips[strips.length - 1];
-    strips.slice(0, -1).forEach((strip) => strip.analyser.connect(master.gain));
-    master.analyser.connect(context.destination);
+    channels.forEach((strip) => {
+      strip.gain = context.createGain();
+      strip.panner = context.createStereoPanner();
+      strip.measurements = [createMeter()];
+      strip.gain.gain.value = level(strip);
+      strip.panner.pan.value = Number(strip.pan.value) / 100;
+      strip.gain.connect(strip.measurements[0].analyser);
+      strip.measurements[0].analyser.connect(strip.panner);
+      strip.panner.connect(master.gain);
+    });
   }
 
   function meterTick() {
     if (!running) return;
     strips.forEach((strip) => {
-      strip.analyser.getFloatTimeDomainData(strip.samples);
-      const peak = strip.samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
-      const db = 20 * Math.log10(Math.max(peak, 0.000001));
-      strip.meter.style.setProperty("--level", Math.max(0, Math.min(1, (db + 60) / 60)).toFixed(3));
+      strip.measurements.forEach(({ analyser, samples }, index) => {
+        analyser.getFloatTimeDomainData(samples);
+        const peak = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
+        const db = 20 * Math.log10(Math.max(peak, 0.000001));
+        strip.meters[index].style.setProperty("--level", Math.max(0, Math.min(1, (db + 60) / 60)).toFixed(3));
+      });
     });
     frame = requestAnimationFrame(meterTick);
   }
@@ -114,8 +176,10 @@
       source.disconnect();
     });
     sources = [];
-    strips.forEach((strip) => strip.meter.style.setProperty("--level", "0"));
-    play.textContent = "Play";
+    strips.forEach((strip) => strip.meters.forEach((meter) => meter.style.setProperty("--level", "0")));
+    play.textContent = "▶ Play";
+    play.setAttribute("aria-pressed", "false");
+    transport.textContent = "STOPPED";
     status.textContent = "Stopped";
   }
 
@@ -133,19 +197,24 @@
         const source = context.createBufferSource();
         source.buffer = buffer;
         source.loop = true;
-        source.connect(strips[index].gain);
+        source.connect(channels[index].gain);
         source.start(start);
         sources.push(source);
       });
       running = true;
-      play.textContent = "Stop";
-      status.textContent = "Playing · Mix the channels or mute individual tracks.";
+      play.textContent = "■ Stop";
+      play.setAttribute("aria-pressed", "true");
+      transport.textContent = "PLAYING";
+      status.textContent = "Playing · Original instrumental";
       meterTick();
     } catch {
       stop();
       if (context) context.close().catch(() => {});
       context = undefined;
-      strips.forEach((strip) => (strip.gain = undefined));
+      strips.forEach((strip) => {
+        strip.gain = undefined;
+        strip.panner = undefined;
+      });
       status.textContent = "Audio could not start in this browser.";
     } finally {
       play.disabled = false;
@@ -153,21 +222,55 @@
   });
 
   strips.forEach((strip) => {
-    strip.fader.addEventListener("input", () => update(strip));
+    strip.fader.addEventListener("input", updateAll);
     strip.mute.addEventListener("click", () => {
-      const muted = strip.mute.getAttribute("aria-pressed") === "true";
-      strip.mute.setAttribute("aria-pressed", String(!muted));
-      update(strip);
+      toggle(strip.mute);
+      updateAll();
     });
+    if (strip.solo) {
+      strip.solo.addEventListener("click", () => {
+        toggle(strip.solo);
+        updateAll();
+      });
+      strip.pan.addEventListener("input", updateAll);
+    }
   });
 
-  reset.addEventListener("click", () => {
-    strips.forEach((strip) => {
-      strip.fader.value = "-6";
-      strip.mute.setAttribute("aria-pressed", "false");
-      update(strip);
+  function applyScene(settings) {
+    strips.forEach((strip, index) => {
+      const saved = settings[index];
+      strip.fader.value = saved.fader;
+      strip.mute.setAttribute("aria-pressed", String(saved.mute));
+      if (strip.solo) {
+        strip.solo.setAttribute("aria-pressed", String(saved.solo));
+        strip.pan.value = saved.pan;
+      }
     });
+    updateAll();
+  }
+
+  reset.addEventListener("click", () => {
+    applyScene(strips.map(() => ({ fader: "-6", mute: false, solo: false, pan: "0" })));
+    status.textContent = "Console reset.";
   });
+
+  document.querySelector("#mix-store").addEventListener("click", () => {
+    scene = strips.map((strip) => ({
+      fader: strip.fader.value,
+      mute: pressed(strip.mute),
+      solo: pressed(strip.solo),
+      pan: strip.pan ? strip.pan.value : "0",
+    }));
+    recall.disabled = false;
+    status.textContent = "Scene stored for this visit.";
+  });
+
+  recall.addEventListener("click", () => {
+    if (scene) applyScene(scene);
+    status.textContent = "Scene recalled.";
+  });
+
+  updateAll();
   window.addEventListener("pagehide", () => {
     if (running) stop();
   });
@@ -207,13 +310,33 @@
   document.querySelectorAll(".backstage-tool input").forEach((field) => field.addEventListener("input", calculate));
   calculate();
 
+  let taps = [];
+  input("tap-tempo").addEventListener("click", () => {
+    const now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+    taps.push(now);
+    if (taps.length > 8) taps.shift();
+    write("tap-result", taps.length >= 4 ? `${Math.round((60000 * (taps.length - 1)) / (now - taps[0]))} BPM` : `${taps.length} / 4 taps`);
+  });
+
+  ["standby", "go", "clear"].forEach((cue) => {
+    input(`cue-${cue}`).addEventListener("click", () => {
+      input("cue-light").dataset.state = cue;
+      write("cue-light", cue.toUpperCase());
+    });
+  });
+
   const commands = new Map([
-    ["help", "Try: whoami, gear, music, faith, soundcheck, clear"],
+    ["help", "Try: whoami, gear, music, soundcheck, standby, go, cable, coffee, clear"],
     ["whoami", "Matthew Newman | Live audio engineer and musician | Ozark Christian College"],
     ["gear", "Dante, QLab, TheatreMix, ProPresenter, Wireless Workbench, and a lot of cable."],
     ["music", "Violin and piano. Being a musician has made me a better audio engineer."],
-    ["faith", "The goal: remove distractions so people can focus on what is happening on stage and, in ministry, engage with the Gospel."],
     ["soundcheck", "Check, one, two. Is this thing on?"],
+    ["standby", "Standby audio, lights, video..."],
+    ["go", "GO!"],
+    ["cable", "Over, under, over, under. Never wrap it around your elbow."],
+    ["coffee", "Coffee has been patched into channel 32."],
+    ["panic", "Check power. Check mute. Check the patch. Then check the cable."],
   ]);
 
   const terminal = input("terminal-output");

@@ -9,40 +9,115 @@ sitemap: false
 ---
 
 <div class="backstage">
-  <section class="backstage-panel" aria-labelledby="mixer-title">
+  <section class="backstage-panel backstage-mix-panel" aria-labelledby="mixer-title">
     <div class="backstage-heading">
       <div>
-        <h2 id="mixer-title">Sound check</h2>
-        <p>Mix an original four-channel synth loop. No audio until you press Play.</p>
-      </div>
-      <div class="backstage-actions">
-        <button class="signal-button" type="button" id="mix-play">Play</button>
-        <button class="signal-button signal-button-secondary" type="button" id="mix-reset">Reset</button>
+        <h2 id="mixer-title">Mixing console</h2>
+        <p>Mix an original 132 BPM instrumental. Start with your device volume low.</p>
       </div>
     </div>
-    <div class="backstage-console" id="mix-console">
-      {% assign channels = 'Drums,Bass,Keys,Lead' | split: ',' %} {% for name in channels %}
-      <div class="backstage-channel" data-channel="{{ forloop.index0 }}">
-        <h3>{{ name }}</h3>
-        <output class="backstage-db" for="fader-{{ forloop.index0 }}">-6 dB</output>
-        <div class="backstage-fader-area">
-          <input id="fader-{{ forloop.index0 }}" type="range" min="-60" max="0" step="1" value="-6" aria-label="{{ name }} level" />
-          <div class="backstage-meter" aria-hidden="true"><span></span></div>
+    <div class="backstage-desk">
+      <div class="backstage-desk-top">
+        <div class="backstage-desk-brand"><strong>MN / LIVE AUDIO</strong><small>4-channel digital mixer</small></div>
+        <div class="backstage-lcd">
+          <span id="mix-transport">STOPPED</span>
+          <strong>132 BPM</strong>
+          <span>4/4 · SYNTH POP</span>
         </div>
-        <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute {{ name }}">Mute</button>
+        <div class="backstage-actions">
+          <button class="backstage-transport" type="button" id="mix-play" aria-pressed="false">▶ Play</button>
+          <button class="backstage-transport" type="button" id="mix-reset">Reset</button>
+        </div>
       </div>
-      {% endfor %}
-      <div class="backstage-channel backstage-master" data-master>
-        <h3>Master</h3>
-        <output class="backstage-db" for="fader-master">-6 dB</output>
-        <div class="backstage-fader-area">
-          <input id="fader-master" type="range" min="-60" max="0" step="1" value="-6" aria-label="Master level" />
-          <div class="backstage-meter" aria-hidden="true"><span></span></div>
+      <div class="backstage-console" id="mix-console">
+        {% assign channels = 'Drums,Bass,Keys,Lead' | split: ',' %} {% for name in channels %}
+        <div class="backstage-channel" data-channel="{{ forloop.index0 }}">
+          <div class="backstage-scribble">
+            <small>CH 0{{ forloop.index }}</small>
+            <h3>{{ name }}</h3>
+          </div>
+          <div class="backstage-pan">
+            <label for="pan-{{ forloop.index0 }}">PAN</label>
+            <div class="backstage-knob" aria-hidden="true"><span></span></div>
+            <input
+              id="pan-{{ forloop.index0 }}"
+              class="backstage-pan-input"
+              type="range"
+              min="-100"
+              max="100"
+              step="10"
+              value="0"
+              aria-label="{{ name }} pan"
+            />
+            <output class="backstage-pan-value" for="pan-{{ forloop.index0 }}">C</output>
+          </div>
+          <div class="backstage-switches">
+            <button type="button" class="backstage-solo" aria-pressed="false" aria-label="Solo {{ name }}">SOLO</button>
+            <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute {{ name }}">MUTE</button>
+          </div>
+          <div class="backstage-fader-area">
+            <div class="backstage-scale" aria-hidden="true">
+              <span>0</span>
+              <span>−10</span>
+              <span>−20</span>
+              <span>−30</span>
+              <span>−40</span>
+              <span>−50</span>
+              <span>−∞</span>
+            </div>
+            <input
+              id="fader-{{ forloop.index0 }}"
+              class="backstage-fader"
+              type="range"
+              min="-60"
+              max="0"
+              step="1"
+              value="-6"
+              aria-label="{{ name }} level"
+            />
+            <div class="backstage-meter" aria-hidden="true"><span></span></div>
+          </div>
+          <output class="backstage-db" for="fader-{{ forloop.index0 }}">-6 dB</output>
         </div>
-        <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute master">Mute</button>
+        {% endfor %}
+        <div class="backstage-channel backstage-master" data-master>
+          <div class="backstage-scribble">
+            <small>LR BUS</small>
+            <h3>Master</h3>
+          </div>
+          <div class="backstage-master-top">
+            <span>STEREO OUT</span>
+            <div class="backstage-master-lights" aria-hidden="true"><i></i><i></i></div>
+            <span>MAIN LR</span>
+          </div>
+          <div class="backstage-switches">
+            <button type="button" class="backstage-mute" aria-pressed="false" aria-label="Mute master">MUTE LR</button>
+          </div>
+          <div class="backstage-fader-area">
+            <div class="backstage-scale" aria-hidden="true">
+              <span>0</span>
+              <span>−10</span>
+              <span>−20</span>
+              <span>−30</span>
+              <span>−40</span>
+              <span>−50</span>
+              <span>−∞</span>
+            </div>
+            <input id="fader-master" class="backstage-fader" type="range" min="-60" max="0" step="1" value="-6" aria-label="Master level" />
+            <div class="backstage-meter" aria-hidden="true"><span></span></div>
+            <div class="backstage-meter" aria-hidden="true"><span></span></div>
+          </div>
+          <output class="backstage-db" for="fader-master">-6 dB</output>
+        </div>
+      </div>
+      <div class="backstage-desk-bottom">
+        <p id="mix-status" class="backstage-status" role="status">Ready for sound check.</p>
+        <div class="backstage-actions">
+          <button class="backstage-transport" type="button" id="mix-store">Store scene</button>
+          <button class="backstage-transport" type="button" id="mix-recall" disabled>Recall scene</button>
+        </div>
       </div>
     </div>
-    <p id="mix-status" class="backstage-status" role="status">Stopped · Start with your device volume low.</p>
   </section>
   <section class="backstage-panel" aria-labelledby="tools-title">
     <div class="backstage-heading">
@@ -79,6 +154,21 @@ sitemap: false
         <output id="note-result" for="note-frequency"></output>
         <small>Equal temperament, A4 = 440 Hz.</small>
       </div>
+      <div class="backstage-tool backstage-tap">
+        <h3>Tap tempo</h3>
+        <output id="tap-result" aria-live="polite">— BPM</output>
+        <button class="signal-button signal-button-secondary" id="tap-tempo" type="button">Tap the beat</button>
+        <small>Tap four or more times.</small>
+      </div>
+      <div class="backstage-tool backstage-cue">
+        <h3>Cue light</h3>
+        <div class="backstage-cue-light" id="cue-light" data-state="clear" role="status">CLEAR</div>
+        <div class="backstage-actions">
+          <button class="backstage-transport" id="cue-standby" type="button">Standby</button>
+          <button class="backstage-transport" id="cue-go" type="button">Go</button>
+          <button class="backstage-transport" id="cue-clear" type="button">Clear</button>
+        </div>
+      </div>
     </div>
   </section>
   <section class="backstage-panel" aria-labelledby="terminal-title">
@@ -88,7 +178,7 @@ sitemap: false
     <div class="backstage-terminal">
       <pre id="terminal-output" role="log" aria-label="Terminal output">
 matthew@backstage:~$ help
-Try: whoami, gear, music, faith, soundcheck, clear</pre
+Try: whoami, gear, music, soundcheck, standby, go, cable, coffee, clear</pre
       >
       <form id="terminal-form">
         <label for="terminal-command">matthew@backstage:~$</label>
