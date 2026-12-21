@@ -9,5 +9,3 @@ image: assets/img/israelinterview.jpeg
 external_link: https://youtu.be/Ale5J9nzXRU
 external_link_label: Watch interview
 ---
-
-

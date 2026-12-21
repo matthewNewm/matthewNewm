@@ -56,7 +56,9 @@ layout: default
             <article class="signal-case-study">
               <h3>{{ study.title | escape }}</h3>
               {% if study.metric %}
-                <p class="signal-case-metric"><strong>{{ study.metric | escape }}</strong> <span>{{ study.metric_label | escape }}</span></p>
+                <p class="signal-case-metric">
+                  <strong>{{ study.metric | escape }}</strong> <span>{{ study.metric_label | escape }}</span>
+                </p>
               {% endif %}
               <h4>The challenge</h4>
               <p>{{ study.challenge | escape }}</p>

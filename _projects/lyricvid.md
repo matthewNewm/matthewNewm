@@ -9,5 +9,3 @@ image: assets/img/lyricvid.jpeg
 external_link: https://youtu.be/Ghv8oVkYYVc
 external_link_label: Watch lyric video
 ---
-
-

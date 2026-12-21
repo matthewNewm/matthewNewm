@@ -9,5 +9,3 @@ image: assets/img/TrailBlazers.png
 external_link: https://open.spotify.com/show/4N9MDloC3vGfrdoYWNWzfJ
 external_link_label: Listen on Spotify
 ---
-
-

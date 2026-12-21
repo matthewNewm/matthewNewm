@@ -9,5 +9,3 @@ image: assets/img/ThousandHallelujahs.png
 external_link: https://open.spotify.com/artist/2BV7qoEhhnlXS7FLAE208U
 external_link_label: Open music page
 ---
-
-
