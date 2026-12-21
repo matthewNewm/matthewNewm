@@ -128,6 +128,63 @@ sitemap: false
       </div>
     </div>
   </section>
+  <section class="backstage-panel" aria-labelledby="ear-title">
+    <div class="backstage-heading">
+      <div>
+        <h2 id="ear-title">EQ ear training</h2>
+        <p>Compare flat pink noise (A) with the same noise boosted by 8 dB (B). Guess the center frequency.</p>
+      </div>
+      <output class="backstage-game-score" id="ear-score">0 / 0 correct</output>
+    </div>
+    <div class="backstage-game">
+      <div class="backstage-game-transport">
+        <button class="backstage-transport" id="ear-reference" type="button" aria-pressed="false">A · Reference</button>
+        <button class="backstage-transport" id="ear-boosted" type="button" aria-pressed="false">B · Mystery EQ</button>
+        <button class="backstage-transport" id="ear-stop" type="button">Stop</button>
+      </div>
+      <p class="backstage-status" id="ear-playback" role="status">Audio is off. Keep your device volume low.</p>
+      <div class="backstage-frequency-buttons" id="ear-choices" aria-label="Frequency choices">
+        <button type="button" data-frequency="125">125 Hz</button>
+        <button type="button" data-frequency="250">250 Hz</button>
+        <button type="button" data-frequency="500">500 Hz</button>
+        <button type="button" data-frequency="1000">1 kHz</button>
+        <button type="button" data-frequency="2000">2 kHz</button>
+        <button type="button" data-frequency="4000">4 kHz</button>
+        <button type="button" data-frequency="8000">8 kHz</button>
+      </div>
+      <div class="backstage-game-footer">
+        <p id="ear-feedback" class="backstage-game-feedback" role="status">Listen to B and choose a frequency.</p>
+        <button class="signal-button signal-button-secondary" id="ear-next" type="button">New round</button>
+      </div>
+    </div>
+  </section>
+  <section class="backstage-panel" aria-labelledby="flow-title">
+    <div class="backstage-heading">
+      <div>
+        <h2 id="flow-title">Find the fault</h2>
+        <p>Something isn't sounding right. Find where in the signal flow to investigate.</p>
+      </div>
+      <output class="backstage-game-score" id="flow-score">0 / 0 correct</output>
+    </div>
+    <div class="backstage-game">
+      <div class="backstage-scenario">
+        <span id="flow-number" class="backstage-scenario-number">Scenario 1</span>
+        <h3 id="flow-scenario">Loading scenario…</h3>
+        <p id="flow-clue"></p>
+      </div>
+      <div class="backstage-flow" id="flow-choices" aria-label="Signal flow stages">
+        <button type="button" data-stage="source"><strong>Source</strong><span>Mic / playback</span></button>
+        <button type="button" data-stage="input"><strong>Input</strong><span>Patch / preamp</span></button>
+        <button type="button" data-stage="channel"><strong>Channel</strong><span>Insert / mute / fader</span></button>
+        <button type="button" data-stage="bus"><strong>Bus</strong><span>Routing / sends</span></button>
+        <button type="button" data-stage="output"><strong>Output</strong><span>DSP / amp / speaker</span></button>
+      </div>
+      <div class="backstage-game-footer">
+        <p id="flow-feedback" class="backstage-game-feedback" role="status">Select the stage you would investigate first.</p>
+        <button class="signal-button signal-button-secondary" id="flow-next" type="button">Next scenario</button>
+      </div>
+    </div>
+  </section>
   <section class="backstage-panel" aria-labelledby="tools-title">
     <div class="backstage-heading">
       <h2 id="tools-title">Audio calculators</h2>
@@ -206,3 +263,4 @@ Try: whoami, gear, music, soundcheck, standby, go, cable, coffee, clear</pre
   </section>
 </div>
 <script src="/assets/js/backstage.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/backstage-games.js?v={{ site.time | date: '%s' }}" defer></script>

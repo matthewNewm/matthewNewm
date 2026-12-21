@@ -1493,6 +1493,177 @@ body.signal-body {
   margin: 14px 0 0;
 }
 
+.backstage-game {
+  display: grid;
+  gap: 18px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid $signal-line;
+  border-radius: 7px;
+  background: #101820;
+}
+
+.backstage-game-score {
+  color: $signal-accent;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.backstage-game-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.backstage-game-transport button[aria-pressed="true"] {
+  border-color: #75e9c0;
+  background: #245b47;
+  color: #caffdf;
+}
+
+.backstage-game .backstage-status {
+  margin: -10px 0 0;
+}
+
+.backstage-frequency-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.backstage-frequency-buttons button,
+.backstage-flow button {
+  min-height: 58px;
+  padding: 9px 5px;
+  border: 1px solid #50616c;
+  border-radius: 4px;
+  background: linear-gradient(#293640, #17222b);
+  color: $signal-ink;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.backstage-frequency-buttons button:hover:not(:disabled),
+.backstage-flow button:hover:not(:disabled) {
+  border-color: $signal-accent;
+  color: $signal-accent;
+}
+
+.backstage-frequency-buttons button:disabled,
+.backstage-flow button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.backstage-frequency-buttons button.is-correct,
+.backstage-flow button.is-correct {
+  border-color: #61dba2;
+  background: #174932;
+  color: #c2ffdf;
+  opacity: 1;
+}
+
+.backstage-frequency-buttons button.is-wrong,
+.backstage-flow button.is-wrong {
+  border-color: #df7f75;
+  background: #66312d;
+  color: #ffd7cf;
+  opacity: 1;
+}
+
+.backstage-game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.backstage-game-feedback {
+  flex: 1 1 240px;
+  margin: 0;
+  color: $signal-muted !important;
+  font-size: 0.91rem;
+  line-height: 1.6;
+}
+
+.backstage-scenario {
+  display: grid;
+  gap: 7px;
+  padding: 18px;
+  border-left: 3px solid #e9c278;
+  background: #19232c;
+}
+
+.backstage-scenario h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.backstage-scenario p {
+  margin: 0;
+  color: $signal-muted !important;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.backstage-scenario-number {
+  color: #e9c278;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.backstage-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.backstage-flow button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 76px;
+}
+
+.backstage-flow button:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 2px);
+  width: 12px;
+  color: #8498a2;
+  content: "→";
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.backstage-flow button span {
+  color: #adbec8;
+  font-size: 0.65rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .backstage-flow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .backstage-flow button {
+    min-height: 52px;
+  }
+
+  .backstage-flow button:not(:last-child)::after {
+    top: calc(100% + 1px);
+    left: calc(50% - 6px);
+    content: "↓";
+    transform: none;
+  }
+}
+
 .backstage-tools {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -29,6 +29,7 @@
   let running = false;
   let frame = 0;
   let scene;
+  let startToken = 0;
 
   const pressed = (button) => button && button.getAttribute("aria-pressed") === "true";
   const toggle = (button) => button.setAttribute("aria-pressed", String(!pressed(button)));
@@ -399,6 +400,7 @@
   }
 
   function stop() {
+    startToken++;
     running = false;
     cancelAnimationFrame(frame);
     sources.forEach((source) => {
@@ -418,11 +420,14 @@
       stop();
       return;
     }
+    document.dispatchEvent(new Event("backstage:mix-start"));
+    const token = ++startToken;
     play.disabled = true;
     trackSelect.disabled = true;
     try {
       if (!context) initialize();
       await context.resume();
+      if (token !== startToken) return;
       const selected = trackSelect.value;
       if (!buffers) buffers = selected === "pop" ? createPopLoops(context) : createAlternateLoops(context, selected);
       const start = context.currentTime + 0.04;
@@ -454,6 +459,10 @@
       play.disabled = false;
       trackSelect.disabled = false;
     }
+  });
+
+  document.addEventListener("backstage:ear-start", () => {
+    if (running || play.disabled) stop();
   });
 
   trackSelect.addEventListener("change", () => {
