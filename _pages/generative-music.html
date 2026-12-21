@@ -1,0 +1,121 @@
+---
+layout: signal
+signal_site: true
+permalink: /backstage/music/
+title: Generative Music
+signal_heading: Generative music
+description: Original, continuously evolving walk-in and walk-out music.
+sitemap: false
+---
+
+<div class="backstage music-lab" id="generative-player" data-export-worker="/assets/js/generative-export.js?v={{ site.time | date: '%s' }}">
+  <a class="signal-text-link" href="/backstage/">← Backstage</a>
+  <section class="backstage-panel music-player" aria-labelledby="music-player-title">
+    <div class="backstage-heading">
+      <h2 id="music-player-title">Music generator</h2>
+    </div>
+    <div class="music-display">
+      <div>
+        <span id="music-state" class="music-state" data-state="stopped">STOPPED</span>
+        <strong id="music-clock">00:00</strong>
+        <span id="music-musical-info">Ambient · 92 BPM · C major</span>
+      </div>
+      <div class="music-display-detail">
+        <span>ARRANGEMENT</span>
+        <strong id="music-phrase">Ready</strong>
+        <span id="music-chord">—</span>
+      </div>
+      <div class="music-output">
+        <span>OUTPUT</span>
+        <div class="music-meter" aria-hidden="true"><span id="music-meter"></span></div>
+        <span id="music-level">−∞ dBFS</span>
+      </div>
+    </div>
+    <div class="music-transport">
+      <button class="signal-button" id="music-start" type="button">▶ Start</button>
+      <button class="backstage-transport" id="music-standby" type="button" disabled>Standby</button>
+      <button class="backstage-transport" id="music-end" type="button" disabled>Musical ending</button>
+      <button class="backstage-transport" id="music-fade" type="button" disabled>Fade out</button>
+      <button class="backstage-transport" id="music-stop" type="button" disabled>Stop now</button>
+    </div>
+    <p id="music-status" class="backstage-status" role="status">Choose settings and start when ready. Keep device volume low.</p>
+    <div class="music-settings">
+      <label for="music-style">
+        Style
+        <select id="music-style">
+          <option value="ambient">Ambient</option>
+          <option value="orchestral">Orchestral</option>
+          <option value="acoustic">Acoustic</option>
+          <option value="jazz">Jazz</option>
+          <option value="electronic">Electronic</option>
+        </select>
+      </label>
+      <label for="music-key">
+        Key
+        <select id="music-key">
+          {% assign keys = 'C,C♯,D,E♭,E,F,F♯,G,A♭,A,B♭,B' | split: ',' %} {% for key in keys %}
+          <option value="{{ forloop.index0 }}">{{ key }} major</option>
+          {% endfor %}
+          {% for key in keys %}
+          <option value="{{ forloop.index0 | plus: 12 }}">{{ key }} minor</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label for="music-tempo">
+        Tempo <output id="music-tempo-value" for="music-tempo">92 BPM</output>
+        <input id="music-tempo" type="range" min="60" max="150" step="1" value="92" />
+      </label>
+      <label for="music-energy">
+        Energy <output id="music-energy-value" for="music-energy">40%</output>
+        <input id="music-energy" type="range" min="0" max="100" step="1" value="40" />
+      </label>
+      <label for="music-variation">
+        Variation <output id="music-variation-value" for="music-variation">65%</output>
+        <input id="music-variation" type="range" min="0" max="100" step="1" value="65" />
+      </label>
+      <label for="music-volume">
+        Output level <output id="music-volume-value" for="music-volume">35%</output>
+        <input id="music-volume" type="range" min="0" max="100" step="1" value="35" />
+      </label>
+    </div>
+    <fieldset class="music-instruments">
+      <legend>Instrumentation</legend>
+      <label><input type="checkbox" id="music-drums" checked /> <span id="music-drums-label">Soft percussion</span></label>
+      <label><input type="checkbox" id="music-bass" checked /> <span id="music-bass-label">Warm bass</span></label>
+      <label><input type="checkbox" id="music-harmony" checked /> <span id="music-harmony-label">Atmospheric pad</span></label>
+      <label><input type="checkbox" id="music-melody" checked /> <span id="music-melody-label">Bells</span></label>
+    </fieldset>
+    <p class="music-note">
+      Style, key, and tempo are set before playback. Energy, variation, and instrument changes take effect as the music develops.
+    </p>
+  </section>
+  <section class="backstage-panel" aria-labelledby="music-export-title">
+    <div class="backstage-heading">
+      <div>
+        <h2 id="music-export-title">Export for playback</h2>
+        <p>Render a fresh arrangement as a stereo WAV for a local playback system, with a natural ending.</p>
+      </div>
+    </div>
+    <div class="music-export">
+      <label for="music-duration">
+        Approximate duration
+        <select id="music-duration">
+          <option value="1">1 minute</option>
+          <option value="5">5 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+        </select>
+      </label>
+      <button class="signal-button" id="music-export" type="button">Generate WAV</button>
+      <button class="backstage-transport" id="music-cancel" type="button" disabled>Cancel</button>
+      <progress id="music-progress" max="100" value="0" hidden></progress>
+    </div>
+    <a class="signal-button signal-button-secondary" id="music-download" hidden>Download WAV</a>
+    <p class="backstage-status" id="music-export-status" role="status">Exports use the current settings, output level, and a new arrangement.</p>
+    <p class="music-note">
+      For show-critical playback, use the exported file. Live browser playback can be interrupted by background tab suspension, device sleep, or system audio changes.
+    </p>
+  </section>
+</div>
+<script src="/assets/js/generative-engine.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/generative-music.js?v={{ site.time | date: '%s' }}" defer></script>
