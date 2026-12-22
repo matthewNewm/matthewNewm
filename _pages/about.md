@@ -21,7 +21,7 @@ description: Live audio, FOH and monitor mixing, theatre sound designer, with vi
     <div class="signal-wave" aria-hidden="true">{% for i in (1..56) %}<i style="--bar-index: {{ forloop.index0 }}"></i>{% endfor %}</div>
   </a>
 </section>
-<script src="/assets/js/signal-wave.js" defer></script>
+<script src="/assets/js/signal-wave.js?v={{ '/assets/js/signal-wave.js' | bust_file_cache | split: '?' | last }}" defer></script>
 
 <section class="signal-facts" aria-label="Production experience at a glance">
   <div><strong>Answers in Genesis</strong><span>Live event and exhibit AV</span></div>
@@ -38,28 +38,28 @@ description: Live audio, FOH and monitor mixing, theatre sound designer, with vi
   </div>
   <div class="signal-cards signal-cards-2">
     <a class="signal-card signal-card-photo" href="/projects/AiG/">
-      <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.webp" alt="Stage production seen from an AV position" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/ark.webp" alt="Stage production seen from an AV position" loading="lazy">
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
       <p>Event audio, video, and lighting, plus support for exhibit AV systems.</p>
       <span class="signal-card-link">View project</span>
     </a>
     <a class="signal-card signal-card-photo" href="/projects/Ozark/">
-      <img class="signal-card-image" src="/assets/img/ozark/chapel.webp" alt="Ozark Christian College chapel worship service with stage lighting and an audience" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/chapel.webp" alt="Ozark Christian College chapel worship service with stage lighting and an audience" loading="lazy">
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
       <h3>Chapel, special event, and musical theatre production</h3>
       <p>FOH, sound design, line-by-line musical theatre mixing, and student training.</p>
       <span class="signal-card-link">View project</span>
     </a>
     <a class="signal-card signal-card-photo" href="/projects/SDC/">
-      <img class="signal-card-image" src="/assets/img/sdc/circus.webp" alt="Silver Dollar City circus stage with illuminated red curtains" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/circus.webp" alt="Silver Dollar City circus stage with illuminated red curtains" loading="lazy">
       <span class="signal-card-label">Silver Dollar City · 2025</span>
       <h3>Live entertainment audio</h3>
       <p>FOH and monitor mixing, QLab playback, dynamic show execution.</p>
       <span class="signal-card-link">View project</span>
     </a>
     <a class="signal-card signal-card-support signal-card-photo" href="/projects/CIY/">
-      <img class="signal-card-image" src="/assets/img/ciy/led-wall.webp" alt="Christ in Youth live session with lyrics on a large LED wall" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/ciy.webp" alt="Christ in Youth live session with lyrics on a large LED wall" loading="lazy">
       <span class="signal-card-label">Christ in Youth · Touring</span>
       <h3>Touring show and LED systems</h3>
       <p>Multi-venue LED wall setup, playback, graphics, and operation across venues in the U.S.</p>

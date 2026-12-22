@@ -8,7 +8,11 @@ description: Original, continuously evolving walk-in and walk-out music.
 sitemap: false
 ---
 
-<div class="backstage music-lab" id="generative-player" data-export-worker="/assets/js/generative-export.js?v={{ site.time | date: '%s' }}">
+<div
+  class="backstage music-lab"
+  id="generative-player"
+  data-export-worker="/assets/js/generative-export.js?v={{ '/assets/js/generative-export.js' | bust_file_cache | split: '?' | last }}"
+>
   <a class="signal-text-link" href="/backstage/">← Backstage</a>
   <section class="backstage-panel music-player" aria-labelledby="music-player-title">
     <div class="backstage-heading">
@@ -127,6 +131,6 @@ sitemap: false
     >). Samples are repitched, mixed, and shaped during playback.
   </p>
 </div>
-<script src="/assets/js/generative-engine.js?v={{ site.time | date: '%s' }}" defer></script>
-<script src="/assets/js/generative-samples.js?v={{ site.time | date: '%s' }}" defer></script>
-<script src="/assets/js/generative-music.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/generative-engine.js?v={{ '/assets/js/generative-engine.js' | bust_file_cache | split: '?' | last }}" defer></script>
+<script src="/assets/js/generative-samples.js?v={{ '/assets/js/generative-samples.js' | bust_file_cache | split: '?' | last }}" defer></script>
+<script src="/assets/js/generative-music.js?v={{ '/assets/js/generative-music.js' | bust_file_cache | split: '?' | last }}" defer></script>

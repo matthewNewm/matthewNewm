@@ -10,7 +10,7 @@ nav: false
 
 <section class="signal-contact-card">
   <div class="signal-contact-mark">
-    <img src="/assets/img/matthew-headshot.jpeg?v=3" alt="Headshot of Matthew Newman" loading="lazy">
+    <img src="/assets/img/preview/portrait.webp" alt="Headshot of Matthew Newman" loading="eager" fetchpriority="high">
   </div>
   <div>
     <h2>Matthew Newman</h2>

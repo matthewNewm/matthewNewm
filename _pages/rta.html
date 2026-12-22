@@ -13,8 +13,8 @@ description: A browser-based real-time audio spectrum analyzer.
     <meta name="theme-color" content="#101820" />
     <title>{{ page.title }}</title>
     <meta name="description" content="{{ page.description }}" />
-    <link rel="stylesheet" href="/assets/css/rta.css?v={{ site.time | date: '%s' }}" />
-    <script src="/assets/js/rta.js?v={{ site.time | date: '%s' }}" defer></script>
+    <link rel="stylesheet" href="/assets/css/rta.css?v={{ '/assets/css/rta.css' | bust_file_cache | split: '?' | last }}" />
+    <script src="/assets/js/rta.js?v={{ '/assets/js/rta.js' | bust_file_cache | split: '?' | last }}" defer></script>
   </head>
   <body>
     <main class="rta" id="rta">

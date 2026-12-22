@@ -8,8 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101820" />
     <title>{{ page.title }} | Matthew Newman</title>
-    <link rel="stylesheet" href="/assets/css/toolkit.css?v={{ site.time | date: '%s' }}" />
-    <script src="/assets/js/toolkit.js?v={{ site.time | date: '%s' }}" defer></script>
+    <link rel="stylesheet" href="/assets/css/toolkit.css?v={{ '/assets/css/toolkit.css' | bust_file_cache | split: '?' | last }}" />
+    <script src="/assets/js/toolkit.js?v={{ '/assets/js/toolkit.js' | bust_file_cache | split: '?' | last }}" defer></script>
   </head>
   <body>
     <main class="kit">

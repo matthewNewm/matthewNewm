@@ -8,6 +8,19 @@ $signal-line: rgba(225, 235, 247, 0.16);
 $signal-panel: rgba(255, 255, 255, 0.045);
 
 body.signal-body {
+  font-weight: 300;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 300;
+}
+
+body.signal-body {
   min-height: 100vh;
   padding: 0;
   background: #0b1118;
@@ -277,9 +290,9 @@ body.signal-body {
   top: 14%;
   bottom: 14%;
   left: 0;
-  width: 2px;
-  background: $signal-ink;
-  box-shadow: 0 0 14px 3px rgba(103, 232, 208, 0.72);
+  width: 100%;
+  background: linear-gradient(to right, $signal-ink 2px, transparent 2px);
+  filter: drop-shadow(0 0 7px rgba(103, 232, 208, 0.72));
   content: "";
   opacity: 0.72;
   animation: signal-sweep 5s linear infinite;
@@ -299,12 +312,16 @@ body.signal-body {
 
 @keyframes signal-sweep {
   from {
-    left: 0;
+    transform: translateX(0);
   }
-
   to {
-    left: 100%;
+    transform: translateX(100%);
   }
+}
+
+.signal-wave[data-paused] i,
+.signal-wave[data-paused]::after {
+  animation-play-state: paused;
 }
 
 .signal-wave i:nth-child(3n) {
@@ -527,6 +544,7 @@ body.signal-body {
 .signal-project-image {
   display: block;
   width: min(100%, 820px);
+  height: auto;
   max-height: 460px;
   margin-top: 30px;
   border: 1px solid $signal-line;

@@ -286,12 +286,16 @@
     else for (let i = 0; i < powers.length; i++) averaged[i] = alpha * averaged[i] + (1 - alpha) * powers[i];
     const spacing = sampleRate / n;
     const useBands = bands !== null;
-    if (useBands) trace = bands.map((b) => ({ ...b, value: db(bandPower(b, averaged, spacing)) }));
-    else {
+    if (useBands) {
+      if (!trace.length) trace = bands.map((b) => ({ ...b, value: 0 }));
+      for (const band of trace) band.value = db(bandPower(band, averaged, spacing));
+    } else {
       const first = Math.max(1, Math.ceil(MIN_HZ / spacing));
       const last = Math.min(averaged.length - 1, Math.floor(maxHz() / spacing));
-      trace = [];
-      for (let i = first; i <= last; i++) trace.push({ hz: i * spacing, value: db(averaged[i]) });
+      if (!trace.length) {
+        for (let i = first; i <= last; i++) trace.push({ hz: i * spacing, value: 0 });
+      }
+      for (let i = first; i <= last; i++) trace[i - first].value = db(averaged[i]);
     }
     if (pressed("peak")) {
       if (peaks.length !== trace.length) peaks = trace.map((p) => p.value);
@@ -380,7 +384,7 @@
       ctx.beginPath();
       trace.forEach((p, i) => {
         const px = x(p.hz);
-        const py = y(values ? values[i] : p.value);
+        const py = y(values[i]);
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       });
@@ -401,16 +405,19 @@
         }
       } else {
         ctx.beginPath();
-        ctx.moveTo(x(trace[0].hz), bottom);
-        trace.forEach((p) => ctx.lineTo(x(p.hz), y(p.value)));
+        ctx.moveTo(x(trace[0].hz), y(trace[0].value));
+        for (let i = 1; i < trace.length; i++) ctx.lineTo(x(trace[i].hz), y(trace[i].value));
+        ctx.strokeStyle = "#47e0bd";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
         ctx.lineTo(x(trace[trace.length - 1].hz), bottom);
+        ctx.lineTo(x(trace[0].hz), bottom);
         ctx.closePath();
         const fill = ctx.createLinearGradient(0, top, 0, bottom);
         fill.addColorStop(0, "#40c6a84d");
         fill.addColorStop(1, "#40c6a805");
         ctx.fillStyle = fill;
         ctx.fill();
-        drawLine(null, "#47e0bd");
       }
       if (pressed("peak") && peaks.length === trace.length) drawLine(peaks, "#ffcb78");
     }
@@ -444,7 +451,7 @@
       if (state !== "mic" || frozen) return;
       const time = performance.now();
       measure(time);
-      draw();
+      if (!document.hidden) draw();
       lastFrame = time;
       scheduleMeasure();
     }, 100);

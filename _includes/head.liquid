@@ -68,9 +68,6 @@
 {% if page.custom_css %}
   <link rel="stylesheet" href="{{ page.custom_css | relative_url | bust_css_cache }}">
 {% endif %}
-{% if page.signal_site %}
-  <link rel="stylesheet" href="{{ '/assets/css/signal-path.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% endif %}
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 <!-- Dark Mode -->

@@ -12,7 +12,7 @@ nav: false
 <section class="signal-prose">
   <div class="signal-profile-intro">
     <div class="signal-profile-photo-frame">
-      <img src="/assets/img/matthew-headshot.jpeg?v=3" alt="Headshot of Matthew Newman" loading="lazy">
+      <img src="/assets/img/preview/portrait.webp" alt="Headshot of Matthew Newman" loading="eager" fetchpriority="high">
     </div>
     <p>I'm a Creative Arts Production student at Ozark Christian College. I enjoy mixing live events and working through the technical elements of production. My primary focus is audio, but I've also worked with video, lighting, and other production systems.</p>
   </div>

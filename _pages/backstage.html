@@ -379,5 +379,5 @@ Try: whoami, gear, music, soundcheck, standby, go, cable, coffee, clear</pre
     </div>
   </section>
 </div>
-<script src="/assets/js/backstage.js?v={{ site.time | date: '%s' }}" defer></script>
-<script src="/assets/js/backstage-games.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/backstage.js?v={{ '/assets/js/backstage.js' | bust_file_cache | split: '?' | last }}" defer></script>
+<script src="/assets/js/backstage-games.js?v={{ '/assets/js/backstage-games.js' | bust_file_cache | split: '?' | last }}" defer></script>

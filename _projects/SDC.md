@@ -9,12 +9,15 @@ image: /assets/img/sdc/circus.webp
 image_alt: "Silver Dollar City circus stage with illuminated red curtains"
 gallery:
   - src: /assets/img/sdc/arbour-season.webp
+    preview: /assets/img/preview/gallery-arbour-season.webp
     alt: "Arbour Season performing on an outdoor stage"
     caption: "Arbour Season"
   - src: /assets/img/sdc/live-show.webp
+    preview: /assets/img/preview/gallery-live-show.webp
     alt: "Live performers on an illuminated outdoor stage at night"
     caption: "Drone & fireworks preshow"
   - src: /assets/img/sdc/wild-west-show.webp
+    preview: /assets/img/preview/gallery-wild-west-show.webp
     alt: "Group standing on the Wild West show set"
     caption: "Wild West show"
 importance: 2

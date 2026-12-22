@@ -5,16 +5,20 @@ project_detail: true
 eyebrow: Christ in Youth · 2024
 title: Touring LED Wall Production
 description: "LED wall production, graphics, and playback across touring venues."
+image_height: 916
 image: /assets/img/ciy/led-wall.webp
 image_alt: "Christ in Youth live session with lyrics on a large LED wall"
 gallery:
   - src: /assets/img/ciy/event-control.webp
+    preview: /assets/img/preview/gallery-event-control.webp
     alt: "Live stage production and playback computer seen from the control position"
     caption: "Custom LED Wall config"
   - src: /assets/img/ciy/playback.webp
+    preview: /assets/img/preview/gallery-playback.webp
     alt: "Playback and graphics computers with a live stage in the background"
     caption: "Propresenter and playback"
   - src: /assets/img/ciy/team.webp
+    preview: /assets/img/preview/gallery-team.webp
     alt: "Production team standing in front of the LED wall"
     caption: "Production team"
 importance: 1

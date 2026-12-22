@@ -23,7 +23,10 @@ layout: default
             class="signal-project-image"
             src="{{ page.image | relative_url }}"
             alt="{{ page.image_alt | default: page.title | escape }}"
-            loading="lazy"
+            loading="eager"
+            fetchpriority="high"
+            width="{{ page.image_width | default: 1600 }}"
+            height="{{ page.image_height | default: 1200 }}"
           >
         {% endif %}
       </header>
@@ -61,7 +64,7 @@ layout: default
             {% for photo in page.gallery %}
               <figure class="signal-gallery-item">
                 <a href="{{ photo.src | relative_url }}" aria-label="View full photo: {{ photo.alt | escape }}">
-                  <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+                  <img src="{{ photo.preview | default: photo.src | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
                 </a>
                 {% if photo.caption %}
                   <figcaption>{{ photo.caption | escape }}</figcaption>

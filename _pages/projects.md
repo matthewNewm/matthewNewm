@@ -17,7 +17,7 @@ nav: false
   </div>
   <div class="signal-cards signal-cards-2 signal-project-grid">
     <a class="signal-card signal-card-featured signal-card-photo" href="/projects/AiG/">
-      <img class="signal-card-image" src="/assets/img/ark-av/ark-av-header.webp" alt="Stage production seen from an AV position" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/ark.webp" alt="Stage production seen from an AV position" loading="eager" fetchpriority="high">
       <span class="signal-project-number">01</span>
       <span class="signal-card-label">Answers in Genesis · 2026</span>
       <h3>Live event and exhibit AV</h3>
@@ -25,7 +25,7 @@ nav: false
       <span class="signal-card-link">Read case study</span>
     </a>
     <a class="signal-card signal-card-photo" href="/projects/Ozark/">
-      <img class="signal-card-image" src="/assets/img/ozark/chapel.webp" alt="Ozark Christian College chapel worship service with stage lighting and an audience" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/chapel.webp" alt="Ozark Christian College chapel worship service with stage lighting and an audience" loading="lazy">
       <span class="signal-project-number">02</span>
       <span class="signal-card-label">Ozark Christian College · 2023–present</span>
       <h3>Chapel, special event, and musical theatre production</h3>
@@ -33,7 +33,7 @@ nav: false
       <span class="signal-card-link">Read case study</span>
     </a>
     <a class="signal-card signal-card-photo" href="/projects/SDC/">
-      <img class="signal-card-image" src="/assets/img/sdc/circus.webp" alt="Silver Dollar City circus stage with illuminated red curtains" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/circus.webp" alt="Silver Dollar City circus stage with illuminated red curtains" loading="lazy">
       <span class="signal-project-number">03</span>
       <span class="signal-card-label">Silver Dollar City · 2025</span>
       <h3>Live entertainment audio</h3>
@@ -41,7 +41,7 @@ nav: false
       <span class="signal-card-link">Read case study</span>
     </a>
     <a class="signal-card signal-card-support signal-card-photo" href="/projects/CIY/">
-      <img class="signal-card-image" src="/assets/img/ciy/led-wall.webp" alt="Christ in Youth live session with lyrics on a large LED wall" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/ciy.webp" alt="Christ in Youth live session with lyrics on a large LED wall" loading="lazy">
       <span class="signal-project-number">04</span>
       <span class="signal-card-label">Christ in Youth · Touring · 2024</span>
       <h3>Touring show systems</h3>
@@ -95,7 +95,7 @@ nav: false
   </div>
   <div class="signal-cards signal-cards-2">
     <a class="signal-card signal-card-photo" href="/projects/Shows/">
-      <img class="signal-card-image" src="/assets/img/ozark/christmas-carol.webp" alt="Cast of A Christmas Carol on the Ozark Christian College stage" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/carol.webp" alt="Cast of A Christmas Carol on the Ozark Christian College stage" loading="lazy">
       <span class="signal-card-label">Ozark Christian College · Silver Dollar City</span>
       <h3>Musicals and shows</h3>
       <p>Line-by-line musical theatre mixing, theatrical productions, and circus shows.</p>
@@ -119,14 +119,14 @@ nav: false
       <span class="signal-card-link">Watch lyric video</span>
     </a>
     <a class="signal-card signal-card-media" href="/projects/IsraelInterview/">
-      <img class="signal-card-image" src="/assets/img/israelinterview.jpeg" alt="Interview video still" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/interview.webp" alt="Interview video still" loading="lazy">
       <span class="signal-card-label">Video · Interview</span>
       <h3>Israel Tuttle interview</h3>
       <p>Interview video with Israel Tuttle.</p>
       <span class="signal-card-link">Watch interview</span>
     </a>
     <a class="signal-card signal-card-media" href="/projects/Songs/">
-      <img class="signal-card-image" src="/assets/img/ThousandHallelujahs.png" alt="A Thousand Hallelujahs artwork" loading="lazy">
+      <img class="signal-card-image" src="/assets/img/preview/music.webp" alt="A Thousand Hallelujahs artwork" loading="lazy">
       <span class="signal-card-label">Music · Selected work</span>
       <h3>Music projects</h3>
       <p>A selection of songs I've worked on.</p>
