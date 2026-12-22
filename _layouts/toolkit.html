@@ -1,0 +1,28 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <title>{{ page.title }} | Matthew Newman</title>
+    <link rel="stylesheet" href="/assets/css/toolkit.css?v={{ site.time | date: '%s' }}" />
+    <script src="/assets/js/toolkit.js?v={{ site.time | date: '%s' }}" defer></script>
+  </head>
+  <body>
+    <main class="kit">
+      <header class="kit-header">
+        <div>
+          <a href="/backstage/">← Backstage</a>
+          <h1>{{ page.title }}</h1>
+          <p>{{ page.description }}</p>
+        </div>
+        <a class="kit-brand" href="/">MN / LIVE AUDIO</a>
+      </header>
+      <section id="kit-tool" data-tool="{{ page.tool }}" class="kit-tool" aria-label="{{ page.title }}"></section>
+      <noscript>Enable JavaScript to use this tool.</noscript>
+    </main>
+  </body>
+</html>

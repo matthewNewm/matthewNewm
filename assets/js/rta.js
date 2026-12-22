@@ -112,7 +112,7 @@
   let samples, fft, averaged, bands, trace, peaks;
   let lastFrame = 0;
   let pointer = null;
-  let demoOffset = 0;
+  let measureTimer = null;
   let hasData = false;
   let lastClip = 0;
   const maxHz = () => Math.min(MAX_HZ, sampleRate / 2);
@@ -147,15 +147,17 @@
     for (const name of ["fft", "mode", "average"]) $(name).disabled = value;
     if (value) $("status").textContent = "Frozen · input still active";
     else if (state === "mic") $("status").textContent = "Live microphone";
-    else if (state === "demo") $("status").textContent = "Silent demo · synthetic input";
+    if (value) {
+      clearTimeout(measureTimer);
+      measureTimer = null;
+    } else if (state === "mic") scheduleMeasure();
   }
 
   function updateButtons() {
     $("start").textContent = state === "mic" ? "Stop microphone" : state === "starting" ? "Cancel" : "Start microphone";
-    setPressed("demo", state === "demo");
-    $("freeze").disabled = state !== "mic" && state !== "demo";
+    $("freeze").disabled = state !== "mic";
     $("device").disabled = state === "starting";
-    $("empty").hidden = hasData || state === "mic" || state === "demo";
+    $("empty").hidden = hasData || state === "mic";
   }
 
   async function listDevices() {
@@ -175,6 +177,8 @@
 
   function stop(keepTrace = true) {
     generation++;
+    clearTimeout(measureTimer);
+    measureTimer = null;
     stream?.getTracks().forEach((track) => track.stop());
     try {
       source?.disconnect();
@@ -259,6 +263,7 @@
       });
       listDevices();
       updateButtons();
+      scheduleMeasure();
     } catch (error) {
       if (request !== generation) return;
       stop(false);
@@ -271,34 +276,9 @@
     }
   }
 
-  function startDemo() {
-    if (state === "demo") {
-      stop();
-      return;
-    }
-    stop(false);
-    state = "demo";
-    sampleRate = 48000;
-    demoOffset = 0;
-    resetSpectrum();
-    $("status").textContent = "Silent demo · synthetic input";
-    $("processing").textContent = "48 kHz · No microphone or sound output";
-    updateButtons();
-  }
-
   function measure(time) {
-    if (state === "demo") {
-      for (let i = 0; i < n; i++) {
-        const t = (demoOffset + i) / sampleRate;
-        samples[i] =
-          0.18 * Math.sin(2 * Math.PI * 1000 * t) +
-          0.065 * Math.sin(2 * Math.PI * 250 * t) +
-          0.027 * Math.sin(2 * Math.PI * 4000 * t) +
-          (Math.random() - 0.5) * 0.025;
-      }
-      demoOffset += Math.round(sampleRate / 15);
-    } else if (analyser) analyser.getFloatTimeDomainData(samples);
-    else return;
+    if (!analyser) return;
+    analyser.getFloatTimeDomainData(samples);
     const powers = fft(samples);
     const tau = Number($("average").value);
     const alpha = tau > 0 ? Math.exp(-Math.max(0.001, (time - lastFrame) / 1000) / tau) : 0;
@@ -457,17 +437,20 @@
     ctx.restore();
   }
 
-  function tick(time) {
-    if ((state === "mic" || state === "demo") && !frozen && time - lastFrame >= 65) {
+  function scheduleMeasure() {
+    if (measureTimer !== null || state !== "mic" || frozen) return;
+    measureTimer = setTimeout(() => {
+      measureTimer = null;
+      if (state !== "mic" || frozen) return;
+      const time = performance.now();
       measure(time);
       draw();
       lastFrame = time;
-    }
-    requestAnimationFrame(tick);
+      scheduleMeasure();
+    }, 100);
   }
 
   $("start").addEventListener("click", startMic);
-  $("demo").addEventListener("click", startDemo);
   $("freeze").addEventListener("click", () => {
     setFrozen(!frozen);
     draw();
@@ -547,5 +530,4 @@
   updateButtons();
   listDevices();
   draw();
-  requestAnimationFrame(tick);
 })();
