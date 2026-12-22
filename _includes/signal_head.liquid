@@ -1,3 +1,32 @@
+<script>
+  (() => {
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const key = 'signal-theme';
+    let theme = 'system';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') theme = saved;
+    } catch {}
+    function apply() {
+      document.documentElement.classList.toggle('signal-light', theme === 'light' || (theme === 'system' && media.matches));
+    }
+    apply();
+    media.addEventListener('change', apply);
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.getElementById('signal-theme');
+      if (!picker) return;
+      picker.value = theme;
+      picker.parentElement.hidden = false;
+      picker.addEventListener('change', () => {
+        theme = picker.value;
+        apply();
+        try {
+          localStorage.setItem(key, theme);
+        } catch {}
+      });
+    });
+  })();
+</script>
 {% include metadata.liquid %}
 {% if site.icon.size <= 4 %}
   <link
