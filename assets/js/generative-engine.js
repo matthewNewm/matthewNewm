@@ -251,7 +251,7 @@
             [0.51, 1.55, 2.97],
             [0.05, 1.54],
           ];
-          const shift = (index % 8 + 2 * rhythm) % 8;
+          const shift = ((index % 8) + 2 * rhythm) % 8;
           beats = figures[index % 8 === 7 ? 7 : shift % 7];
           if (style === "worship" && beats.length === 4) beats = beats.filter((_, i) => i !== 1);
           if (phrase === "Breakdown") beats = [0.5, 2.56];
