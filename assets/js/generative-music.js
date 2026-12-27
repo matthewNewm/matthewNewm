@@ -269,8 +269,10 @@
   function scheduleMeasure(measure) {
     const rate = context.sampleRate;
     const stems = engine.renderStems(measure, rate, liveConfig.tempo, room, liveSamples);
-    const begins = nextTime;
-    const finishes = begins + stems[0].left.length / rate;
+    // Keep successive Web Audio sources on the same sample grid.
+    const startFrame = Math.round(nextTime * rate);
+    const begins = startFrame / rate;
+    const finishes = (startFrame + stems[0].left.length) / rate;
     const token = generation;
     const sources = [];
     const entry = { sources, begins, finishes, measure };

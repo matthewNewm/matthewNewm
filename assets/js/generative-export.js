@@ -1,4 +1,4 @@
-/* Render an independent continuous arrangement without blocking the page. */
+/* Keep the same voice cursors, delays and reverb across all chunks of the export. */
 importScripts("generative-engine.js" + self.location.search);
 
 self.addEventListener("message", ({ data }) => {

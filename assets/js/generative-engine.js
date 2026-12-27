@@ -174,11 +174,12 @@
         const offset = clamp(at + motion + ((random() - 0.5) * human * config.tempo) / 60, 0, 3.99);
         if (voice === "horn") note -= 12;
         if (layer === "melody" && !settings.mix) amplitude *= Math.pow(10, (settings.trim ?? 0) / 20);
-        const overlap = voice === "strings" || voice === "cello" ? 0.14 : voice === "piano" ? 0.055 : 0;
-        const hold = duration >= 3.7 ? 4 - offset + overlap : Math.min(duration, 4 - offset + overlap);
+        const overlap = voice === "piano" || voice === "harp" ? 0.32 : voice === "guitar" ? 0.28 : 0.065;
+        const carry = voice === "lead" || voice === "reed" || voice === "synth" ? 0.19 : overlap;
+        const hold = duration >= 3.7 ? 4 - offset + carry : Math.min(duration, 4 - offset + carry);
         events.push({ layer, voice, note, at: offset, duration: hold, amplitude, pan });
       };
-      const arc = [0.92, 1, 1.09, 0.87][position];
+      const arc = [0.94, 0.99, 1.04, 0.98, 0.96, 1.02, 1.06, 0.91][index % 8];
       const velocity = (base) => base * arc * (0.93 + random() * 0.14);
       const playLine = (beats, level) => {
         if (!beats.length) return;
@@ -213,14 +214,14 @@
           const best = pitches.reduce((b, p, j) => (cost(p, j) < cost(pitches[b], b) ? j : b), 0);
           const note = pitches[best].note;
           const gap = (beats[i + 1] ?? 4) - beat;
-          const breath = last && position === 3 ? 0.57 : 0.97;
-          const duration = lead === "piano" ? Math.min(2.8, gap * breath + 0.39) : gap * breath;
-          const accent = !i ? 1 : last ? 0.83 : beat % 1 ? 0.76 : 0.91;
+          const breath = last && position === 3 ? 0.61 : last ? 1.055 : 0.98;
+          const duration = lead === "piano" ? Math.min(3.45, gap * breath + 0.46) : gap * breath;
+          const accent = !i ? (index % 2 ? 0.82 : 0.95) : last ? 0.91 : beat % 1 ? 0.77 : 1;
           add("melody", lead, note, beat + 0.02, duration, velocity(level * accent), 0.15);
           previousMelody = note;
         });
       };
-      const leadLevel = { horn: 0.121, harp: 0.225, guitar: 0.084, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 }[lead];
+      const leadLevel = { horn: 0.121, harp: 0.225, guitar: 0.096, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 }[lead];
       const line = (beats) => {
         if (style !== "cinematic" && style !== "worship" && style !== "electronic" && rhythm && beats.length >= 3 && !standby) {
           const offbeat = style === "jazz" ? 0.655 : 0.5;
@@ -237,6 +238,23 @@
                   [0, offbeat, 2, 2 + offbeat],
                 ];
           if (position !== 3 && energy < 0.68) beats = alternatives[position];
+        }
+        // Use a longer melodic thought, with pickups and a single breath at the end of the phrase.
+        if (!standby && energy < 0.65 && (style === "ambient" || style === "worship")) {
+          const figures = [
+            [0.52, 1.5, 2.05, 3.46],
+            [0.96, 1.52, 2.54],
+            [0.03, 1, 2.52, 3.48],
+            [0.54, 1.52, 3],
+            [0.04, 1.51, 2.51],
+            [0.5, 1.02, 2.51, 3.5],
+            [0.51, 1.55, 2.97],
+            [0.05, 1.54],
+          ];
+          const shift = (index % 8 + 2 * rhythm) % 8;
+          beats = figures[index % 8 === 7 ? 7 : shift % 7];
+          if (style === "worship" && beats.length === 4) beats = beats.filter((_, i) => i !== 1);
+          if (phrase === "Breakdown") beats = [0.5, 2.56];
         }
         playLine(beats, leadLevel * texture);
       };
@@ -258,7 +276,7 @@
         if (style === "worship") chord.forEach((n) => add("harmony", "pad", n, 0, 3.55, 0.025));
       } else if (style === "cinematic") {
         // Broaden the high strings over a low pulse, then leave space for the brass to answer.
-        const build = [0.72, 0.83, 1, 0.8, 0.79, 0.95, 1.1, 0.74][index % 8] * texture;
+        const build = [0.87, 0.93, 1, 0.91, 0.87, 0.95, 1.04, 0.89][index % 8] * texture;
         const moving = energy > 0.44 && !standby && position !== 3;
         chord.forEach((n, i) =>
           add("harmony", "strings", n + (i === 2 ? 12 : 0), i * 0.025, 4, velocity((i === 2 ? 0.094 : 0.16) * build), -0.48 + i * 0.26)
@@ -274,7 +292,7 @@
         if (!standby) playLine(position === 3 ? [0] : moving ? [0, 1.5, 2, 3] : position % 2 ? [0.5, 2] : [0, 2.5], leadLevel * build);
       } else if (style === "worship") {
         // Open piano voicings and a slow pad under a delayed, picked line.
-        add("bass", "piano", bass, 0, 3.9, velocity(0.2 * texture), -0.08);
+        add("bass", "piano", bass, 0, 3.9, velocity((index % 2 ? 0.151 : 0.177) * texture), -0.08);
         if (!standby && energy > 0.5) add("bass", "piano", bass + 12, 2, 1.8, velocity(0.115 * texture), -0.1);
         chord.forEach((note, i) => add("harmony", "pad", note + (i === 1 ? 12 : 0), 0, 4, velocity(0.033 * texture), (i - 1) * 0.5));
         const keys = standby ? [0, 1] : energy > 0.6 ? [0, 0.5, 1.5, 2, 2.5, 3.5] : [0, 0.55, 1.5, 2.5];
@@ -287,7 +305,7 @@
       } else if (style === "ambient") {
         // Half pedal through each harmony. Lower notes ring under a lighter right hand.
         const quiet = standby || phrase === "Breakdown";
-        add("bass", "piano", bass, 0, 3.75, velocity(0.175 * texture), -0.19);
+        add("bass", "piano", bass, 0, 3.75, velocity((index % 2 ? 0.132 : 0.158) * texture), -0.19);
         if (!quiet && position !== 3) add("bass", "piano", fifth, 1.48, 2.32, velocity(0.102 * texture), -0.14);
         const pattern = index % 2 ? [0, 2, 1, 3, 2, 1, 0, 1] : [0, 1, 3, 2, 1, 2, 3, 1];
         const positions = quiet
@@ -314,7 +332,7 @@
           );
         if (drumsOnly || (!standby && !position)) cymbal(0, energy > 0.75 || drumsOnly ? 0.038 : 0.012, 3);
       } else if (style === "orchestral") {
-        const swell = texture * arc;
+        const swell = texture;
         chord.forEach((note, i) => add("harmony", "strings", note, i * 0.018, 4, velocity(0.122 * swell), -0.4 + i * 0.23));
         const moving = !standby && energy >= 0.5 && position !== 3;
         add("bass", "cello", bass, 0, moving ? 2 : 4, velocity(0.194 * swell), 0.23);
@@ -373,9 +391,31 @@
             add("drums", "hat", 0, at + 0.5, 0.23, 0.037 * energy, 0.25);
           });
         }
-        const beats = standby ? [0] : [0, 0.75, 1.5, 2.5, 3.25];
+        const beats = standby ? [0] : index % 2 ? [0.5, 1, 1.75, 2.5, 3.5] : [0, 0.75, 1.5, 2.5, 3.25];
         line(beats);
       }
+      // Play through the last beat. Favor a common tone or a step into the next harmony.
+      if (!final && !standby && (style === "ambient" || style === "worship" || style === "jazz")) {
+        const jazz = style === "jazz";
+        const nextDegree = position < 3 ? progression[position + 1] : index % 8 === 3 ? response[0] : null;
+        const nextPitches = nextDegree === null ? [] : chordNotes(nextDegree).map((n) => n % 12);
+        const keys = events.filter((e) => e.voice === "piano" && e.layer === "harmony");
+        const lastKey = keys[keys.length - 1];
+        const lastLead = events.filter((e) => e.layer === "melody").pop();
+        if (lastKey && lastKey.at < 3.24 && (position !== 3 || index % 8 === 3)) {
+          const at = jazz ? 3.655 : [3.49, 3.04, 3.52, 3.02, 3.48, 3.51, 3.04, 3.5][index % 8];
+          const notes = chord.map((n) => range(n, 53, 64));
+          const score = (note) => {
+            const step = Math.abs(note - lastKey.note);
+            const clash = lastLead && Math.abs(lastLead.note - note) <= 1;
+            return (nextPitches.includes(note % 12) ? -4 : 0) + Math.abs(step - 4) + (step < 1 ? 8 : 0) + (clash ? 9 : 0);
+          };
+          const common = notes.sort((a, b) => score(a) - score(b))[0];
+          const level = jazz ? 0.074 : 0.107;
+          add("harmony", "piano", common, at, 1.17, velocity(level * texture), -0.08);
+        }
+      }
+
       // A pianist cannot strike the same key twice at once. Let the melody own unisons.
       const performance = events.filter(
         (event) =>
@@ -402,65 +442,179 @@
   const table = Float32Array.from({ length: 4096 }, (_, i) => Math.sin((i * Math.PI * 2) / 4096));
   const sine = (cycles) => table[Math.floor(cycles * 4096) & 4095];
   const instruments = {
-    pad: { harmonics: [1, 0.24, 0.11, 0.04], attack: 0.52, release: 0.54, decay: 0.045, chorus: 0.31, vibrato: 0.009 },
     pluck: { harmonics: [1, 0.47, 0.25, 0.12, 0.06], attack: 0.008, release: 0.09, decay: 3.6, chorus: 0, vibrato: 0 },
     reed: { harmonics: [1, 0.21, 0.35, 0.11, 0.13], attack: 0.08, release: 0.12, decay: 0.5, chorus: 0, vibrato: 0.035 },
     synth: { harmonics: [1, 0.36, 0.23, 0.12], attack: 0.015, release: 0.11, decay: 1.7, chorus: 0.08, vibrato: 0 },
     lead: { harmonics: [1, 0.27, 0.17, 0.09], attack: 0.009, release: 0.095, decay: 1.3, chorus: 0.09, vibrato: 0.014 },
   };
 
-  const sampleVoices = new Set(["horn", "harp", "timpani", "piano", "strings", "cello", "flute", "cymbal", "upright"]);
+  // A held part owns its sample cursor (or oscillator phase), including through a change of measure.
+  const sustaining = new Set(["strings", "cello", "flute", "horn", "pad"]);
+  const nearest = (variants, note) => variants.reduce((a, b) => (Math.abs(b.note - note) < Math.abs(a.note - note) ? b : a));
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const read = (data, pos) => {
+    const i = pos | 0;
+    return data[i] + (data[i + 1] - data[i]) * (pos - i);
+  };
+
+  function startVoice(event, bank, rate, random) {
+    const { voice, note } = event;
+    const bow = voice === "strings" || voice === "cello";
+    const pad = voice === "pad";
+    const freq = 440 * Math.pow(2, (note - 69) / 12);
+    const state = {
+      voice,
+      note,
+      pad,
+      bow,
+      level: 0,
+      pan: event.pan,
+      attack: pad ? 0.42 : bow ? 0.16 + random() * 0.08 : 0.046,
+      release: pad ? 0.58 : bow ? 0.28 : 0.095,
+      age: 0,
+    };
+    if (pad) {
+      state.cursor = random();
+      state.step = freq / rate;
+      return state;
+    }
+    const source = nearest(bank[voice], note);
+    const sr = source.rate;
+    const data = source.left;
+    // The original section recordings have long crescendos. Join the settled part of the bow.
+    const offset = voice === "strings" ? 2.05 + random() * 0.6 : bow ? 1.15 + random() * 0.45 : 0.014 + random() * 0.028;
+    const period = sr / (440 * Math.pow(2, (source.note - 69) / 12));
+    const end = Math.min(data.length - 3, Math.floor(sr * (bow ? 5.85 : 4.35)));
+    const blend = Math.round(sr * (bow ? 0.42 : 0.12));
+    let loop = Math.floor((end - blend - sr * (bow ? 2.05 : 0.63)) / period) * period;
+    if (!bow) {
+      // Align the two waveforms at the center of a sustained wind crossfade.
+      const mid = Math.floor(end - blend / 2);
+      let best = Infinity;
+      const nominal = loop;
+      for (let delta = -Math.ceil(period / 2); delta <= period / 2; delta += 2) {
+        let loss = 0;
+        for (let n = -96; n < 96; n += 4) {
+          const diff = data[mid + n] - read(data, mid + n - nominal - delta);
+          loss += diff * diff;
+        }
+        if (loss < best) {
+          loop = nominal + delta;
+          best = loss;
+        }
+      }
+    }
+    const cents = (random() - 0.5) * (bow ? 4 : 2);
+    return {
+      ...state,
+      data,
+      end,
+      loop,
+      blend,
+      cursor: offset * sr,
+      step: (sr / rate) * Math.pow(2, (note - source.note + cents / 100) / 12),
+    };
+  }
+
+  function playVoice(state, event, from, until, rate, left, right, release = false) {
+    const { pad, bow, data, step, end, loop, blend } = state;
+    const target = release ? 0 : event.amplitude * (pad ? 0.81 : bow ? 0.83 : 0.91);
+    const pan = release ? state.pan : event.pan;
+    const glide = release ? state.release : state.age ? 0.31 : state.attack;
+    const span = Math.max(1, Math.round(glide * rate));
+    const frames = Math.min(until - from, left.length - from);
+    if (frames <= 0) return;
+    const l0 = state.level * Math.sqrt((1 - state.pan) * 0.5);
+    const r0 = state.level * Math.sqrt((1 + state.pan) * 0.5);
+    const l1 = target * Math.sqrt((1 - pan) * 0.5);
+    const r1 = target * Math.sqrt((1 + pan) * 0.5);
+    let pos = state.cursor;
+    const age = state.age;
+    for (let j = 0; j < frames; j++) {
+      const t = (age + j) / rate;
+      let x;
+      if (pad) {
+        const p = pos + 0.008 * sine(0.61 * t);
+        x = sine(p) + 0.23 * sine(2 * p) + 0.09 * sine(3 * p) + 0.28 * (sine(p * 1.0023) + sine(p * 0.9972));
+      } else {
+        if (pos >= end) pos -= loop;
+        x = read(data, pos);
+        if (pos > end - blend) {
+          const f = (pos - end + blend) / blend;
+          const next = read(data, pos - loop);
+          x = bow ? x * sine(0.25 + 0.25 * f) + next * sine(0.25 * f) : x + smooth(f) * (next - x);
+        }
+      }
+      const u = Math.min(1, j / span);
+      const f = release ? 1 - Math.cos(u * Math.PI * 0.5) : !age ? Math.sin(u * Math.PI * 0.5) : smooth(u);
+      const color = state.note * 0.071;
+      x *= 0.98 + 0.047 * sine(t * 0.31 + color) + 0.032 * sine(t * 0.16 + color * 2);
+      left[from + j] += x * (l0 + f * (l1 - l0));
+      right[from + j] += x * (r0 + f * (r1 - r0));
+      pos += step;
+    }
+    state.cursor = pos;
+    state.age += frames;
+    const weight = Math.min(1, frames / span);
+    state.level += weight * (target - state.level);
+    state.pan += weight * (pan - state.pan);
+  }
+
+  function sustain(events, room, samples, rate, frames, beat, last, left, right, random) {
+    const active = room.active;
+    room.active = new Map();
+    const parts = events.filter((e) => sustaining.has(e.voice)).sort((a, b) => a.at - b.at);
+    for (const event of parts) {
+      const id = event.voice + event.note;
+      const linked = event.at < 0.2 && active.has(id);
+      const voice = linked ? active.get(id) : startVoice(event, samples, rate, random);
+      if (linked) active.delete(id);
+      const extra = last ? Math.max(0, frames - 4 * beat - 0.62 * rate) : 0;
+      const from = linked ? 0 : Math.round(event.at * beat + (event.layer === "melody" ? extra * 0.72 : 0));
+      const stop = Math.round((event.at + event.duration) * beat + extra);
+      const hold = !last && stop >= frames - 0.075 * rate;
+      const until = hold ? frames : Math.min(stop, frames);
+      playVoice(voice, event, from, until, rate, left, right);
+      if (hold) room.active.set(id, voice);
+      else playVoice(voice, null, until, until + Math.ceil(voice.release * rate), rate, left, right, true);
+    }
+    // Only changing voices release. A common tone continues on its original sample without retriggering.
+    for (const voice of active.values()) {
+      playVoice(voice, null, 0, Math.ceil(voice.release * rate), rate, left, right, true);
+    }
+  }
+
+  const sampleVoices = new Set(["harp", "timpani", "piano", "cymbal", "upright"]);
 
   function renderSample(event, variants, sampleRate, start, duration, left, right, random) {
     const percussion = event.voice === "cymbal";
-    const sample = percussion
-      ? variants[Math.floor(random() * variants.length)]
-      : variants.reduce((best, item) => (Math.abs(item.note - event.note) < Math.abs(best.note - event.note) ? item : best));
-    const bow = event.voice === "strings" || event.voice === "cello";
-    const flute = event.voice === "flute" || event.voice === "horn";
+    const sample = percussion ? variants[Math.floor(random() * variants.length)] : nearest(variants, event.note);
     const piano = event.voice === "piano";
     // The recorded pizzicato A speaks about 34 cents sharp against the grand.
     const tuning = event.voice === "upright" && sample.note === 45 ? -0.34 : 0;
     const drift = (random() - 0.5) * (percussion ? 1.8 : piano ? 0.012 : 0.055);
     const ratio = (sample.rate / sampleRate) * Math.pow(2, ((percussion ? 0 : event.note - sample.note) + tuning + drift) / 12);
-    const releaseSeconds =
-      event.voice === "harp"
-        ? 0.82
-        : event.voice === "timpani"
-          ? 0.45
-          : piano
-            ? event.duration > 2
-              ? 1.13
-              : 0.61
-            : bow
-              ? 0.54
-              : flute
-                ? 0.105
-                : percussion
-                  ? 0.31
-                  : 0.14;
-    const release = Math.round(sampleRate * releaseSeconds);
-    const attack = Math.max(1, sampleRate * (bow ? 0.16 : flute ? 0.028 : 0.002));
-    // Enter a slow bow at varying points in its swell. Keep piano and pluck transients intact.
-    const offset = sample.rate * (bow ? 0.22 + random() * 0.46 : flute ? 0.009 * random() : 0);
-    const total = Math.min(left.length - start, duration + release, Math.floor((sample.left.length - 2 - offset) / ratio));
+    const releaseSeconds = { harp: 0.96, timpani: 0.51, piano: event.duration > 1.5 ? 1.15 : 0.77, cymbal: 0.34, upright: 0.18 };
+    const release = Math.round(sampleRate * releaseSeconds[event.voice]);
+    const attack = Math.max(1, sampleRate * 0.002);
+    const total = Math.min(left.length - start, duration + release, Math.floor((sample.left.length - 2) / ratio));
     const sourceR = sample.right || sample.left;
     const brightness = clamp(event.amplitude / 0.22, 0, 1);
-    const cutoff = piano ? 1380 + 6200 * brightness ** 2 : percussion ? 7100 : 9800;
+    const cutoff = piano ? 1520 + 4250 * brightness ** 2 : percussion ? 7100 : 9800;
     const blend = 1 - Math.exp((-2 * Math.PI * cutoff) / sampleRate);
     let filteredL = 0;
     let filteredR = 0;
     const lGain = Math.sqrt((1 - event.pan) / 2) * event.amplitude;
     const rGain = Math.sqrt((1 + event.pan) / 2) * event.amplitude;
     for (let n = 0; n < total; n++) {
-      const pos = offset + n * ratio;
+      const pos = n * ratio;
       const i = Math.floor(pos);
       const fraction = pos - i;
       const releaseGain = n < duration ? 1 : Math.pow(Math.max(0, 1 - (n - duration) / release), 2);
       const edge = Math.min(1, n / attack, (total - n - 1) / Math.max(1, sampleRate * 0.04));
-      const progress = Math.min(1, n / duration);
-      const swell = bow || flute ? 0.78 + 0.88 * progress * (1 - progress) : 1;
-      const env = edge * releaseGain * swell;
+      // Shape the hammer separately from the soundboard ringing under pedal.
+      const body = piano ? 0.73 + 0.79 * Math.min(1, n / (sampleRate * 0.61)) : 1;
+      const env = edge * releaseGain * body;
       const l = sample.left[i] + (sample.left[i + 1] - sample.left[i]) * fraction;
       const r = sourceR[i] + (sourceR[i + 1] - sourceR[i]) * fraction;
       filteredL += blend * (l - filteredL);
@@ -473,22 +627,36 @@
   // Damped string modes with a changing pick position, soft amplifier saturation and dotted-eighth repeats.
   function guitar(event, rate, start, length, beat, left, right, random) {
     const frequency = 440 * Math.pow(2, (event.note - 69) / 12);
-    const pick = 0.17 + random() * 0.07;
-    const step = frequency / rate;
+    const pick = 0.12 + random() * 0.085;
     const delay = Math.round(0.75 * beat * rate);
     const total = Math.min(left.length - start, length + Math.round(rate * 0.55));
-    const partials = Array.from({ length: 9 }, (_, index) => {
-      const h = index + 1;
-      return { step: step * h * Math.sqrt(1 + h * h * 0.000022), gain: sine((h * pick) / 2) / h, decay: Math.exp(-(1.3 + 0.26 * h * h) / rate) };
-    });
+    const partials = [];
+    const pickup = 0.2 + random() * 0.045;
+    for (let h = 1; h <= 14; h++) {
+      if (frequency * h > rate * 0.42) break;
+      // Both the pick and pickup positions shape the nodes of the vibrating string.
+      partials.push({
+        step: (frequency * h * Math.sqrt(1 + h * h * 0.000035)) / rate,
+        gain: (sine(h * pick * 0.5) * sine(h * pickup * 0.5)) / h ** 1.28,
+        decay: Math.exp(-(1.43 + 0.24 * h + 0.055 * h * h) / rate),
+      });
+    }
+    let previous = 0;
+    let contact = 0.085;
+    const soften = Math.exp(-145 / rate);
     for (let i = 0; i < total; i++) {
-      let sample = 0;
+      const noise = random() * 2 - 1;
+      let sample = contact * (noise - previous);
+      previous = noise;
+      contact *= soften;
+      const t = i / rate;
+      const bend = 0.00028 * Math.min(1, t / 0.045) + 0.000046 * sine(4.3 * t) * Math.min(1, t / 0.4);
       for (const mode of partials) {
-        sample += mode.gain * sine(mode.step * i);
+        sample += mode.gain * sine(mode.step * (i + bend * rate));
         mode.gain *= mode.decay;
       }
-      const env = Math.min(1, i / (0.035 * rate), (total - 1 - i) / (0.38 * rate));
-      const value = event.amplitude * Math.tanh(sample * 1.7) * env;
+      const env = Math.min(1, i / (0.0035 * rate), (total - 1 - i) / (0.38 * rate));
+      const value = event.amplitude * Math.tanh(sample * 1.98) * env;
       const n = start + i;
       left[n] += value * 0.61;
       right[n] += value * 0.78;
@@ -501,11 +669,26 @@
     // Four unequal delays with orthogonal feedback and high-frequency absorption.
     const line = (seconds) => ({ buffer: new Float32Array(Math.round(sampleRate * seconds)), cursor: 0, low: 0 });
     return {
+      active: new Map(),
+      diffuseL: [0.0067, 0.0113, 0.0179].map(line),
+      diffuseR: [0.0079, 0.0137, 0.0193].map(line),
       lines: [0.0311, 0.0377, 0.0433, 0.0539].map(line),
       damping: 1 - Math.exp((-2 * Math.PI * 5200) / sampleRate),
       tailL: new Float32Array(Math.ceil(sampleRate * 1.2)),
       tailR: new Float32Array(Math.ceil(sampleRate * 1.2)),
     };
+  }
+
+  // Smear the discrete early echoes without coloring the dry attack.
+  function diffuse(lines, x) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const y = line.buffer[line.cursor] - 0.61 * x;
+      line.buffer[line.cursor] = x + 0.61 * y;
+      if (++line.cursor === line.buffer.length) line.cursor = 0;
+      x = y;
+    }
+    return x;
   }
 
   function reflect(line, input, damping) {
@@ -523,12 +706,24 @@
     const secondsPerBeat = 60 / tempo;
     const barFrames = Math.round((sampleRate * 240) / tempo);
     const frames = measure.frames ?? barFrames + (measure.final ? Math.round(sampleRate * 1.7) : 0);
+    // A late guitar pickup can have two dotted-eighth repeats beyond the bar.
+    if (measure.events.some((event) => event.voice === "guitar") && room.tailL.length < sampleRate * 2.6) {
+      const extend = (tail) => {
+        const next = new Float32Array(Math.ceil(sampleRate * 2.6));
+        next.set(tail);
+        return next;
+      };
+      room.tailL = extend(room.tailL);
+      room.tailR = extend(room.tailR);
+    }
     const left = new Float32Array(frames + room.tailL.length);
     const right = new Float32Array(frames + room.tailR.length);
     left.set(room.tailL);
     right.set(room.tailR);
     const random = randomGenerator(measure.noiseSeed);
+    sustain(measure.events, room, samples, sampleRate, frames, secondsPerBeat * sampleRate, measure.final, left, right, random);
     measure.events.forEach((event) => {
+      if (sustaining.has(event.voice)) return;
       const extra = measure.final ? Math.max(0, frames - barFrames - Math.round(0.62 * sampleRate)) : 0;
       const start = Math.round(event.at * secondsPerBeat * sampleRate + (event.layer === "melody" ? extra * 0.72 : 0));
       const duration = Math.round(event.duration * secondsPerBeat * sampleRate + (event.layer === "melody" ? 0 : extra));
@@ -583,10 +778,10 @@
     const [a, b, c, d] = room.lines;
     const absorption = room.damping;
     const space = measure.space ?? 0.32;
-    const feedback = 0.305 + 0.138 * space;
+    const feedback = 0.37 + 0.086 * space;
     const wetL = new Float32Array(frames);
     const wetR = new Float32Array(frames);
-    const wet = 0.46 * space;
+    const wet = 0.48 * space;
     const previous = room.wet ?? wet;
     room.wet = wet;
     for (let i = 0; i < frames; i++) {
@@ -603,8 +798,8 @@
       const mix = previous + (wet - previous) * Math.min(1, i / (sampleRate * 0.08));
       const fade = measure.final ? Math.min(1, (frames - 1 - i) / (sampleRate * 0.62)) : 1;
       const scale = 1.52 * fade;
-      wetL[i] = mix * (v1 + v3 - v4) * scale;
-      wetR[i] = mix * (v2 - v4 + v1) * scale;
+      wetL[i] = mix * diffuse(room.diffuseL, v1 + v3 - v4) * scale;
+      wetR[i] = mix * diffuse(room.diffuseR, v2 - v4 + v1) * scale;
       left[i] *= scale;
       right[i] *= scale;
     }
