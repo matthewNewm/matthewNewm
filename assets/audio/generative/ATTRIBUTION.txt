@@ -62,3 +62,21 @@ harp-69.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052
 harp-72.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_C5_mf.wav
 harp-76.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_E5_mf.wav
 harp-79.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_G5_mf.wav
+
+Generative Music v3.2 additions, FreePats Electric Guitar FSBS (clean), CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Isolated notes downmixed to mono, filtered, trimmed to 4.4 seconds, faded and encoded as MP3. Minor tuning correction on the first D5 take.
+guitar-64-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/E4_s6_soft_01.flac
+guitar-64-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/E4_s6_02.flac
+guitar-67-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/G4_s6_01.flac
+guitar-67-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/G4_s6_02.flac
+guitar-71-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/B4_s6_01.flac
+guitar-71-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/B4_s6_02.flac
+guitar-72-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/C5_s6_soft_01.flac
+guitar-72-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/C5_s6_02.flac
+guitar-74-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/D5_s6_soft_01.flac
+guitar-74-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/D5_s6_02.flac
+guitar-77-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/F5_s6_01.flac
+guitar-77-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/F5_s6_02.flac
+guitar-80-1.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/G%235_s6_01.flac
+guitar-80-2.mp3 <- https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/G%235_s6_02.flac
