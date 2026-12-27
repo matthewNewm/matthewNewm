@@ -10,9 +10,9 @@
   };
   const required = {
     ambient: ["piano", "cymbal"],
-    orchestral: ["strings", "cello", "flute", "cymbal"],
-    acoustic: ["piano", "upright"],
-    jazz: ["piano", "upright"],
+    orchestral: ["strings", "cello", "cymbal"],
+    acoustic: ["piano", "upright", "cymbal"],
+    jazz: ["piano", "upright", "cymbal"],
     electronic: [],
   };
   const cache = new Map();
@@ -21,8 +21,10 @@
     const response = await fetch(`/assets/audio/generative/${voice}-${note}.mp3`);
     if (!response.ok) throw new Error(`Unable to load ${voice}`);
     const pcm = await context.decodeAudioData(await response.arrayBuffer());
-    const left = pcm.getChannelData(0).slice();
-    const right = pcm.numberOfChannels > 1 ? pcm.getChannelData(1).slice() : null;
+    // No event lasts longer than a slow bar plus release, including downward repitch.
+    const end = Math.ceil(pcm.sampleRate * 6.5);
+    const left = pcm.getChannelData(0).slice(0, end);
+    const right = pcm.numberOfChannels > 1 ? pcm.getChannelData(1).slice(0, end) : null;
     let peak = 0;
     for (let i = 0; i < left.length; i++) {
       peak = Math.max(peak, Math.abs(left[i]), right ? Math.abs(right[i]) : 0);
@@ -35,9 +37,9 @@
     return { note, rate: pcm.sampleRate, left, right };
   }
 
-  async function load(style, context) {
-    const voices = required[style];
-    if (!voices) throw new Error("Unsupported arrangement");
+  async function load(style, context, lead = globalThis.GenerativeMusic.defaultLead(style)) {
+    if (!required[style]) throw new Error("Unsupported arrangement");
+    const voices = [...new Set([...required[style], ...(notes[lead] ? [lead] : [])])];
     await Promise.all(
       voices.map((voice) => {
         if (!cache.has(voice)) {

@@ -16,7 +16,7 @@ sitemap: false
   <a class="signal-text-link" href="/backstage/">← Backstage</a>
   <section class="backstage-panel music-player" aria-labelledby="music-player-title">
     <div class="backstage-heading">
-      <h2 id="music-player-title">Music generator</h2>
+      <h2 id="music-player-title">Music generator · v2</h2>
     </div>
     <div class="music-display">
       <div>
@@ -54,6 +54,13 @@ sitemap: false
           <option value="electronic">Electronic</option>
         </select>
       </label>
+      <label for="music-lead">
+        Lead instrument
+        <select id="music-lead">
+          <option value="piano">Grand piano</option>
+          <option value="flute">Flute</option>
+        </select>
+      </label>
       <label for="music-key">
         Key
         <select id="music-key">
@@ -76,6 +83,14 @@ sitemap: false
         Variation <output id="music-variation-value" for="music-variation">65%</output>
         <input id="music-variation" type="range" min="0" max="100" step="1" value="65" />
       </label>
+      <label for="music-trim">
+        Melody level <output id="music-trim-value" for="music-trim">0 dB</output>
+        <input id="music-trim" type="range" min="-12" max="6" step="1" value="0" />
+      </label>
+      <label for="music-space">
+        Room reverb <output id="music-space-value" for="music-space">32%</output>
+        <input id="music-space" type="range" min="0" max="100" step="1" value="32" />
+      </label>
       <label for="music-volume">
         Output level <output id="music-volume-value" for="music-volume">35%</output>
         <input id="music-volume" type="range" min="0" max="100" step="1" value="35" />
@@ -86,11 +101,11 @@ sitemap: false
       <label><input type="checkbox" id="music-drums" checked /> <span id="music-drums-label">Soft cymbal</span></label>
       <label><input type="checkbox" id="music-bass" checked /> <span id="music-bass-label">Low piano</span></label>
       <label><input type="checkbox" id="music-harmony" checked /> <span id="music-harmony-label">Piano accompaniment</span></label>
-      <label><input type="checkbox" id="music-melody" checked /> <span id="music-melody-label">Piano melody</span></label>
+      <label><input type="checkbox" id="music-melody" checked /> <span id="music-melody-label">Grand piano melody</span></label>
     </fieldset>
     <p class="music-note">
-      Piano and Orchestral use recorded instruments. Style, key, and tempo are set before playback. Energy, variation, and instrument changes take
-      effect as the music develops.
+      Choose a style, lead, key, and tempo before starting. Grand piano and flute use recorded notes.
+      Output level changes immediately. Other adjustments take effect over the next few measures.
     </p>
   </section>
   <section class="backstage-panel" aria-labelledby="music-export-title">

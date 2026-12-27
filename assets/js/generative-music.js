@@ -47,6 +47,9 @@
   };
   const settings = () => ({
     style: field("style").value,
+    lead: field("lead").value,
+    space: value("space") / 100,
+    trim: value("trim"),
     key: value("key"),
     tempo: value("tempo"),
     energy: value("energy") / 100,
@@ -55,19 +58,27 @@
     layers: Object.fromEntries(layers.map((layer) => [layer, field(layer).checked])),
   });
 
+  function refreshLeads() {
+    const choices = engine.leads[field("style").value];
+    field("lead").replaceChildren(...Object.entries(choices).map(([id, label]) => new Option(label, id)));
+  }
+
   function refreshSettings() {
     const style = engine.styles[field("style").value];
     field("tempo-value").textContent = `${value("tempo")} BPM`;
-    ["energy", "variation", "volume"].forEach((id) => (field(`${id}-value`).textContent = `${value(id)}%`));
+    const trim = value("trim");
+    field("trim-value").textContent = `${trim > 0 ? "+" : ""}${trim} dB`;
+    ["energy", "variation", "space", "volume"].forEach((id) => (field(`${id}-value`).textContent = `${value(id)}%`));
     field("musical-info").textContent = `${style.name} · ${value("tempo")} BPM · ${engine.keyName(value("key"))}`;
     layers.forEach((layer, index) => (field(`${layer}-label`).textContent = style.voices[index]));
+    field("melody-label").textContent = field("lead").selectedOptions[0].textContent + " melody";
     if (context && gain && playing && mode !== "fading") gain.gain.setTargetAtTime(masterLevel(), context.currentTime, 0.08);
   }
 
   function refreshButtons() {
     const active = playing || starting;
     start.disabled = active || !!worker;
-    ["style", "key", "tempo"].forEach((id) => (field(id).disabled = active));
+    ["style", "lead", "key", "tempo"].forEach((id) => (field(id).disabled = active));
     standby.disabled = !playing || mode === "ending" || mode === "fading";
     end.disabled = !playing || mode === "ending" || mode === "fading";
     fade.disabled = !playing || mode === "fading";
@@ -219,7 +230,7 @@
       await context.resume();
       if (token !== generation) return;
       status.textContent = "Loading recorded instruments…";
-      liveSamples = await globalThis.GenerativeSamples.load(liveConfig.style, context);
+      liveSamples = await globalThis.GenerativeSamples.load(liveConfig.style, context, liveConfig.lead);
       if (token !== generation) return;
       composer = engine.createComposer(liveConfig, seed());
       room = engine.createRoom(context.sampleRate);
@@ -231,7 +242,7 @@
       nextTime = began;
       gain.gain.cancelScheduledValues(context.currentTime);
       gain.gain.setValueAtTime(0, context.currentTime);
-      gain.gain.linearRampToValueAtTime(masterLevel(), began + 0.35);
+      gain.gain.linearRampToValueAtTime(masterLevel(), began + 0.008);
       setState("playing", "PLAYING");
       status.textContent = "Generating continuous music.";
       refreshButtons();
@@ -279,10 +290,11 @@
 
   stop.addEventListener("click", () => finish("Stopped."));
   field("style").addEventListener("change", () => {
+    refreshLeads();
     field("tempo").value = engine.styles[field("style").value].bpm;
     refreshSettings();
   });
-  ["key", "tempo", "energy", "variation", "volume"].forEach((id) => field(id).addEventListener("input", refreshSettings));
+  ["lead", "key", "tempo", "energy", "variation", "trim", "space", "volume"].forEach((id) => field(id).addEventListener("input", refreshSettings));
 
   function clearDownload() {
     if (exportUrl) URL.revokeObjectURL(exportUrl);
@@ -333,9 +345,10 @@
     progress.hidden = false;
     exportChunks = [];
     const minutes = value("duration");
+    let activeWorker;
     try {
       worker = new Worker(byId("generative-player").dataset.exportWorker);
-      const activeWorker = worker;
+      activeWorker = worker;
       refreshButtons();
       exportStatus.textContent = `Rendering approximately ${minutes} minute${minutes === 1 ? "" : "s"}. Keep this tab open.`;
       worker.addEventListener("message", ({ data }) => {
@@ -365,11 +378,11 @@
       exportStatus.textContent = "Loading recorded instruments for export…";
       const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
       const decoder = context || new Offline(1, 1, 44100);
-      const samples = await globalThis.GenerativeSamples.load(config.style, decoder);
+      const samples = await globalThis.GenerativeSamples.load(config.style, decoder, config.lead);
       if (worker !== activeWorker) return;
       worker.postMessage({ config, seed: seed(), minutes, samples });
     } catch {
-      if (worker) cancelExport("WAV export or recorded instruments could not load. Check the connection and try again.");
+      if (worker === activeWorker) cancelExport("WAV export or recorded instruments could not load. Check the connection and try again.");
     }
   });
 
@@ -388,6 +401,7 @@
     if (worker) cancelExport("Export canceled.");
     clearDownload();
   });
+  refreshLeads();
   refreshSettings();
   refreshButtons();
 })();
