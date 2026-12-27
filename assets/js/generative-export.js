@@ -3,16 +3,17 @@ importScripts("generative-engine.js" + self.location.search);
 
 self.addEventListener("message", ({ data }) => {
   try {
-    const { config, seed, minutes, samples } = data;
+    const { config, seed, seconds, samples } = data;
     const engine = self.GenerativeMusic;
     const sampleRate = 44100;
-    const framesPerBar = Math.round((sampleRate * 240) / config.tempo);
-    const bars = Math.max(2, Math.floor((minutes * 60 * sampleRate) / framesPerBar));
+    const plan = engine.planEnding(seconds, sampleRate, config.tempo);
+    const bars = plan.count + 1;
     const composer = engine.createComposer(config, seed);
     const room = engine.createRoom(sampleRate);
     let frames = 0;
     for (let i = 0; i < bars; i++) {
       const measure = composer.next(config, i === bars - 1 ? "end" : "play");
+      if (measure.final) measure.frames = plan.last;
       const { left, right } = engine.renderBar(measure, sampleRate, config.tempo, room, samples);
       frames += left.length;
       const buffer = new ArrayBuffer(left.length * 4);

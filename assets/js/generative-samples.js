@@ -1,6 +1,9 @@
 /* Same-origin recordings decoded once per instrument and reused in the export worker. */
 (() => {
   const notes = {
+    horn: [50, 53, 57, 60, 74],
+    harp: [62, 65, 69, 72, 76, 79],
+    timpani: [41, 47, 49, 52],
     piano: [36, 42, 48, 54, 60, 66, 72, 78, 84],
     strings: [55, 59, 66, 72, 76, 79, 83],
     cello: [36, 40, 43, 50, 57, 60],
@@ -9,6 +12,8 @@
     upright: [36, 40, 45, 52],
   };
   const required = {
+    cinematic: ["strings", "cello", "timpani"],
+    worship: ["piano", "cymbal"],
     ambient: ["piano", "cymbal"],
     orchestral: ["strings", "cello", "cymbal"],
     acoustic: ["piano", "upright", "cymbal"],

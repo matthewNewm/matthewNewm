@@ -44,3 +44,21 @@ upright-36.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901
 upright-40.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav
 upright-45.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav
 upright-52.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav
+
+Generative Music v3 additions — VSCO 2 Community Edition (CC0 1.0)
+Isolated notes downmixed to mono, tuned, trimmed, faded and encoded as MP3.
+horn-50.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_D2_v2_1.wav
+horn-53.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_F2_v2_1.wav
+horn-57.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_A2_v2_1.wav
+horn-60.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_C3_v2_1.wav
+horn-74.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_D4_v1_1.wav
+timpani-41.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani1_Hit_v1_rr1_Sum.wav
+timpani-47.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani2_Hit_v1_rr1_Sum.wav
+timpani-49.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani3_Hit_v1_rr1_Sum.wav
+timpani-52.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani4_Hit_v1_rr2_Sum.wav
+harp-62.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_D4_mf.wav
+harp-65.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_F4_mf.wav
+harp-69.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_A4_mf.wav
+harp-72.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_C5_mf.wav
+harp-76.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_E5_mf.wav
+harp-79.mp3 <- https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_G5_mf.wav

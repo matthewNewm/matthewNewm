@@ -2089,40 +2089,160 @@ body.signal-body {
   cursor: ew-resize;
 }
 
-.music-instruments {
+.music-lab [hidden] {
+  display: none !important;
+}
+
+.cue-controls,
+#music-length {
   display: flex;
+  align-items: end;
   flex-wrap: wrap;
   gap: 12px;
-  min-width: 0;
-  margin: 0;
-  padding: 10px 0 0;
-  border: 0;
 }
 
-.music-instruments legend {
-  width: auto;
-  margin: 0 0 8px;
-  color: $signal-muted;
-  font-size: 0.83rem;
+.cue-controls {
+  padding-bottom: 16px;
+  border-bottom: 1px solid $signal-line;
+}
+
+.cue-controls label,
+.mix-strip label {
+  display: grid;
+  margin: 0;
+  gap: 6px;
+  font-size: 0.82rem;
   font-weight: 600;
+  color: $signal-muted;
 }
 
-.music-instruments label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 10px 13px;
+.cue-controls input,
+.cue-controls select {
+  min-height: 42px;
   border: 1px solid $signal-line;
   border-radius: 5px;
-  background: #14232d;
+  background: #111c25;
   color: $signal-ink;
-  font-size: 0.84rem;
+  padding: 8px 12px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+#music-length input {
+  width: 6rem;
+}
+
+#music-hint {
+  flex: 1 1 200px;
+  align-self: center;
+}
+
+#music-direction {
+  color: #f4ca73;
+  letter-spacing: 0.12em;
+}
+
+.mix-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.mix-strip {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid $signal-line;
+  border-radius: 7px;
+  background: #101e28;
+}
+
+.mix-title {
+  min-height: 4.5rem;
+}
+
+.mix-title small {
+  display: block;
+  margin-bottom: 7px;
+  font: 600 0.71rem/1.3 monospace;
+  letter-spacing: 0.07em;
+  color: $signal-accent;
+  text-transform: uppercase;
+}
+
+.mix-title strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: $signal-ink;
+}
+
+.mix-strip label {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.mix-strip output {
+  font: 0.83rem monospace;
+  color: $signal-accent;
+}
+
+.mix-strip input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  accent-color: $signal-accent;
+  cursor: ew-resize;
+}
+
+.mix-switches {
+  display: flex;
+  gap: 6px;
+}
+
+.mix-switches button {
+  flex: 1;
+  color: $signal-ink;
+  border: 1px solid $signal-line;
+  background: #1a3140;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  min-height: 40px;
   cursor: pointer;
 }
 
-.music-instruments input {
-  accent-color: $signal-accent;
+.mix-switches button[aria-pressed="true"] {
+  background: #f4ca73;
+  color: #121d26;
+}
+
+.mix-switches button:first-child[aria-pressed="true"] {
+  background: #ff9383;
+}
+
+@media (max-width: 900px) {
+  .mix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .mix-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mix-title {
+    min-height: 0;
+  }
+
+  .cue-controls label,
+  #music-length {
+    flex: 1 1 auto;
+  }
 }
 
 .music-note {
