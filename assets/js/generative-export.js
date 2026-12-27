@@ -1,4 +1,4 @@
-/* Keep the same voice cursors, delays and reverb across all chunks of the export. */
+/* Keep the same guitar take sequence, voice cursors, delays and reverb across all chunks of the export. */
 importScripts("generative-engine.js" + self.location.search);
 
 self.addEventListener("message", ({ data }) => {

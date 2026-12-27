@@ -12,7 +12,7 @@
   };
   const leads = {
     cinematic: { horn: "French horn", harp: "Harp", flute: "Flute", piano: "Grand piano" },
-    worship: { guitar: "Electric guitar (modeled)", piano: "Grand piano", harp: "Harp", flute: "Flute" },
+    worship: { guitar: "Clean electric guitar", piano: "Grand piano", harp: "Harp", flute: "Flute" },
     ambient: { piano: "Grand piano", flute: "Flute", harp: "Harp" },
     orchestral: { flute: "Flute", piano: "Grand piano", horn: "French horn", harp: "Harp" },
     acoustic: { flute: "Flute", piano: "Grand piano", pluck: "Synth pluck" },
@@ -221,7 +221,7 @@
           previousMelody = note;
         });
       };
-      const leadLevel = { horn: 0.121, harp: 0.225, guitar: 0.096, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 }[lead];
+      const leadLevel = { horn: 0.121, harp: 0.225, guitar: 0.127, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 }[lead];
       const line = (beats) => {
         if (style !== "cinematic" && style !== "worship" && style !== "electronic" && rhythm && beats.length >= 3 && !standby) {
           const offbeat = style === "jazz" ? 0.655 : 0.5;
@@ -625,43 +625,35 @@
   }
 
   // Damped string modes with a changing pick position, soft amplifier saturation and dotted-eighth repeats.
-  function guitar(event, rate, start, length, beat, left, right, random) {
-    const frequency = 440 * Math.pow(2, (event.note - 69) / 12);
-    const pick = 0.12 + random() * 0.085;
+  function guitar(event, variants, room, rate, start, length, beat, left, right, random) {
+    if (!variants?.length) throw new Error("Missing recorded instrument: guitar");
+    const key = nearest(variants, event.note).note;
+    const takes = variants.filter((s) => s.note === key);
+    // Remember the last pick at each fret across bar lines, independently for each performance.
+    room.picks ??= new Map();
+    const previous = room.picks.get(key);
+    const index = previous === undefined ? Math.floor(random() * takes.length) : (previous + 1) % takes.length;
+    room.picks.set(key, index);
+    const sample = takes[index];
+    const step = (sample.rate / rate) * Math.pow(2, (event.note - key) / 12);
     const delay = Math.round(0.75 * beat * rate);
-    const total = Math.min(left.length - start, length + Math.round(rate * 0.55));
-    const partials = [];
-    const pickup = 0.2 + random() * 0.045;
-    for (let h = 1; h <= 14; h++) {
-      if (frequency * h > rate * 0.42) break;
-      // Both the pick and pickup positions shape the nodes of the vibrating string.
-      partials.push({
-        step: (frequency * h * Math.sqrt(1 + h * h * 0.000035)) / rate,
-        gain: (sine(h * pick * 0.5) * sine(h * pickup * 0.5)) / h ** 1.28,
-        decay: Math.exp(-(1.43 + 0.24 * h + 0.055 * h * h) / rate),
-      });
-    }
-    let previous = 0;
-    let contact = 0.085;
-    const soften = Math.exp(-145 / rate);
+    const release = Math.round(rate * (length < rate * 0.45 ? 0.13 : 0.27));
+    const total = Math.min(left.length - start, length + release, Math.floor((sample.left.length - 1) / step));
+    const tail = Math.min(release, Math.max(1, total - 1));
+    const attack = Math.max(1, rate * 0.0015);
+    const level = event.amplitude * Math.pow(2, -Math.max(0, event.note - 74) / 32);
+    const damping = 1 - Math.exp((-2 * Math.PI * 3150) / rate);
+    let echo = 0;
     for (let i = 0; i < total; i++) {
-      const noise = random() * 2 - 1;
-      let sample = contact * (noise - previous);
-      previous = noise;
-      contact *= soften;
-      const t = i / rate;
-      const bend = 0.00028 * Math.min(1, t / 0.045) + 0.000046 * sine(4.3 * t) * Math.min(1, t / 0.4);
-      for (const mode of partials) {
-        sample += mode.gain * sine(mode.step * (i + bend * rate));
-        mode.gain *= mode.decay;
-      }
-      const env = Math.min(1, i / (0.0035 * rate), (total - 1 - i) / (0.38 * rate));
-      const value = event.amplitude * Math.tanh(sample * 1.98) * env;
+      const envelope = Math.min(1, i / attack) * smooth(Math.min(1, (total - 1 - i) / tail));
+      const value = read(sample.left, i * step) * level * envelope;
       const n = start + i;
-      left[n] += value * 0.61;
-      right[n] += value * 0.78;
-      if (n + delay < left.length) left[n + delay] += value * 0.29;
-      if (n + delay * 2 < left.length) right[n + delay * 2] += value * 0.16;
+      left[n] += value * 0.65;
+      right[n] += value * 0.76;
+      // Darken the repeats so that the next live pick remains distinct.
+      echo += (value - echo) * damping;
+      if (n + delay < left.length) left[n + delay] += echo * 0.31;
+      if (n + delay * 2 < left.length) right[n + delay * 2] += echo * 0.17;
     }
   }
 
@@ -728,7 +720,7 @@
       const start = Math.round(event.at * secondsPerBeat * sampleRate + (event.layer === "melody" ? extra * 0.72 : 0));
       const duration = Math.round(event.duration * secondsPerBeat * sampleRate + (event.layer === "melody" ? 0 : extra));
       if (duration <= 0) return;
-      if (event.voice === "guitar") return guitar(event, sampleRate, start, duration, secondsPerBeat, left, right, random);
+      if (event.voice === "guitar") return guitar(event, samples.guitar, room, sampleRate, start, duration, secondsPerBeat, left, right, random);
       if (sampleVoices.has(event.voice)) {
         const variants = samples[event.voice];
         if (!variants?.length) throw new Error(`Missing recorded instrument: ${event.voice}`);

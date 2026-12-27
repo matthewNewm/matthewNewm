@@ -1,6 +1,7 @@
 /* Same-origin recordings decoded once per instrument and reused in the export worker. */
 (() => {
   const notes = {
+    guitar: [64, 67, 71, 72, 74, 77, 80],
     horn: [50, 53, 57, 60, 74],
     harp: [62, 65, 69, 72, 76, 79],
     timpani: [41, 47, 49, 52],
@@ -22,8 +23,8 @@
   };
   const cache = new Map();
 
-  async function decode(voice, note, context) {
-    const response = await fetch(`/assets/audio/generative/${voice}-${note}.mp3`);
+  async function decode(voice, note, context, take = "") {
+    const response = await fetch(`/assets/audio/generative/${voice}-${note}${take}.mp3`);
     if (!response.ok) throw new Error(`Unable to load ${voice}`);
     const pcm = await context.decodeAudioData(await response.arrayBuffer());
     // No event lasts longer than a slow bar plus release, including downward repitch.
@@ -34,7 +35,15 @@
     for (let i = 0; i < left.length; i++) {
       peak = Math.max(peak, Math.abs(left[i]), right ? Math.abs(right[i]) : 0);
     }
-    const gain = 0.82 / Math.max(0.08, peak);
+    let gain = 0.82 / Math.max(0.08, peak);
+    if (voice === "guitar") {
+      // Match the body of each take without flattening its attack or natural decay.
+      const count = Math.min(left.length, Math.round(pcm.sampleRate * 0.45));
+      let power = 0;
+      for (let i = 0; i < count; i++) power += left[i] ** 2;
+      const rms = Math.sqrt(power / count);
+      gain *= Math.pow(0.217 / Math.max(0.01, gain * rms), 0.8);
+    }
     for (let i = 0; i < left.length; i++) {
       left[i] *= gain;
       if (right) right[i] *= gain;
@@ -48,7 +57,10 @@
     await Promise.all(
       voices.map((voice) => {
         if (!cache.has(voice)) {
-          const promise = Promise.all(notes[voice].map((note) => decode(voice, note, context))).catch((error) => {
+          const recordings = notes[voice].flatMap((note) =>
+            voice === "guitar" ? [decode(voice, note, context, "-1"), decode(voice, note, context, "-2")] : [decode(voice, note, context)]
+          );
+          const promise = Promise.all(recordings).catch((error) => {
             cache.delete(voice);
             throw error;
           });
