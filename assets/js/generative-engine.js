@@ -87,7 +87,12 @@
     let bar = 0;
     let progression = [];
     const lead = config.lead || defaultLead(style);
-    const contours = [[0, 1, 2, 1, -1], [0, -1, -2, 0, 1], [0, 2, 1, -1, -2], [0, -2, -1, 1, 0]];
+    const contours = [
+      [0, 1, 2, 1, -1],
+      [0, -1, -2, 0, 1],
+      [0, 2, 1, -1, -2],
+      [0, -2, -1, 1, 0],
+    ];
     let motif = pick(contours);
     let response;
     let rhythm = 0;
@@ -113,8 +118,12 @@
         const notes = raw.map((note) => low + mod(note - low, 12)).sort((a, b) => a - b);
         candidates.push(notes);
       }
-      const cost = (notes) => notes.reduce((sum, n, i) => sum + Math.abs(n - (oldVoicing[i] ?? center))
-        + 0.35 * Math.abs(n - center) + (i && n - notes[i - 1] === 1 && n < 59 ? 8 : 0), 0);
+      const cost = (notes) =>
+        notes.reduce(
+          (sum, n, i) =>
+            sum + Math.abs(n - (oldVoicing[i] ?? center)) + 0.35 * Math.abs(n - center) + (i && n - notes[i - 1] === 1 && n < 59 ? 8 : 0),
+          0
+        );
       oldVoicing = candidates.sort((a, b) => cost(a) - cost(b))[0];
       return oldVoicing;
     }
@@ -161,8 +170,8 @@
         if (!enabled[layer] || at >= 4 || duration <= 0) return;
         const human = style === "electronic" ? 0.003 : 0.012;
         // The ensemble leans into the middle of the bar and relaxes before the cadence.
-        const motion = style === "electronic" ? 0 : (position === 3 ? 0.032 : -0.013) * Math.sin(at * Math.PI / 4);
-        const offset = clamp(at + motion + (random() - 0.5) * human * config.tempo / 60, 0, 3.99);
+        const motion = style === "electronic" ? 0 : (position === 3 ? 0.032 : -0.013) * Math.sin((at * Math.PI) / 4);
+        const offset = clamp(at + motion + ((random() - 0.5) * human * config.tempo) / 60, 0, 3.99);
         if (voice === "horn") note -= 12;
         if (layer === "melody" && !settings.mix) amplitude *= Math.pow(10, (settings.trim ?? 0) / 20);
         const overlap = voice === "strings" || voice === "cello" ? 0.14 : voice === "piano" ? 0.055 : 0;
@@ -182,10 +191,12 @@
           if (note >= 63 && note <= 81) pitches.push({ note, chordTone: [0, 2, 4].includes(mod(d - degree, 7)) });
         }
         const target = previousMelody === null ? 70 + Math.floor(random() * 5) : previousMelody;
-        const anchor = pitches.filter((p) => p.chordTone).sort((a, b) => {
-          const cost = (n) => Math.abs(n - target) + 0.3 * Math.abs(n - 72) + (n === previousMelody ? 3 : 0);
-          return cost(a.note) - cost(b.note);
-        })[0];
+        const anchor = pitches
+          .filter((p) => p.chordTone)
+          .sort((a, b) => {
+            const cost = (n) => Math.abs(n - target) + 0.3 * Math.abs(n - 72) + (n === previousMelody ? 3 : 0);
+            return cost(a.note) - cost(b.note);
+          })[0];
         const origin = pitches.indexOf(anchor);
         const direction = origin < 2 ? 1 : origin > pitches.length - 3 ? -1 : Math.sign(contour[1]) * (position % 2 ? -1 : 1);
         beats.forEach((beat, i) => {
@@ -194,9 +205,12 @@
           const desired = clamp(origin + step, 0, pitches.length - 1);
           const last = i === beats.length - 1;
           const strong = !i || last || beat === 2;
-          const cost = (p, j) => Math.abs(j - desired) + (p.note === previousMelody ? 1.6 : 0)
-            + Math.max(0, Math.abs(p.note - (previousMelody ?? target)) - 5) + (strong && !p.chordTone ? 4 : 0);
-          const best = pitches.reduce((b, p, j) => cost(p, j) < cost(pitches[b], b) ? j : b, 0);
+          const cost = (p, j) =>
+            Math.abs(j - desired) +
+            (p.note === previousMelody ? 1.6 : 0) +
+            Math.max(0, Math.abs(p.note - (previousMelody ?? target)) - 5) +
+            (strong && !p.chordTone ? 4 : 0);
+          const best = pitches.reduce((b, p, j) => (cost(p, j) < cost(pitches[b], b) ? j : b), 0);
           const note = pitches[best].note;
           const gap = (beats[i + 1] ?? 4) - beat;
           const breath = last && position === 3 ? 0.57 : 0.97;
@@ -206,13 +220,22 @@
           previousMelody = note;
         });
       };
-      const leadLevel = ({ horn: 0.121, harp: 0.225, guitar: 0.084, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 })[lead];
+      const leadLevel = { horn: 0.121, harp: 0.225, guitar: 0.084, piano: 0.214, flute: 0.098, lead: 0.058, reed: 0.057, pluck: 0.071 }[lead];
       const line = (beats) => {
         if (style !== "cinematic" && style !== "worship" && style !== "electronic" && rhythm && beats.length >= 3 && !standby) {
           const offbeat = style === "jazz" ? 0.655 : 0.5;
-          const alternatives = rhythm === 1
-            ? [[offbeat, 1, 2, 3], [0, 1 + offbeat, 2], [0, 1, 1 + offbeat, 3]]
-            : [[0, 1, 2 + offbeat], [offbeat, 2, 3], [0, offbeat, 2, 2 + offbeat]];
+          const alternatives =
+            rhythm === 1
+              ? [
+                  [offbeat, 1, 2, 3],
+                  [0, 1 + offbeat, 2],
+                  [0, 1, 1 + offbeat, 3],
+                ]
+              : [
+                  [0, 1, 2 + offbeat],
+                  [offbeat, 2, 3],
+                  [0, offbeat, 2, 2 + offbeat],
+                ];
           if (position !== 3 && energy < 0.68) beats = alternatives[position];
         }
         playLine(beats, leadLevel * texture);
@@ -224,9 +247,10 @@
 
       if (final) {
         const harmonyVoice = symphonic ? "strings" : style === "electronic" ? "synth" : "piano";
-        const bassVoice = symphonic ? "cello" : (style === "ambient" || style === "worship") ? "piano" : style === "electronic" ? "synth" : "upright";
-        chord.forEach((note, i) => add("harmony", harmonyVoice, note, 0.035 + i * 0.036, 3.1,
-          style === "electronic" ? 0.036 : 0.109, -0.22 + 0.11 * i));
+        const bassVoice = symphonic ? "cello" : style === "ambient" || style === "worship" ? "piano" : style === "electronic" ? "synth" : "upright";
+        chord.forEach((note, i) =>
+          add("harmony", harmonyVoice, note, 0.035 + i * 0.036, 3.1, style === "electronic" ? 0.036 : 0.109, -0.22 + 0.11 * i)
+        );
         add("bass", bassVoice, bass, 0, 3.25, style === "electronic" ? 0.085 : 0.18, -0.09);
         add("melody", lead, range(degreeNote(0, 72), 65, 76), 0.22, 2.6, leadLevel * 0.72, 0.15);
         if (style === "cinematic") add("drums", "timpani", range(bass, 41, 52), 0, 3, 0.19, -0.07);
@@ -236,24 +260,27 @@
         // Broaden the high strings over a low pulse, then leave space for the brass to answer.
         const build = [0.72, 0.83, 1, 0.8, 0.79, 0.95, 1.1, 0.74][index % 8] * texture;
         const moving = energy > 0.44 && !standby && position !== 3;
-        chord.forEach((n, i) => add("harmony", "strings", n + (i === 2 ? 12 : 0), i * 0.025, 4,
-          velocity((i === 2 ? 0.094 : 0.16) * build), -0.48 + i * 0.26));
+        chord.forEach((n, i) =>
+          add("harmony", "strings", n + (i === 2 ? 12 : 0), i * 0.025, 4, velocity((i === 2 ? 0.094 : 0.16) * build), -0.48 + i * 0.26)
+        );
         const pattern = moving ? [bass, fifth, bass + 12, fifth] : [bass, position === 3 ? bass : fifth];
-        pattern.forEach((note, i) => add("bass", "cello", note, i * 4 / pattern.length, 4 / pattern.length,
-          velocity((i ? 0.172 : 0.223) * build), 0.28));
+        pattern.forEach((note, i) =>
+          add("bass", "cello", note, (i * 4) / pattern.length, 4 / pattern.length, velocity((i ? 0.172 : 0.223) * build), 0.28)
+        );
         const hits = moving ? [0, 1.5, 3] : [0];
-        hits.forEach((at, i) => add("drums", "timpani", range(i === 1 ? fifth : bass, 41, 52), at, i ? 0.91 : 1.85,
-          velocity((i ? 0.13 : 0.22) * build), -0.08));
+        hits.forEach((at, i) =>
+          add("drums", "timpani", range(i === 1 ? fifth : bass, 41, 52), at, i ? 0.91 : 1.85, velocity((i ? 0.13 : 0.22) * build), -0.08)
+        );
         if (!standby) playLine(position === 3 ? [0] : moving ? [0, 1.5, 2, 3] : position % 2 ? [0.5, 2] : [0, 2.5], leadLevel * build);
       } else if (style === "worship") {
         // Open piano voicings and a slow pad under a delayed, picked line.
         add("bass", "piano", bass, 0, 3.9, velocity(0.2 * texture), -0.08);
         if (!standby && energy > 0.5) add("bass", "piano", bass + 12, 2, 1.8, velocity(0.115 * texture), -0.1);
-        chord.forEach((note, i) => add("harmony", "pad", note + (i === 1 ? 12 : 0), 0, 4,
-          velocity(0.033 * texture), (i - 1) * 0.5));
+        chord.forEach((note, i) => add("harmony", "pad", note + (i === 1 ? 12 : 0), 0, 4, velocity(0.033 * texture), (i - 1) * 0.5));
         const keys = standby ? [0, 1] : energy > 0.6 ? [0, 0.5, 1.5, 2, 2.5, 3.5] : [0, 0.55, 1.5, 2.5];
-        keys.forEach((at, i) => add("harmony", "piano", chord[[0, 2, 1, 2, 0, 1][i]], at, 3.92 - at,
-          velocity((i === 0 ? 0.135 : 0.1) * texture), -0.21));
+        keys.forEach((at, i) =>
+          add("harmony", "piano", chord[[0, 2, 1, 2, 0, 1][i]], at, 3.92 - at, velocity((i === 0 ? 0.135 : 0.1) * texture), -0.21)
+        );
         if (!standby) line(position === 3 ? [0, 1.5] : energy > 0.58 ? [0, 0.75, 1.5, 2.5, 3.25] : position % 2 ? [0, 2.5] : [0.5, 1.5, 2]);
         if (drumsOnly || (!standby && position === 0)) cymbal(0, 0.035 + energy * 0.022, 3.8);
         if (!standby && energy > 0.65) cymbal(2, 0.024, 1.25);
@@ -263,12 +290,28 @@
         add("bass", "piano", bass, 0, 3.75, velocity(0.175 * texture), -0.19);
         if (!quiet && position !== 3) add("bass", "piano", fifth, 1.48, 2.32, velocity(0.102 * texture), -0.14);
         const pattern = index % 2 ? [0, 2, 1, 3, 2, 1, 0, 1] : [0, 1, 3, 2, 1, 2, 3, 1];
-        const positions = quiet ? [0.08, 1] : energy > 0.62 ? [0.05, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]
-          : position === 3 ? [0.07, 0.56, 1.06] : [0.05, 0.52, 1, 2.04, 2.54];
-        positions.forEach((at, i) => add("harmony", "piano", chord[pattern[i]], at, 3.88 - at,
-          velocity((i % 2 ? 0.087 : 0.116) * texture), -0.055));
-        if (!standby) line(position === 3 ? [0.08, 1.04] : quiet ? [0.5, 2] : energy > 0.55
-          ? [0, 0.5, 1.5, 2, 3] : [[0.48, 1.5, 2], [0, 1, 2.48], [0.48, 1.5, 2, 3]][position]);
+        const positions = quiet
+          ? [0.08, 1]
+          : energy > 0.62
+            ? [0.05, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]
+            : position === 3
+              ? [0.07, 0.56, 1.06]
+              : [0.05, 0.52, 1, 2.04, 2.54];
+        positions.forEach((at, i) => add("harmony", "piano", chord[pattern[i]], at, 3.88 - at, velocity((i % 2 ? 0.087 : 0.116) * texture), -0.055));
+        if (!standby)
+          line(
+            position === 3
+              ? [0.08, 1.04]
+              : quiet
+                ? [0.5, 2]
+                : energy > 0.55
+                  ? [0, 0.5, 1.5, 2, 3]
+                  : [
+                      [0.48, 1.5, 2],
+                      [0, 1, 2.48],
+                      [0.48, 1.5, 2, 3],
+                    ][position]
+          );
         if (drumsOnly || (!standby && !position)) cymbal(0, energy > 0.75 || drumsOnly ? 0.038 : 0.012, 3);
       } else if (style === "orchestral") {
         const swell = texture * arc;
@@ -286,26 +329,36 @@
         const nextRoot = position < 3 ? progression[position + 1] : index % 8 === 3 ? response[0] : null;
         const approach = nextRoot === null ? third : range(degreeNote(nextRoot, 36), 36, 47) - 1;
         const lineBass = walking ? [bass, third, fifth, approach] : [bass, fifth];
-        lineBass.forEach((note, i) => add("bass", "upright", note, walking ? i : i * 2,
-          walking ? 0.91 : 1.68, velocity((i ? 0.169 : 0.201) * texture)));
+        lineBass.forEach((note, i) =>
+          add("bass", "upright", note, walking ? i : i * 2, walking ? 0.91 : 1.68, velocity((i ? 0.169 : 0.201) * texture))
+        );
         if (jazz) {
           const comps = standby ? [0] : position === 3 ? [0, 2 + swing] : index % 2 ? [swing, 2, 3 + swing] : [0, 1 + swing, 3];
-          comps.forEach((at, j) => chord.forEach((note, i) => add("harmony", "piano", note, at + 0.013 * i,
-            j ? 0.48 : 1.18, velocity(0.072 * texture), -0.12)));
+          comps.forEach((at, j) =>
+            chord.forEach((note, i) => add("harmony", "piano", note, at + 0.013 * i, j ? 0.48 : 1.18, velocity(0.072 * texture), -0.12))
+          );
         } else {
           const pattern = index % 2 ? [0, 1, 2, 1, 0, 2, 1, 2] : [0, 2, 1, 2, 0, 1, 2, 1];
           pattern.forEach((step, i) => {
-            if (!standby || i % 2 === 0) add("harmony", "piano", chord[step], i * 0.5, 1.18,
-              velocity((i % 2 ? 0.075 : 0.107) * texture), -0.14);
+            if (!standby || i % 2 === 0) add("harmony", "piano", chord[step], i * 0.5, 1.18, velocity((i % 2 ? 0.075 : 0.107) * texture), -0.14);
           });
         }
         if (drumsOnly || (!standby && energy > 0.12)) {
           const level = 0.013 + energy * 0.039;
           (jazz ? [0, 1, 1 + swing, 2, 3, 3 + swing] : [1, 3]).forEach((at) =>
-            cymbal(at, level * (at % 1 ? 0.45 : at % 2 ? 1 : 0.7), jazz ? 0.72 : 0.48));
+            cymbal(at, level * (at % 1 ? 0.45 : at % 2 ? 1 : 0.7), jazz ? 0.72 : 0.48)
+          );
         }
-        if (!standby) line(position === 3 ? [0, 1 + swing] : energy > 0.5 ? [0, swing, 1 + swing, 2, 3 + swing]
-          : index % 2 ? [swing, 1 + swing, 2, 3] : [0, 1 + swing, 2]);
+        if (!standby)
+          line(
+            position === 3
+              ? [0, 1 + swing]
+              : energy > 0.5
+                ? [0, swing, 1 + swing, 2, 3 + swing]
+                : index % 2
+                  ? [swing, 1 + swing, 2, 3]
+                  : [0, 1 + swing, 2]
+          );
       } else {
         const positions = standby ? [0, 2] : energy > 0.4 ? [0, 0.5, 1.5, 2, 2.5, 3.5] : [0, 1, 2, 3];
         positions.forEach((at, i) =>
@@ -324,9 +377,14 @@
         line(beats);
       }
       // A pianist cannot strike the same key twice at once. Let the melody own unisons.
-      const performance = events.filter((event) => event.voice !== "piano" || event.layer === "melody" ||
-        !events.some((other) => other.layer === "melody" && other.voice === "piano" &&
-          other.note === event.note && Math.abs(other.at - event.at) < 0.12));
+      const performance = events.filter(
+        (event) =>
+          event.voice !== "piano" ||
+          event.layer === "melody" ||
+          !events.some(
+            (other) => other.layer === "melody" && other.voice === "piano" && other.note === event.note && Math.abs(other.at - event.at) < 0.12
+          )
+      );
       return {
         index,
         events: performance,
@@ -364,8 +422,23 @@
     // The recorded pizzicato A speaks about 34 cents sharp against the grand.
     const tuning = event.voice === "upright" && sample.note === 45 ? -0.34 : 0;
     const drift = (random() - 0.5) * (percussion ? 1.8 : piano ? 0.012 : 0.055);
-    const ratio = sample.rate / sampleRate * Math.pow(2, ((percussion ? 0 : event.note - sample.note) + tuning + drift) / 12);
-    const releaseSeconds = event.voice === "harp" ? 0.82 : event.voice === "timpani" ? 0.45 : piano ? (event.duration > 2 ? 1.13 : 0.61) : bow ? 0.54 : flute ? 0.105 : percussion ? 0.31 : 0.14;
+    const ratio = (sample.rate / sampleRate) * Math.pow(2, ((percussion ? 0 : event.note - sample.note) + tuning + drift) / 12);
+    const releaseSeconds =
+      event.voice === "harp"
+        ? 0.82
+        : event.voice === "timpani"
+          ? 0.45
+          : piano
+            ? event.duration > 2
+              ? 1.13
+              : 0.61
+            : bow
+              ? 0.54
+              : flute
+                ? 0.105
+                : percussion
+                  ? 0.31
+                  : 0.14;
     const release = Math.round(sampleRate * releaseSeconds);
     const attack = Math.max(1, sampleRate * (bow ? 0.16 : flute ? 0.028 : 0.002));
     // Enter a slow bow at varying points in its swell. Keep piano and pluck transients intact.
@@ -374,7 +447,7 @@
     const sourceR = sample.right || sample.left;
     const brightness = clamp(event.amplitude / 0.22, 0, 1);
     const cutoff = piano ? 1380 + 6200 * brightness ** 2 : percussion ? 7100 : 9800;
-    const blend = 1 - Math.exp(-2 * Math.PI * cutoff / sampleRate);
+    const blend = 1 - Math.exp((-2 * Math.PI * cutoff) / sampleRate);
     let filteredL = 0;
     let filteredR = 0;
     const lGain = Math.sqrt((1 - event.pan) / 2) * event.amplitude;
@@ -406,8 +479,7 @@
     const total = Math.min(left.length - start, length + Math.round(rate * 0.55));
     const partials = Array.from({ length: 9 }, (_, index) => {
       const h = index + 1;
-      return { step: step * h * Math.sqrt(1 + h * h * 0.000022), gain: sine(h * pick / 2) / h,
-        decay: Math.exp(-(1.3 + 0.26 * h * h) / rate) };
+      return { step: step * h * Math.sqrt(1 + h * h * 0.000022), gain: sine((h * pick) / 2) / h, decay: Math.exp(-(1.3 + 0.26 * h * h) / rate) };
     });
     for (let i = 0; i < total; i++) {
       let sample = 0;
@@ -430,7 +502,7 @@
     const line = (seconds) => ({ buffer: new Float32Array(Math.round(sampleRate * seconds)), cursor: 0, low: 0 });
     return {
       lines: [0.0311, 0.0377, 0.0433, 0.0539].map(line),
-      damping: 1 - Math.exp(-2 * Math.PI * 5200 / sampleRate),
+      damping: 1 - Math.exp((-2 * Math.PI * 5200) / sampleRate),
       tailL: new Float32Array(Math.ceil(sampleRate * 1.2)),
       tailR: new Float32Array(Math.ceil(sampleRate * 1.2)),
     };
@@ -445,12 +517,12 @@
   }
 
   // Keep transients below the ceiling without chopping their peaks.
-  const limit = (x) => Math.abs(x) < 0.7 ? x : Math.sign(x) * (0.7 + 0.23 * Math.tanh((Math.abs(x) - 0.7) / 0.23));
+  const limit = (x) => (Math.abs(x) < 0.7 ? x : Math.sign(x) * (0.7 + 0.23 * Math.tanh((Math.abs(x) - 0.7) / 0.23)));
 
   function renderChannel(measure, sampleRate, tempo, room, samples) {
     const secondsPerBeat = 60 / tempo;
-    const barFrames = Math.round(sampleRate * 240 / tempo);
-    const frames = measure.frames ?? (barFrames + (measure.final ? Math.round(sampleRate * 1.7) : 0));
+    const barFrames = Math.round((sampleRate * 240) / tempo);
+    const frames = measure.frames ?? barFrames + (measure.final ? Math.round(sampleRate * 1.7) : 0);
     const left = new Float32Array(frames + room.tailL.length);
     const right = new Float32Array(frames + room.tailR.length);
     left.set(room.tailL);
@@ -564,8 +636,8 @@
       const gain = channelGain(mix, id);
       if (!gain) return;
       const { pan, send } = mix?.[id] ?? { pan: 0, send: 1 };
-      const cross = Math.sin(Math.abs(pan) * Math.PI / 2);
-      const direct = Math.cos(pan * Math.PI / 2);
+      const cross = Math.sin((Math.abs(pan) * Math.PI) / 2);
+      const direct = Math.cos((pan * Math.PI) / 2);
       for (let i = 0; i < left.length; i++) {
         const l = stem.left[i] + stem.wetL[i] * send;
         const r = stem.right[i] + stem.wetR[i] * send;
@@ -583,11 +655,24 @@
   // Preserve tempo. Reserve a complete cadence, with the exact remainder in its release.
   function planEnding(seconds, rate, tempo) {
     const frames = Math.round(seconds * rate);
-    const bar = Math.round(rate * 240 / tempo);
+    const bar = Math.round((rate * 240) / tempo);
     const count = Math.max(0, Math.floor((frames - bar * 0.68 - rate * 0.52) / bar));
     return { count, last: frames - count * bar };
   }
 
-  globalThis.GenerativeMusic = { styles, leads, defaultLead, keyName, randomGenerator, createComposer, createRoom,
-    channels, channelGain, limit, renderBar, renderStems, planEnding };
+  globalThis.GenerativeMusic = {
+    styles,
+    leads,
+    defaultLead,
+    keyName,
+    randomGenerator,
+    createComposer,
+    createRoom,
+    channels,
+    channelGain,
+    limit,
+    renderBar,
+    renderStems,
+    planEnding,
+  };
 })();

@@ -65,13 +65,18 @@
   const canHear = (config) => layers.some((id) => engine.channelGain(config.mix, id) > 0);
 
   function readMix() {
-    return Object.fromEntries(layers.map((id) => [id, {
-      db: value(id + "-db"),
-      pan: value(id + "-pan") / 100,
-      send: value(id + "-send") / 100,
-      mute: pressed(id + "-mute"),
-      solo: pressed(id + "-solo"),
-    }]));
+    return Object.fromEntries(
+      layers.map((id) => [
+        id,
+        {
+          db: value(id + "-db"),
+          pan: value(id + "-pan") / 100,
+          send: value(id + "-send") / 100,
+          mute: pressed(id + "-mute"),
+          solo: pressed(id + "-solo"),
+        },
+      ])
+    );
   }
 
   function updateMix() {
@@ -117,8 +122,8 @@
 
   const cueMode = () => field("mode").value;
   const lengthSeconds = () => value("min") * 60 + value("sec");
-  const validLength = () => ["min", "sec"].every((id) => field(id).value !== "" && field(id).checkValidity())
-    && lengthSeconds() >= 10 && lengthSeconds() <= 10800;
+  const validLength = () =>
+    ["min", "sec"].every((id) => field(id).value !== "" && field(id).checkValidity()) && lengthSeconds() >= 10 && lengthSeconds() <= 10800;
 
   function updateCue() {
     const countdown = cueMode() === "countdown";
@@ -126,9 +131,11 @@
     field("length").hidden = !countdown;
     field("deadline").hidden = !target;
     field("direction").hidden = !countdown && !target;
-    field("hint").textContent = countdown ? "10 seconds to 3 hours. Starts after samples load."
-      : target ? "Resolve by this time today. Allow at least 10 seconds after loading."
-      : "Play until you cue an ending or fade out.";
+    field("hint").textContent = countdown
+      ? "10 seconds to 3 hours. Starts after samples load."
+      : target
+        ? "Resolve by this time today. Allow at least 10 seconds after loading."
+        : "Play until you cue an ending or fade out.";
     field("clock").textContent = countdown && validLength() ? clock(lengthSeconds()) : "00:00";
     field("match").hidden = !countdown;
     field("match").disabled = !countdown || !validLength() || lengthSeconds() > 1800;
@@ -137,9 +144,10 @@
     if (countdown && !field("match").disabled) field("duration").value = "0";
     clearDownload();
     progress.value = 0;
-    exportStatus.textContent = value("duration") === 0
-      ? "Export includes the ending and matches the countdown. Maximum 30 minutes."
-      : "Exports use the current mix and a new arrangement.";
+    exportStatus.textContent =
+      value("duration") === 0
+        ? "Export includes the ending and matches the countdown. Maximum 30 minutes."
+        : "Exports use the current mix and a new arrangement.";
   }
 
   function targetTime() {
@@ -201,14 +209,16 @@
     mode = "play";
     clearInterval(timer);
     cancelAnimationFrame(animation);
-    scheduled.flatMap((entry) => entry.sources).forEach((source) => {
-      try {
-        source.stop();
-      } catch {
-        // It may already have completed.
-      }
-      source.disconnect();
-    });
+    scheduled
+      .flatMap((entry) => entry.sources)
+      .forEach((source) => {
+        try {
+          source.stop();
+        } catch {
+          // It may already have completed.
+        }
+        source.disconnect();
+      });
     scheduled = [];
     if (context && gain) {
       gain.gain.cancelScheduledValues(context.currentTime);
@@ -403,8 +413,7 @@
       starting = false;
       lastScheduled = false;
       began = context.currentTime + 0.25;
-      endTime = deadline ? context.currentTime + (deadline - Date.now()) / 1000
-        : cueMode() === "countdown" ? began + lengthSeconds() : 0;
+      endTime = deadline ? context.currentTime + (deadline - Date.now()) / 1000 : cueMode() === "countdown" ? began + lengthSeconds() : 0;
       if (deadline && endTime - began < 10) {
         finish("Too little time after loading. Choose a later end time.");
         return;
